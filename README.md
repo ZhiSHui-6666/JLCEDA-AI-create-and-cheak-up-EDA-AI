@@ -46,6 +46,10 @@
 
 [CLI 约定和排障](docs/cli.md) · [工作流与阶段验收](docs/workflow.md) · [技能入口](.dsh/skills/easyeda-design/SKILL.md) · [引脚示例](examples/net-intent.json)
 
+## 注意事项
+
+该版本在GPT6.2以及6.3完整跑过三次实例确认可用性，在dshV4.1flash模型实例仅跑通过一次，而且并不太顺利，如果使用dsh开发请等待后续优化后的版本，后续版本会去尝试兼容更多小模型。
+
 ## 许可
 
 [MIT License](LICENSE) 适用于本仓库代码与文档。嘉立创 EDA 客户端、工程和第三方元件库需另行获取。
