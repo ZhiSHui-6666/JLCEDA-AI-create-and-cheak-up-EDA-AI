@@ -1,0 +1,4 @@
+interface:
+  display_name: "PCB1 · LPC3250 四层板精确复现"
+  short_description: "无需参考板，从坐标和网络数据重绘 LPC3250 四层 PCB1 并逐项校验"
+  default_prompt: "使用 $easyeda-lpc3250-pcb1 在新目录还原 LPC3250 菊花链四层 PCB1，生成可编辑工程并核对几何、网表、规则和铜面。"

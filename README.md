@@ -2,11 +2,24 @@
 
 **#嘉立创EDA AI生态热身赛**
 
-通过嘉立创 EDA 专业版自带的 CLI 和本机 MCP HTTP 服务，辅助设计原理图、检查网表、规划 PCB 布局和复核布线。仓库包含 10 个技能、15 个电路拓扑示例、配套脚本与离线测试。工具使用 Node.js 内置模块，无需安装 npm 依赖。
+通过嘉立创 EDA 专业版自带的 CLI 和本机 MCP HTTP 服务，辅助设计原理图、检查网表、规划 PCB 布局和复核布线。这个分支包含 10 个通用技能、1 个 LPC3250 专用技能和 15 个电路拓扑示例。通用工具使用 Node.js 内置模块，无需安装 npm 依赖。
 
 版本为 `0.1.0`，面向 Windows 和 Node.js 20 及以上版本。已在嘉立创 EDA 专业版 4.1.128 上验证过从原理图到双面 PCB 的绘图和检查流程。不同版本的 API 请以本机 CLI 帮助为准。
 
-## 开始使用
+## LPC3250 四层 PCB1 离线复现
+
+[专用技能](.dsh/skills/easyeda-lpc3250-pcb1/SKILL.md) · [从克隆到验收的完整步骤](docs/lpc3250-pcb1.md) · [61 件定位卡](.dsh/skills/easyeda-lpc3250-pcb1/references/parts.md) · [46 条存储网络](.dsh/skills/easyeda-lpc3250-pcb1/references/memory-bus.md)
+
+在这个分支的仓库根目录运行以下命令，只需要 **Python 3.10 及以上版本**。生成器按随包的精确坐标、线路、网络及铜面参数重建 70 × 45 mm 的练习板，无需另备参考板、启动 EDA 或连接 MCP。
+
+```powershell
+python -B .dsh/skills/easyeda-lpc3250-pcb1/scripts/pcb1.py build --out output/PCB1-rebuild --stages --atlas
+python -B .dsh/skills/easyeda-lpc3250-pcb1/scripts/pcb1.py verify output/PCB1-rebuild/PCB1.epro2 --strict
+```
+
+打开 `output/PCB1-rebuild/PCB1.html` 可以切层、定位焊盘和追踪 D6 的分叉。可编辑工程为同目录下的 `PCB1.epro2`，离线检查结果见 `audit.json`。重复运行请换用空目录。练习版保留原时钟接法，打样前需要另做电气和硬件验证。
+
+## 开始使用通用 CLI 工具
 
 1. 克隆仓库或解压完整源码，保留隐藏的 `.dsh/skills/`、`lib/` 和 `tools/`。在编程助手中打开仓库根目录，先读 [AGENTS.md](AGENTS.md) 和 [设计入口](.dsh/skills/easyeda-design/SKILL.md)。
 2. 确认 Node.js 20 或更高版本以及 `lceda-pro.exe` 已加入 PATH，然后在嘉立创 EDA 专业版中打开目标工程和图页。CLI 路径也可通过环境变量 `LCEDA_CLI_EXE` 指定。
@@ -52,4 +65,4 @@
 
 ## 许可
 
-[MIT License](LICENSE) 适用于本仓库代码与文档。嘉立创 EDA 客户端、工程和第三方元件库需另行获取。
+[MIT License](LICENSE) 适用于本仓库代码与文档。PCB1 练习数据的使用范围见[复现指南](docs/lpc3250-pcb1.md)。嘉立创 EDA 客户端及其他项目所用的第三方元件库需另行获取。

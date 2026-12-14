@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>PCB1 · 布局布线图谱</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f7f8;color:#152e40;font:15px "Microsoft Yahei",sans-serif;margin:2.4vw auto;padding:0 3vw;max-width:2000px}
+header,nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}small,footer{font-size:13px;color:#496376}small{letter-spacing:1.4px;font-weight:bold;color:#067267}h1{font-size:clamp(24px,2vw,35px);margin:6px 0 12px}h2{font-size:26px;margin:7px 0 12px}h3{font-size:15px;margin:19px 0 8px}nav{margin:15px 0}section{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,23vw);gap:16px;align-items:start}main,aside{border-radius:13px;border:1px solid #cfdee4;background:white}main{overflow:hidden}canvas{width:100%;aspect-ratio:1.5;display:block;touch-action:none;cursor:crosshair}aside{padding:21px;overflow:auto;max-height:70vh;line-height:1.75}footer{padding:15px 20px;border-top:1px solid #d9e5e6;justify-content:space-between}
+select,button,label{background:white;border:1px solid #bfd1d7;padding:8px 12px;font:inherit;color:#244356;border-radius:7px;cursor:pointer}label{font-size:14px}button:hover,select:hover{background:#dcefe9;color:#00675f}select{max-width:180px}button.on{background:#006e67;border-color:#006e67;color:white}span{font-family:Consolas,monospace}#detail{overflow-wrap:anywhere}aside button{padding:3px 7px;margin:0 3px 5px 0;font:14px Consolas,monospace}p{font-size:14px;color:#355063;margin:8px 0}hr{border:0;border-top:1px solid #dce6ea;margin:14px 0}#cursor{font-size:13px}#info{font-size:13px;margin:12px 0;color:#456479}
+@media(max-width:950px){section{grid-template-columns:1fr}aside{max-height:none}main{position:sticky;top:0}body{padding:0 14px}nav{gap:5px}select,button,label{font-size:13px;padding:6px 7px}footer{padding:7px 10px}}
+</style>
+<header><div><small>LPC3250　 /　 SDRAM + FLASH</small><h1>PCB1　布局布线图谱</h1></div><div>70 × 45 mm　 ·　61 个器件　 ·　4 层</div></header>
+<nav><button data-z="0" class="on">全板</button><button data-z="1">L1 顶层</button><button data-z="15">L2 地</button><button data-z="16">L3 电源</button><button data-z="2">L4 底层</button>
+<select id="net" aria-label="选择网络"><option value="">所有网络</option></select><select id="part" aria-label="定位器件"><option value="">定位器件</option></select>
+<label><input type="checkbox" id="zones"> 显示铺铜</label><button id="home">复位</button></nav>
+<section><main><canvas id="board"></canvas><footer><div><b style="color:#006c64">● 顶层</b>　<b style="color:#3163ae">● 底层</b>　<b style="color:#ad570d">● 电源层</b></div><span id="cursor">X / Y　mil</span></footer></main><aside id="detail"></aside></section>
+<div id="info">滚轮缩放，拖动平移，单击焊盘追踪网络。各层沿用顶视坐标。按下 Esc 返回全板。图中为设计几何，线段总长与两焊盘间的最短线长分别计算。</div>
+<script>
+const data=/*__DATA__*/;
+const $=s=>document.getElementById(s), canvas=$('board'),ctx=canvas.getContext('2d'),detail=$('detail'),net=$('net'),part=$('part');
+const cmp=(a,b)=>a.localeCompare(b,'en',{numeric:true}),round=n=>Number(n).toFixed(3);
+Object.keys(data.stats).sort(cmp).forEach(n=>net.add(new Option(n,n)));
+Object.keys(data.parts).sort(cmp).forEach(n=>part.add(new Option(n,n)));
+const outline=new Path2D(data.outline),areas=data.planes.map(([n,z,p,t])=>[n,z,new Path2D(p),t]);
+let cx=1603.95,cy=1169.83,zoom=1,z=0,focus='',w,h,s;
+const power={GND:'#76c2ae',DP1V2:'#f9a954',DP3V3:'#78b1e4',DP1V2_PLL:'#c990dc',NETL1_1:'#da6954'};
+const scope=k=>!z||k===z, match=n=>!net.value||n===net.value;
+function pos(ev){const r=canvas.getBoundingClientRect();return [cx+(ev.clientX-r.left-w/2)/s,cy-(ev.clientY-r.top-h/2)/s]}
+function disk(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function draw(){
+ w=canvas.clientWidth;h=canvas.clientHeight;let d=Math.min(devicePixelRatio||1,2);s=zoom*Math.min(w/2870,h/1880);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(s*d,0,0,-s*d,(w*.5-cx*s)*d,(h*.5+cy*s)*d);
+ ctx.fillStyle='#f2f8f6';ctx.fill(outline);ctx.strokeStyle='#659991';ctx.lineWidth=2/s;ctx.stroke(outline);ctx.save();ctx.clip(outline);
+ const selected=net.value;
+ for(let k of [15,16,2,1]){
+  if(!scope(k))continue;
+  for(let [n,l,p,t]of areas)if(l===k&&(t!=='pour'||$('zones').checked)){
+   ctx.fillStyle=t==='drop'?(k===1?'#207867':k===2?'#315f99':'#ab631c'):(power[n]||'#9acbd2');
+   ctx.globalAlpha=!match(n)?.08:t!=='pour'?.79:!z?.24:.75;ctx.fill(p,'evenodd');
+  }
+  ctx.lineCap='round';
+  for(let [n,l,wd,x,y,u,v]of data.lines)if(l===k){
+   ctx.globalAlpha=match(n)?(selected?1:.84):.105;
+   ctx.strokeStyle=k===1?'#00756a':k===2?'#376eb6':'#ae5b10';
+   ctx.lineWidth=wd;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()
+  }
+ }
+ for(let [n,x,y]of data.vias){ctx.globalAlpha=match(n)?1:.19;disk(x,y,8,selected?'#9a5519':'#487774');disk(x,y,4,'#f5fcff')}
+ for(let [id,n,k,x,y,a,p,q,t,d]of data.pins){
+  if(!scope(k)&&k!==12)continue;
+  ctx.globalAlpha=match(n)?1:.19;ctx.save();ctx.translate(x,y);ctx.rotate(a*Math.PI/180);
+  ctx.fillStyle=selected&&match(n)?'#e88932':k===2?'#91abcc':'#efbd67';
+  ctx.strokeStyle=k===2?'#326198':'#a46e24';ctx.lineWidth=Math.min(1.6,1/s);
+  ctx.beginPath();ctx.roundRect(-p/2,-q/2,p,q,t==='RECT'?0:Math.min(p,q)/2);ctx.fill();ctx.stroke();
+  if(d)disk(0,0,d/2,'white');ctx.restore()
+ }
+ ctx.globalAlpha=1;for(let [x,y,r] of data.drills){disk(x,y,r/2+2,'#8dbab3');disk(x,y,r/2,'white')}
+ let tap=data.stats[selected]?.graph?.tap;
+ if(tap&&scope(tap[0])){ctx.strokeStyle='#bb3652';ctx.lineWidth=2.4/s;ctx.beginPath();ctx.arc(tap[1],tap[2],12+6/s,0,2*Math.PI);ctx.stroke()}
+ ctx.restore();
+ function badge(txt,x,y,clr){ctx.save();ctx.translate(x,y);ctx.scale(1/s,-1/s);ctx.font='bold 13px Consolas,monospace';ctx.textAlign='center';let tw=ctx.measureText(txt).width;ctx.fillStyle='#ffffffed';ctx.fillRect(-tw/2-5,-10,tw+10,20);ctx.fillStyle=clr;ctx.fillText(txt,0,5);ctx.restore()}
+ if(!selected){
+  for(let [ref,[x,y,a,k]]of Object.entries(data.parts)){
+   if(!scope(k)||(!z&&k===2&&ref!==part.value))continue;
+   if((zoom>=4&&ref!=='J1'&&ref!=='J2')||['U1','U16','U20','J1','J2','U8'].includes(ref)||ref===part.value)badge(ref,x+(ref.startsWith('J')?1025:0),y,ref===part.value?'#ba3644':'#15354c')
+  }
+ }else{
+  let marks=data.pins.filter(([id,n,k])=>n===selected&&(scope(k)||k===12));
+  if(marks.length<10)for(let [id,n,k,x,y]of marks)badge(id,x,y+22/s,'#16374d')
+ }
+ if(focus){let b=data.pins.find(p=>p[0]===focus);if(b){ctx.strokeStyle='#cf394a';ctx.lineWidth=2.5/s;ctx.beginPath();ctx.arc(b[3],b[4],Math.max(b[6],b[7])*.55+4/s,0,7);ctx.stroke()}}
+}
+function center(){cx=1603.95;cy=1169.83;zoom=1}
+function layer(k){z=k;document.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',+b.dataset.z===z));$('zones').checked=!!z}
+const chip=n=>'<button data-n="'+n+'">'+n+'</button>', pin=id=>'<button data-p="'+id+'">'+id+'</button>';
+function panel(){
+ let n=net.value,p=part.value,o=data.stats[n],b=data.pins.find(q=>q[0]===focus);
+ let text=b?'<small>焊盘 '+b[0]+'</small><p>'+round(b[3])+' , '+round(b[4])+' mil　·　'+(b[1]||'空网')+'</p><hr>':'';
+ if(o){
+  let g=o.graph;
+  text+='<small>网络</small><h2>'+n+'</h2><p>'+Object.values(o.layers).reduce((a,b)=>a+b,0)+' 段　·　'+o.via_count+' 个过孔</p><p>线段总长　'+round(o.total_mil)+' mil</p><p>线宽　'+(Object.keys(o.widths).join(' / ')||'无独立走线')+' mil</p>';
+  if(g){text+='<hr><small>中心线估算　/　mil</small>';
+   for(let [q,len]of Object.entries(g.from_U1_mil))text+='<p>U1 → '+q+'　'+round(len)+'</p>';
+   if(g.tap)text+='<p>U16 → U20　'+round(g.U16_U20_mil)+'</p><p style="color:#a23651">'+g.kind+'　'+round(g.stub_mil)+' mil</p><p>接点　'+(g.tap[0]===1?'L1 顶层':'L4 底层')+'　·　'+g.tap_degree+' 条边</p><p>接点 X, Y　'+round(g.tap[1])+' , '+round(g.tap[2])+'</p>'
+  }
+  if(n==='NETL1_1')text+='<p>U8.3 与 L1.1 通过顶层填充铜连接。</p>';
+  text+='<h3>定位焊盘</h3>'+o.pads.map(pin).join('')
+ }else if(p){
+  let [x,y,a,k]=data.parts[p];text+='<small>封装原点</small><h2>'+p+'</h2><p>'+round(x)+' , '+round(y)+' mil</p><p>'+(k===1?'顶层':'底层')+'　'+a+'°</p><h3>器件焊盘</h3>'+data.pins.filter(v=>v[0].startsWith(p+'.')).map(v=>pin(v[0])).join('')
+ }else text+='<small>设计基准　/　PCB1</small><h2>从网络开始</h2><p>6,426 段走线　·　395 个过孔</p><p>693 个器件焊盘　·　787 个泪滴</p><hr><h3>比对两种存储器接法</h3>'+chip('D11')+chip('D6')+'<p>D11 经过 U16.47，D6 在过孔处分叉。红圈标出接点。</p><h3>检查时钟与折返</h3>'+chip('SDR_CLK')+chip('A15')+chip('A16')+'<h3>沿降压回路追线</h3>'+['DP3V3','NETL1_1','DP1V2','NETR23_2','DP1V2_PLL'].map(chip).join('')+'<h3>检查晶振两端</h3>'+['NETC63_1','NETC64_1','NETC65_1','NETC66_1'].map(chip).join('');
+ detail.innerHTML=text;detail.scrollTop=0;draw()
+}
+function selectNet(n){net.value=n;part.value='';focus='';center();layer(0);panel()}
+function selectPin(id){let p=data.pins.find(r=>r[0]===id);if(!p)return;focus=id;net.value=p[1];part.value=id.split('.')[0];cx=p[3];cy=p[4];zoom=5;layer(0);panel()}
+function reset(){selectNet('')}
+$('home').onclick=reset;net.onchange=()=>selectNet(net.value);
+part.onchange=()=>{if(!part.value)return reset();net.value='';focus='';let [x,y,a,k]=data.parts[part.value];cx=x;cy=y;zoom=3;if(part.value[0]==='J')center();layer(k);$('zones').checked=false;panel()};
+detail.onclick=e=>{let b=e.target.dataset;if(b.n)selectNet(b.n);if(b.p)selectPin(b.p)};
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{layer(+b.dataset.z);draw()});$('zones').onchange=draw;
+let drag;canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,cx,cy];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag){cx=drag[2]-(e.clientX-drag[0])/s;cy=drag[3]+(e.clientY-drag[1])/s;draw()}let [x,y]=pos(e);$('cursor').textContent='X '+round(x)+'   Y '+round(y)+' mil'};
+canvas.onpointercancel=()=>drag=null;
+canvas.onpointerup=e=>{if(!drag)return;let d=Math.hypot(e.clientX-drag[0],e.clientY-drag[1]);drag=null;if(d>5)return;let [x,y]=pos(e);let hit=data.pins.map(p=>[Math.hypot(x-p[3],y-p[4]),p]).filter(([r,p])=>(scope(p[2])||p[2]===12)&&r<=Math.max(7/s,Math.max(p[6],p[7])/2)).sort((a,b)=>a[0]-b[0])[0];if(hit)selectPin(hit[1][0])};
+canvas.onwheel=e=>{e.preventDefault();let [x,y]=pos(e);let old=zoom;zoom=Math.max(1,Math.min(32,zoom*(e.deltaY<0?1.32:1/1.32)));cx=x-(x-cx)*old/zoom;cy=y-(y-cy)*old/zoom;if(zoom===1)center();draw()};
+window.onkeydown=e=>{if(e.key==='Escape')reset()};window.onresize=draw;panel()
+</script></html>

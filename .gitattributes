@@ -4,3 +4,5 @@
 *.mjs text eol=lf
 *.md text eol=lf
 *.json text eol=lf
+# The PCB1 skill verifies its files byte-for-byte on every platform.
+.dsh/skills/easyeda-lpc3250-pcb1/** text eol=lf

@@ -1,0 +1,3674 @@
+{
+ "C2":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"a2c5d49bc5dde298",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie116",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6106ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6106ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C3":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"cc82bf2c2e22e605",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie127",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6119ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6119ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C4":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"3a68d3ddabf48558",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie138",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6132ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6132ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C5":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"ddba3c46cf8b8e66",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie149",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6145ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6145ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C6":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"ab4a8fe24fad9fe4",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie160",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6158ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6158ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C7":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"48d2dd422533522c",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie171",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6171ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6171ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C8":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"80f3708378e3d903",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie182",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6184ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6184ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C9":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"7ddfd2f632a8b17d",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie232",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"*",
+   "DeviceName":"{\"name\":\"104_1\",\"source\":\"\",\"uuid\":\"e9674fcdea194226b02f979d3bab49e7\"}"
+  },
+  {
+   "ie6197ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6197ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C22":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"7f35450ac3171d20",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie272",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6210ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6210ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C25":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"d99985aa138ce050",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie261",
+   "Origin Footprint":"TC-3528",
+   "Design Item ID":"CAPACITOR",
+   "Library Name":"*",
+   "DeviceName":"{\"name\":\"22uF\",\"source\":\"\",\"uuid\":\"c8c64271a25047e0b26df263ed9420d7\"}"
+  },
+  {
+   "ie6223ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6223ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C30":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"a2ee6ceb65d30336",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$3ie212",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6236ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6236ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C31":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"cc1d00c51cc12124",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie322",
+   "Origin Footprint":"TC-3528",
+   "Design Item ID":"CAPACITOR",
+   "Library Name":"*",
+   "DeviceName":"{\"name\":\"10uF\",\"source\":\"\",\"uuid\":\"2f72f65437c8498ba93b5cfd6be8d8ab\"}"
+  },
+  {
+   "ie6249ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6249ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C33":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"deb55bbe20a101cf",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie366",
+   "Origin Footprint":"TC-3528",
+   "Design Item ID":"CAPACITOR",
+   "Library Name":"*",
+   "DeviceName":"{\"name\":\"10uF\",\"source\":\"\",\"uuid\":\"2f72f65437c8498ba93b5cfd6be8d8ab\"}"
+  },
+  {
+   "ie6262ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6262ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C35":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"2b4e6e580c7acde0",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie333",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"103\",\"source\":\"\",\"uuid\":\"6307016be5a74d66880729ccf1850f8a\"}"
+  },
+  {
+   "ie6275ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6275ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C37":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"ff078052695da6b6",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie377",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6288ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6288ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C39":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"54d3d224326b3f8f",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie344",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6301ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6301ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C42":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"d39ee3bf0fadc3c1",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$6ie127",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6314ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6314ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C44":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"49133e3f49d3504d",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$6ie138",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"103\",\"source\":\"\",\"uuid\":\"6307016be5a74d66880729ccf1850f8a\"}"
+  },
+  {
+   "ie6327ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6327ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C45":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"9dabde1b2911a551",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$6ie157",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6340ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6340ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C46":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"df918f74c5ced612",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$6ie168",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6353ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6353ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C47":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"64621f1995cfd5bc",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$6ie187",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6366ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6366ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C48":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"808ebf677d8d6d64",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$6ie198",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6379ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6379ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C49":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"91fd74edebd22ea1",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$6ie217",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6392ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6392ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C61":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"3745dda5a27601a3",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie79",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"150pf 5%_1\",\"source\":\"\",\"uuid\":\"0b7d8bda5f944f728f5577ba9c40f99c\"}"
+  },
+  {
+   "ie6405ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6405ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C62":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"4b556904310d1556",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie90",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"3.9nf 5%_1\",\"source\":\"\",\"uuid\":\"e6ee1c5c69014bc99eaedbe86091ebd0\"}"
+  },
+  {
+   "ie6418ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6418ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C63":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"b3cb865a57c4a975",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$3ie300",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"22pf\",\"source\":\"\",\"uuid\":\"26e0c9f1365f4e6cbb175925df3d660f\"}"
+  },
+  {
+   "ie6431ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6431ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C64":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"9944326385f1aa7b",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$3ie289",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"22pf\",\"source\":\"\",\"uuid\":\"26e0c9f1365f4e6cbb175925df3d660f\"}"
+  },
+  {
+   "ie6444ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6444ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C65":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"ac9f836745bfd3f0",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$3ie267",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"12pf\",\"source\":\"\",\"uuid\":\"8ffe6db8652c4399af8e784ac8c74169\"}"
+  },
+  {
+   "ie6457ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6457ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C66":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"fb27f7370dbf7a2e",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$3ie278",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"12pf\",\"source\":\"\",\"uuid\":\"8ffe6db8652c4399af8e784ac8c74169\"}"
+  },
+  {
+   "ie6470ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6470ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C70":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"ef22f62b38d240f9",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie201",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6483ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6483ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C71":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"13c458815c86755b",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie212",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6496ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6496ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C73":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"ed67743022cf1596",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie234",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6509ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6509ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C74":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"428606a84a8f4e02",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie245",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6522ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6522ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C75":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"94802851accbed84",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie256",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6535ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6535ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C76":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"e46c4319d3798579",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie267",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6548ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6548ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C77":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"d85eccf1df583bf1",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie278",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6561ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6561ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C78":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"289a7498a46a83c5",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie289",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6574ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6574ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C79":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"1d1687b72a359977",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie300",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6587ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6587ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C80":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"2dbd9816442fdb9a",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie311",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6600ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6600ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C81":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"bdf2686215596067",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie322",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6613ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6613ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "J2":[
+  {
+   "Unique ID":"1fb9863844ab5169",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie188",
+   "Origin Footprint":"DIP84",
+   "Design Item ID":"CONN PLUG 42 x 2",
+   "Library Name":"*",
+   "DeviceName":"{\"name\":\"CONN PLUG 42 x 2\",\"source\":\"\",\"uuid\":\"fe9608891e6b4e8d8b9aa30edd8a4861\"}"
+  },
+  {
+   "ie6626ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie3":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie4":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie5":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie6":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie7":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie8":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie9":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie10":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie11":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie12":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie13":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie14":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie15":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie16":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie17":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie18":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie19":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie20":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie21":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie22":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie23":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie24":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie25":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie26":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie27":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie28":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie29":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie30":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie31":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie32":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie33":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie34":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie35":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie36":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie37":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie38":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie39":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie40":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie41":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie42":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie43":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie44":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie45":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie46":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie47":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie48":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie49":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie50":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie51":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie52":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie53":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie54":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie55":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie56":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie57":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie58":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie59":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie60":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie61":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie62":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie63":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie64":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie65":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie66":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie67":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie68":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie69":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie70":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie71":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie72":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie73":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie74":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie75":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie76":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie77":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie78":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie79":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie80":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie81":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie82":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie83":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie84":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6626ie85":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "L1":[
+  {
+   "Unique ID":"d450ceac7adb81c3",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie287",
+   "Origin Footprint 1":"0805",
+   "Design Item ID":"INDUCTOR",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"2.2UH\",\"source\":\"\",\"uuid\":\"4b1bc6b542bd4092bdc58e36f985345e\"}"
+  },
+  {
+   "ie6638ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6638ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "R3":[
+  {
+   "Unique ID":"fe89d0632cfce75f",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie218",
+   "Origin Footprint":"0603R",
+   "Design Item ID":"RES1",
+   "Library Name":"*",
+   "DeviceName":"{\"name\":\"470\",\"source\":\"\",\"uuid\":\"1e7e724a88c54de8a2793eb2d0f84596\"}"
+  },
+  {
+   "ie6650ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6650ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "R15":[
+  {
+   "Unique ID":"feece054417b9159",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$3ie182",
+   "Origin Footprint":"0603R",
+   "Design Item ID":"RES",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"10K_1\",\"source\":\"\",\"uuid\":\"ab07f3ba52fd44f8bc7656222576cae5\"}"
+  },
+  {
+   "ie6662ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6662ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "R16":[
+  {
+   "Unique ID":"3c543c7c58e1cc80",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$3ie192",
+   "Origin Footprint":"0603R",
+   "Design Item ID":"RES",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"10K_1\",\"source\":\"\",\"uuid\":\"ab07f3ba52fd44f8bc7656222576cae5\"}"
+  },
+  {
+   "ie6674ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6674ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "R23":[
+  {
+   "Unique ID":"d92c635076b33213",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie298",
+   "Origin Footprint":"0603R",
+   "Design Item ID":"RES",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"100K 1%\",\"source\":\"\",\"uuid\":\"b47e5725479d46269d61236fdb8d4b30\"}"
+  },
+  {
+   "ie6686ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6686ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "R44":[
+  {
+   "Unique ID":"3f1747bc7cd0165c",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie308",
+   "Origin Footprint":"0603R",
+   "Design Item ID":"RES",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"100K 1%\",\"source\":\"\",\"uuid\":\"b47e5725479d46269d61236fdb8d4b30\"}"
+  },
+  {
+   "ie6698ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6698ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "R48":[
+  {
+   "Unique ID":"e174b74f1d9ac547",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$6ie105",
+   "Origin Footprint":"0603R",
+   "Design Item ID":"RES",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"10K_1\",\"source\":\"\",\"uuid\":\"ab07f3ba52fd44f8bc7656222576cae5\"}"
+  },
+  {
+   "ie6710ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6710ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "R63":[
+  {
+   "Unique ID":"4edf9ccd7d55be5d",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie105",
+   "Origin Footprint":"0603R",
+   "Design Item ID":"RES",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"120K 1%_1\",\"source\":\"\",\"uuid\":\"1add08de150a45dd90ef464ef543b1d2\"}"
+  },
+  {
+   "ie6722ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6722ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "R73":[
+  {
+   "Unique ID":"c47e8d8ee1247c83",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$3ie202",
+   "Origin Footprint":"0603R",
+   "Design Item ID":"RES",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"10K_1\",\"source\":\"\",\"uuid\":\"ab07f3ba52fd44f8bc7656222576cae5\"}"
+  },
+  {
+   "ie6734ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6734ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "RP5":[
+  {
+   "Unique ID":"3f583449806ccd19",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$1ie81",
+   "Origin Footprint":"PZ-4-0.8B",
+   "Design Item ID":"RP4",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"10K\",\"source\":\"\",\"uuid\":\"5f41e1532c434ddfa914bb773f55957d\"}"
+  },
+  {
+   "ie6746ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6746ie3":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6746ie4":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6746ie5":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6746ie6":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6746ie7":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6746ie8":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6746ie9":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "U1":[
+  {
+   "Unique ID":"1bdc0ab44f99f92d",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$2ie97",
+   "Relevance":"[]",
+   "Origin Footprint":"TFBGA296",
+   "Design Item ID":"LPC3250A",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "Multi-Part Group":"",
+   "DeviceName":"{\"name\":\"LPC3250\",\"source\":\"\",\"uuid\":\"ff702f4c7ddd4e9a9725446264206273\"}"
+  },
+  {
+   "ie6758ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie3":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie4":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie5":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie6":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie7":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie8":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie9":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie10":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie11":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie12":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie13":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie14":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie15":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie16":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie17":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie18":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie19":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie20":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie21":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie22":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie23":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie24":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie25":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie26":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie27":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie28":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie29":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie30":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie31":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie32":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie33":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie34":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie35":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie36":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie37":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie38":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie39":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie40":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie41":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie42":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie43":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie44":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie45":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie46":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie47":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie48":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie49":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie50":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie51":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie52":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie53":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie54":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie55":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie56":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie57":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie58":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie59":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie60":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie61":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie62":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie63":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie64":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie65":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie66":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie67":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie68":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie69":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie70":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie71":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie72":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie73":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie74":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie75":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie76":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie77":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie78":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie79":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie80":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie81":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie82":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie83":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie84":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie85":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie86":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie87":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie88":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie89":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie90":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie91":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie92":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie93":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie94":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie95":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie96":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie97":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie98":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie99":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie100":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie101":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie102":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie103":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie104":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie105":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie106":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie107":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie108":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie109":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie110":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie111":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie112":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie113":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie114":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie115":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie116":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie117":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie118":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie119":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie120":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie121":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie122":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie123":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie124":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie125":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie126":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie127":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie128":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie129":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie130":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie131":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie132":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie133":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie134":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie135":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie136":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie137":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie138":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie139":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie140":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie141":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie142":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie143":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie144":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie145":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie146":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie147":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie148":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie149":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie150":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie151":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie152":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie153":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie154":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie155":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie156":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie157":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie158":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie159":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie160":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie161":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie162":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie163":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie164":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie165":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie166":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie167":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie168":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie169":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie170":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie171":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie172":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie173":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie174":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie175":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie176":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie177":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie178":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie179":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie180":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie181":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie182":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie183":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie184":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie185":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie186":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie187":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie188":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie189":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie190":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie191":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie192":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie193":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie194":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie195":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie196":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie197":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie198":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie199":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie200":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie201":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie202":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie203":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie204":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie205":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie206":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie207":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie208":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie209":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie210":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie211":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie212":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie213":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie214":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie215":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie216":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie217":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie218":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie219":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie220":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie221":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie222":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie223":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie224":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie225":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie226":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie227":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie228":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie229":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie230":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie231":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie232":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie233":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie234":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie235":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie236":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie237":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie238":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie239":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie240":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie241":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie242":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie243":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie244":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie245":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie246":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie247":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie248":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie249":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie250":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie251":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie252":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie253":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie254":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie255":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie256":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie257":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie258":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie259":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie260":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie261":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie262":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie263":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie264":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie265":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie266":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie267":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie268":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie269":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie270":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie271":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie272":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie273":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie274":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie275":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie276":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie277":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie278":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie279":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie280":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie281":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie282":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie283":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie284":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie285":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie286":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie287":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie288":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie289":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie290":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie291":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie292":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie293":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie294":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie295":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6758ie296":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "U7":[
+  {
+   "Unique ID":"4ec783ed4741de1f",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie208",
+   "Origin Footprint":"MAX811",
+   "Design Item ID":"MAX811",
+   "Library Name":"*",
+   "DeviceName":"{\"name\":\"MAX811\",\"source\":\"\",\"uuid\":\"1ac336e54fa8473da84e4131d39c0ca5\"}"
+  },
+  {
+   "ie6770ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6770ie3":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6770ie4":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6770ie5":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "U8":[
+  {
+   "Unique ID":"484e3008dca2bfa8",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie247",
+   "Origin Footprint":"SOT-23-5",
+   "Design Item ID":"SP6659",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"SP6669\",\"source\":\"\",\"uuid\":\"d230e2436bfa43c4889cfc55cef7d5b2\"}"
+  },
+  {
+   "ie6782ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6782ie3":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6782ie4":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6782ie5":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6782ie6":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "U16":[
+  {
+   "Unique ID":"ca4d2b64b6ec8380",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$6ie95",
+   "Origin Footprint":"TSSOP-54",
+   "Design Item ID":"HY57V561620CLT",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"HY57V561620CLT_1\",\"source\":\"\",\"uuid\":\"7adc1963bfb8409f9c5522c5db36a0d8\"}"
+  },
+  {
+   "ie6794ie4":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie5":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie6":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie7":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie8":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie9":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie10":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie11":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie12":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie13":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie14":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie15":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie16":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie17":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie18":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie19":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie20":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie21":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie22":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie23":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie24":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie25":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie26":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie27":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie28":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie29":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie30":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie31":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie32":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie33":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie34":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie35":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie36":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie37":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie38":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie39":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie40":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie41":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie42":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie43":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie44":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie45":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie46":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie47":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie48":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie49":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie50":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie51":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie52":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie53":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie54":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie55":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie56":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6794ie57":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "U20":[
+  {
+   "Unique ID":"bbc2f931070973b7",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$3ie172",
+   "Origin Footprint":"TSOP-48",
+   "Design Item ID":"SST36VF1601",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"SST36VF1601\",\"source\":\"\",\"uuid\":\"a7498da4a9d04a05afe3682c0539b182\"}"
+  },
+  {
+   "ie6806ie4":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie5":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie6":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie7":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie8":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie9":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie10":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie11":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie12":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie13":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie14":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie15":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie16":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie17":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie18":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie19":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie20":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie21":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie22":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie23":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie24":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie25":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie26":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie27":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie28":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie29":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie30":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie31":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie32":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie33":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie34":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie35":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie36":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie37":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie38":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie39":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie40":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie41":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie42":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie43":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie44":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie45":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie46":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie47":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie48":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie49":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie50":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6806ie51":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "Y1":[
+  {
+   "Description":"Crystal",
+   "Unique ID":"9790cc8ece124e27",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$3ie245",
+   "Origin Footprint":"XTAL-D",
+   "Design Item ID":"CRYSTAL",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"13M\",\"source\":\"\",\"uuid\":\"f8bce250be3c4e4d842ecbb81614b578\"}"
+  },
+  {
+   "ie6818ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6818ie3":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6818ie4":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6818ie5":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "Y2":[
+  {
+   "Description":"Crystal",
+   "Unique ID":"54aa28710a128dff",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$3ie256",
+   "Origin Footprint":"XTAL-D",
+   "Design Item ID":"CRYSTAL",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"32.768K\",\"source\":\"\",\"uuid\":\"37099129c94c48d8bc5dda53c583f065\"}"
+  },
+  {
+   "ie6831ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6831ie3":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6831ie4":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6831ie5":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "B3":[
+  {
+   "Name":"",
+   "Unique ID":"59ebc5b9f47974cb",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie355",
+   "Origin Footprint 1":"0603",
+   "Design Item ID":"INDUCTOR",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"INDUCTOR\",\"source\":\"\",\"uuid\":\"536d785d026f4906a3922e68c4de4540\"}"
+  },
+  {
+   "ie6844ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6844ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "C72":[
+  {
+   "Description":"Capacitor",
+   "Unique ID":"4c445f6b18a98c19",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$5ie223",
+   "Origin Footprint":"0603C",
+   "Design Item ID":"CAP",
+   "Library Name":"SMARTARM3250开发板元件原理图库_090824",
+   "DeviceName":"{\"name\":\"104\",\"source\":\"\",\"uuid\":\"c81cc39dc72948be8ab74905a485eb45\"}"
+  },
+  {
+   "ie6857ie1":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6857ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ],
+ "J1":[
+  {
+   "Unique ID":"51bfc0e5166a1c40",
+   "Reuse Block":"",
+   "Group ID":"",
+   "Channel ID":"$4ie198",
+   "Origin Footprint":"DIP84",
+   "Design Item ID":"CONN PLUG 42 x 2",
+   "Library Name":"*",
+   "DeviceName":"{\"name\":\"CONN PLUG 42 x 2\",\"source\":\"\",\"uuid\":\"fe9608891e6b4e8d8b9aa30edd8a4861\"}"
+  },
+  {
+   "ie6870ie2":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie3":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie4":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie5":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie6":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie7":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie8":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie9":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie10":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie11":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie12":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie13":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie14":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie15":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie16":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie17":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie18":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie19":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie20":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie21":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie22":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie23":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie24":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie25":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie26":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie27":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie28":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie29":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie30":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie31":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie32":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie33":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie34":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie35":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie36":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie37":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie38":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie39":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie40":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie41":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie42":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie43":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie44":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie45":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie46":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie47":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie48":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie49":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie50":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie51":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie52":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie53":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie54":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie55":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie56":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie57":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie58":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie59":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie60":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie61":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie62":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie63":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie64":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie65":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie66":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie67":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie68":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie69":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie70":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie71":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie72":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie73":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie74":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie75":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie76":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie77":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie78":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie79":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie80":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie81":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie82":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie83":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie84":{
+    "pinClass":"",
+    "differentialPairClass":""
+   },
+   "ie6870ie85":{
+    "pinClass":"",
+    "differentialPairClass":""
+   }
+  }
+ ]
+}
