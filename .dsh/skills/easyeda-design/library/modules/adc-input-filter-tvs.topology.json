@@ -1,0 +1,22 @@
+{
+  "id": "adc-input-filter-tvs",
+  "name": "ADC 输入滤波 + 钳位（RC 低通 + TVS）",
+  "version": "1.0",
+  "evidence": "source-only（ADC 前端通用设计，待现场复现）",
+  "nets": ["ADC_CH", "SIGNAL_IN", "GND"],
+  "parts": [
+    { "designator": "R_F", "role": "filter", "value": "1k", "footprint": "0603" },
+    { "designator": "C_F", "role": "filter", "value": "100nF", "footprint": "0603" },
+    { "designator": "D_TVS", "role": "clamp", "ref": "双向 TVS 3.3V", "footprint": "SOD-323" }
+  ],
+  "connections": [
+    ["SIGNAL_IN", "R_F.1"], ["R_F.2", "ADC_CH"],
+    ["C_F.1", "ADC_CH"], ["C_F.2", "GND"],
+    ["D_TVS.1", "ADC_CH"], ["D_TVS.2", "GND"]
+  ],
+  "rules": [
+    "截止频率 f = 1/(2πRC)：1k+100nF ≈ 1.6kHz，按采样率选（f_c < fs/4）",
+    "TVS 钳位电压须低于 MCU 引脚容忍上限（3.3V IO 选 3.3V 工作电压型号）",
+    "TVS 放接口侧、RC 放 MCU 侧；ADC 脚 100nF 尽量近"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "esp32-usb-uart-autodownload",
+  "name": "ESP32 串口自动下载（CH340 + 双三极管 DTR/RTS 时序）",
+  "version": "1.0",
+  "evidence": "source-only（基于 Espressif 参考设计，待现场复现）",
+  "nets": ["USB_DP", "USB_DM", "TXD0", "RXD0", "EN", "IO0", "5V", "3V3", "GND"],
+  "parts": [
+    { "designator": "U_UART", "role": "usb-uart", "ref": "CH340C", "footprint": "SOP-16" },
+    { "designator": "Q1", "role": "npn", "ref": "S8050", "footprint": "SOT-23" },
+    { "designator": "Q2", "role": "npn", "ref": "S8050", "footprint": "SOT-23" },
+    { "designator": "R_DTR", "role": "base", "value": "10k", "footprint": "0603" },
+    { "designator": "R_RTS", "role": "base", "value": "10k", "footprint": "0603" },
+    { "designator": "C_VBUS", "role": "decoupling", "value": "100nF", "footprint": "0603" }
+  ],
+  "connections": [
+    ["U_UART.TXD", "RXD0"], ["U_UART.RXD", "TXD0"],
+    ["U_UART.DTR#", "R_DTR.1"], ["R_DTR.2", "Q1.B"],
+    ["Q1.C", "IO0"], ["Q1.E", "GND"],
+    ["U_UART.RTS#", "R_RTS.1"], ["R_RTS.2", "Q2.B"],
+    ["Q2.C", "EN"], ["Q2.E", "GND"]
+  ],
+  "rules": [
+    "下载时序：DTR/RTS 经两只 NPN 拉低 IO0/EN，实现自动进下载模式",
+    "CH340 内置晶振（C 尾缀）；12MHz 外置晶振为 N 尾缀",
+    "USB 差分走 90Ω，正反面走线长度差 ≤2%"
+  ]
+}

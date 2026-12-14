@@ -1,0 +1,19 @@
+{
+  "id": "power-indicator-led",
+  "name": "电源指示 LED（5V/3V3 轨）",
+  "version": "1.0",
+  "evidence": "source-only（通用指示，待现场复现）",
+  "nets": ["RAIL", "GND"],
+  "parts": [
+    { "designator": "LED_PWR", "role": "led", "ref": "XHS-PT-0805AC", "footprint": "0805" },
+    { "designator": "R_PWR", "role": "limit", "value": "1k", "footprint": "0603" }
+  ],
+  "connections": [
+    ["RAIL", "R_PWR.1"], ["R_PWR.2", "LED_PWR.A"], ["LED_PWR.K", "GND"]
+  ],
+  "rules": [
+    "5V 轨：I=(5-1.8)/1k≈3.2mA；3V3 轨≈1.5mA，亮度差别显著",
+    "低功耗板可去掉或加大到 10k（0.1mA 级）",
+    "放在电源入口，紧贴输入端"
+  ]
+}

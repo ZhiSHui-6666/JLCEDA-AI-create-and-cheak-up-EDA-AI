@@ -1,0 +1,25 @@
+{
+  "id": "crystal-oscillator-bare-mcu",
+  "name": "裸 MCU 晶振（含负载电容与反馈电阻，模组内置晶振时禁用）",
+  "version": "1.0",
+  "evidence": "source-only（通用晶振设计，待现场复现）",
+  "nets": ["XTAL_IN", "XTAL_OUT", "GND"],
+  "parts": [
+    { "designator": "Y1", "role": "crystal", "value": "8MHz", "footprint": "CRYSTAL-SMD_4P-L3.2-W2.5" },
+    { "designator": "C_X1", "role": "load", "value": "18pF", "footprint": "0603" },
+    { "designator": "C_X2", "role": "load", "value": "18pF", "footprint": "0603" },
+    { "designator": "R_FB", "role": "feedback", "value": "1M", "footprint": "0603", "note": "低功耗振荡可选" }
+  ],
+  "connections": [
+    ["Y1.1", "XTAL_IN"], ["C_X1.1", "XTAL_IN"], ["C_X1.2", "GND"],
+    ["Y1.2", "XTAL_OUT"], ["C_X2.1", "XTAL_OUT"], ["C_X2.2", "GND"],
+    ["Y1.3", "GND"], ["Y1.4", "GND"],
+    ["R_FB.1", "XTAL_IN"], ["R_FB.2", "XTAL_OUT"]
+  ],
+  "rules": [
+    "负载电容 CL 按晶振手册：C = 2×(CL − Cstray)，典型 18pF",
+    "晶振紧贴 MCU 两脚（理想中心距 60–120）；两脚走线等长对称",
+    "晶振下方铺地隔离，周围 3W 净空，禁高速线穿行",
+    "ESP32-S3 模组（WROOM）已内置 40MHz：禁止重复添加"
+  ]
+}

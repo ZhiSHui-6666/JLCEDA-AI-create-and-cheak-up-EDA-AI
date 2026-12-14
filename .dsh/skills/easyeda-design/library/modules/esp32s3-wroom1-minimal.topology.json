@@ -1,0 +1,28 @@
+{
+  "id": "esp32s3-wroom1-minimal",
+  "name": "ESP32-S3-WROOM-1 最小系统（模组，无晶振）",
+  "version": "1.0",
+  "evidence": "live-verified",
+  "nets": ["3V3", "GND", "EN", "IO0", "IO45", "IO46", "TXD0", "RXD0"],
+  "parts": [
+    { "designator": "U_MOD", "role": "module", "ref": "ESP32-S3-WROOM-1", "footprint": "WIRELM-SMD" },
+    { "designator": "R_EN", "role": "pull-up", "value": "10k", "footprint": "0603" },
+    { "designator": "C_EN", "role": "debounce", "value": "100nF", "footprint": "0603" },
+    { "designator": "C_SPI", "role": "decoupling", "value": "100nF", "footprint": "0603", "note": "IO45(VDD_SPI) 电源域" },
+    { "designator": "R_STRAP", "role": "pull-down", "value": "10k", "footprint": "0603", "note": "IO46 输入专用 strap" }
+  ],
+  "connections": [
+    ["U_MOD.2", "3V3"], ["U_MOD.1", "GND"], ["U_MOD.40", "GND"], ["U_MOD.41", "GND"],
+    ["U_MOD.3", "EN"], ["R_EN.1", "3V3"], ["R_EN.2", "EN"], ["C_EN.1", "EN"], ["C_EN.2", "GND"],
+    ["U_MOD.26", "3V3"], ["C_SPI.1", "3V3"], ["C_SPI.2", "GND"],
+    ["U_MOD.16", "IO46"], ["R_STRAP.1", "IO46"], ["R_STRAP.2", "GND"]
+  ],
+  "rules": [
+    "模组内置 40MHz 晶振：禁止外加晶振",
+    "禁 × 清单：IO0/IO45/IO46/TXD0/RXD0/EN/3V3/GND/EPAD（真 NC = 0）",
+    "EN = 10k 上拉 + 100nF（RC τ=1ms）",
+    "IO45 = VDD_SPI 电源域：3V3 + 100nF；IO46 = strap 输入：10k 下拉",
+    "天线净空：天线端板边 + 下方禁铜 ≥15mm",
+    "排针镜像：左列(pad1-15)→左侧排针，右列(pad24-41)→右侧排针，底排就近"
+  ]
+}

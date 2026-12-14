@@ -1,0 +1,24 @@
+{
+  "id": "rgb-led-3channel",
+  "name": "RGB LED 三路驱动（共阳/共阴两种接法）",
+  "version": "1.0",
+  "evidence": "source-only（通用指示电路，待现场复现）",
+  "nets": ["LED_R", "LED_G", "LED_B", "3V3", "GND"],
+  "parts": [
+    { "designator": "LED_RGB", "role": "rgb-led", "ref": "共阳 RGB 0805", "footprint": "0805" },
+    { "designator": "R_R", "role": "limit", "value": "1k", "footprint": "0603" },
+    { "designator": "R_G", "role": "limit", "value": "1k", "footprint": "0603" },
+    { "designator": "R_B", "role": "limit", "value": "1k", "footprint": "0603" }
+  ],
+  "connections": [
+    ["LED_RGB.A", "3V3"],
+    ["LED_RGB.KR", "R_R.1"], ["R_R.2", "LED_R"],
+    ["LED_RGB.KG", "R_G.1"], ["R_G.2", "LED_G"],
+    ["LED_RGB.KB", "R_B.1"], ["R_B.2", "LED_B"]
+  ],
+  "rules": [
+    "三色亮度不均时按 Vf 分档调阻：红 1.8V→1.5k，绿/蓝 3.0V→330~470",
+    "共阴极则共脚接地、MCU 输出高电平点亮（推挽可）",
+    "丝印标清 R/G/B 与极性"
+  ]
+}

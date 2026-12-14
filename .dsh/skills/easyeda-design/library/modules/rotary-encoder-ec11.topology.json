@@ -1,0 +1,25 @@
+{
+  "id": "rotary-encoder-ec11",
+  "name": "旋转编码器（EC11 含按键，RC 消抖）",
+  "version": "1.0",
+  "evidence": "source-only（EC11 典型应用，待现场复现）",
+  "nets": ["ENC_A", "ENC_B", "ENC_SW", "GND"],
+  "parts": [
+    { "designator": "EC11", "role": "encoder", "ref": "EC11 带开关", "footprint": "EC11-SMD" },
+    { "designator": "R_EA", "role": "pull-up", "value": "10k", "footprint": "0603" },
+    { "designator": "R_EB", "role": "pull-up", "value": "10k", "footprint": "0603" },
+    { "designator": "R_SW", "role": "pull-up", "value": "10k", "footprint": "0603" },
+    { "designator": "C_A", "role": "debounce", "value": "100nF", "footprint": "0603" },
+    { "designator": "C_B", "role": "debounce", "value": "100nF", "footprint": "0603" }
+  ],
+  "connections": [
+    ["EC11.A", "ENC_A"], ["R_EA.1", "3V3"], ["R_EA.2", "ENC_A"], ["C_A.1", "ENC_A"], ["C_A.2", "GND"],
+    ["EC11.B", "ENC_B"], ["R_EB.1", "3V3"], ["R_EB.2", "ENC_B"], ["C_B.1", "ENC_B"], ["C_B.2", "GND"],
+    ["EC11.SW1", "ENC_SW"], ["R_SW.1", "3V3"], ["R_SW.2", "ENC_SW"],
+    ["EC11.SW2", "GND"]
+  ],
+  "rules": [
+    "A/B 接 MCU 边沿中断脚（优先有编码器模式的定时器通道）",
+    "软件消抖为主，RC 起辅助；机械型双接点注意相位"
+  ]
+}

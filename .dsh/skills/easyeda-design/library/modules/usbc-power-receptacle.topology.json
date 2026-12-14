@@ -1,0 +1,24 @@
+{
+  "id": "usbc-power-receptacle",
+  "name": "USB-C 供电入口（Type-C 5V，仅供电）",
+  "version": "1.0",
+  "evidence": "live-verified",
+  "nets": ["5V", "GND", "CC1", "CC2"],
+  "parts": [
+    { "designator": "J1", "role": "connector", "ref": "GT-USB-7010E", "footprint": "USB-C-SMD", "note": "贴板边、开口朝外，壳脚 1-4 接 GND" },
+    { "designator": "R_CC1", "role": "pull-down", "value": "5.1k", "footprint": "0603" },
+    { "designator": "R_CC2", "role": "pull-down", "value": "5.1k", "footprint": "0603" }
+  ],
+  "connections": [
+    ["J1.A4B9", "5V"], ["J1.B4A9", "5V"], ["J1.A1B12", "GND"], ["J1.B1A12", "GND"],
+    ["J1.1", "GND"], ["J1.2", "GND"], ["J1.3", "GND"], ["J1.4", "GND"],
+    ["J1.A5", "CC1"], ["R_CC1.1", "CC1"], ["R_CC1.2", "GND"],
+    ["J1.B5", "CC2"], ["R_CC2.1", "CC2"], ["R_CC2.2", "GND"]
+  ],
+  "nc": ["J1.A6", "J1.A7", "J1.A8", "J1.B6", "J1.B7", "J1.B8"],
+  "rules": [
+    "CC 各 5.1k 下拉保证 C-to-C 取电",
+    "SBU/D± 纯供电板打 ×（真 NC）",
+    "壳脚必须接 GND（ESD 泄放），不可悬空"
+  ]
+}

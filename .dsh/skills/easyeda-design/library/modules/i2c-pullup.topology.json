@@ -1,0 +1,19 @@
+{
+  "id": "i2c-pullup",
+  "name": "I2C 上拉（4.7k 标准 / 400kHz）",
+  "version": "1.0",
+  "evidence": "source-only（I2C 规范，待现场复现）",
+  "nets": ["I2C_SCL", "I2C_SDA", "3V3"],
+  "parts": [
+    { "designator": "R_SCL", "role": "pull-up", "value": "4.7k", "footprint": "0603" },
+    { "designator": "R_SDA", "role": "pull-up", "value": "4.7k", "footprint": "0603" }
+  ],
+  "connections": [
+    ["R_SCL.1", "3V3"], ["R_SCL.2", "I2C_SCL"],
+    ["R_SDA.1", "3V3"], ["R_SDA.2", "I2C_SDA"]
+  ],
+  "rules": [
+    "标准模式 100kHz→4.7k；快速模式 400kHz→2.2k~4.7k；长走线/多从机用 2.2k",
+    "上拉靠近主 MCU 侧；两条线并行走线防串扰（间距 3W）"
+  ]
+}

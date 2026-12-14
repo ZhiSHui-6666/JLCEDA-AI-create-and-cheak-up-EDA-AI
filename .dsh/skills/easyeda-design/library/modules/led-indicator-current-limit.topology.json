@@ -1,0 +1,20 @@
+{
+  "id": "led-indicator-current-limit",
+  "name": "GPIO LED 指示（限流）",
+  "version": "1.0",
+  "evidence": "live-verified",
+  "nets": ["GPIO_TARGET", "LED_K", "GND"],
+  "parts": [
+    { "designator": "LED", "role": "led", "ref": "XHS-PT-0805AC", "footprint": "0805" },
+    { "designator": "R_LIM", "role": "current-limit", "value": "1k", "footprint": "0603" }
+  ],
+  "connections": [
+    ["LED.A", "GPIO_TARGET"], ["LED.K", "LED_K"],
+    ["R_LIM.1", "LED_K"], ["R_LIM.2", "GND"]
+  ],
+  "rules": [
+    "I = (3.3 - Vf)/R；1k → ≈1.3mA（低亮省电）",
+    "极性：A 朝 GPIO、K 经电阻到地（丝印标极性）",
+    "阳极朝电流来向摆放"
+  ]
+}

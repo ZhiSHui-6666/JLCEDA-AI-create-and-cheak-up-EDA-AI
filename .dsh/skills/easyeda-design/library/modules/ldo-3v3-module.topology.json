@@ -1,0 +1,25 @@
+{
+  "id": "ldo-3v3-module",
+  "name": "5V→3.3V LDO 电源模块（含输入/输出去耦）",
+  "version": "1.0",
+  "evidence": "live-verified",
+  "nets": ["5V", "3V3", "GND"],
+  "parts": [
+    { "designator": "U_LDO", "role": "regulator", "ref": "RT9013-33GB", "footprint": "SOT-23-5" },
+    { "designator": "C_IN", "role": "decoupling", "value": "10uF", "footprint": "0603", "note": "紧贴 VIN" },
+    { "designator": "C_OUT", "role": "decoupling", "value": "10uF", "footprint": "0603", "note": "紧贴 VOUT" },
+    { "designator": "C_HF", "role": "decoupling", "value": "100nF", "footprint": "0603", "note": "负载侧高频退耦" }
+  ],
+  "connections": [
+    ["U_LDO.1", "5V"], ["C_IN.1", "5V"], ["C_IN.2", "GND"],
+    ["U_LDO.3", "5V"], ["U_LDO.2", "GND"],
+    ["U_LDO.5", "3V3"], ["C_OUT.1", "3V3"], ["C_OUT.2", "GND"], ["C_HF.1", "3V3"], ["C_HF.2", "GND"]
+  ],
+  "nc": ["U_LDO.4"],
+  "rules": [
+    "C_IN 贴 VIN 脚、C_OUT 贴 VOUT 脚（越短越好，≤60mil）",
+    "EN 接 VIN（常通）；NC 脚打 ×",
+    "LDO 损耗 (5-3.3)V×I 需铺铜散热，>0.3W 注意热区",
+    "布线：5V 20mil / 3V3 20mil，GND 靠铺铜"
+  ]
+}

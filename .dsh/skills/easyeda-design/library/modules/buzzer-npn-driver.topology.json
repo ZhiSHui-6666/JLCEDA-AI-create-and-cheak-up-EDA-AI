@@ -1,0 +1,24 @@
+{
+  "id": "buzzer-npn-driver",
+  "name": "蜂鸣器驱动（NPN + 续流二极管 + 基极限流）",
+  "version": "1.0",
+  "evidence": "source-only（通用驱动电路，待现场复现）",
+  "nets": ["BUZZ_CTRL", "BUZZ_P", "GND"],
+  "parts": [
+    { "designator": "Q_B", "role": "npn", "ref": "S8050", "footprint": "SOT-23" },
+    { "designator": "R_B", "role": "base-limit", "value": "1k", "footprint": "0603" },
+    { "designator": "D_F", "role": "flyback", "ref": "1N4148", "footprint": "SOD-323" },
+    { "designator": "BZ1", "role": "buzzer", "ref": "无源蜂鸣器 5V", "footprint": "BUZZER-12x9.5" }
+  ],
+  "connections": [
+    ["R_B.1", "BUZZ_CTRL"], ["R_B.2", "Q_B.B"],
+    ["Q_B.E", "GND"],
+    ["Q_B.C", "BUZZ_P"], ["D_F.K", "BUZZ_P"], ["D_F.A", "GND"],
+    ["BZ1.2", "BUZZ_P"], ["BZ1.1", "5V"]
+  ],
+  "rules": [
+    "无源蜂鸣器需 PWM；有源蜂鸣器直接电平",
+    "续流二极管必须贴蜂鸣器（感性负载反压）",
+    "基极限流：Ib = (Vio − 0.7)/R_B，取 3~5mA 足够饱和"
+  ]
+}

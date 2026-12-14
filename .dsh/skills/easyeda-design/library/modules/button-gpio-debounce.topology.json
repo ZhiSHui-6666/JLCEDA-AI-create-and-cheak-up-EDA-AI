@@ -1,0 +1,21 @@
+{
+  "id": "button-gpio-debounce",
+  "name": "用户按键（GPIO 上拉 + 消抖）",
+  "version": "1.0",
+  "evidence": "live-verified",
+  "nets": ["GPIO_TARGET", "3V3", "GND"],
+  "parts": [
+    { "designator": "SW", "role": "switch", "ref": "TS-1185 系列", "footprint": "SW-SMD 6x6" },
+    { "designator": "R_PU", "role": "pull-up", "value": "10k", "footprint": "0603" },
+    { "designator": "C_DB", "role": "debounce", "value": "100nF", "footprint": "0603" }
+  ],
+  "connections": [
+    ["SW.1", "GPIO_TARGET"], ["R_PU.1", "3V3"], ["R_PU.2", "GPIO_TARGET"],
+    ["C_DB.1", "GPIO_TARGET"], ["C_DB.2", "GND"], ["SW.2", "GND"]
+  ],
+  "rules": [
+    "IO0 等 strap 脚做按键时禁止打 ×；上拉保证默认高电平",
+    "τ = 10k×100nF = 1ms 消抖",
+    "按键贴板边可触及；R/C 紧贴按键"
+  ]
+}

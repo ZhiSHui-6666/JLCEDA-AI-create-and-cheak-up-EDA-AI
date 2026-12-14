@@ -1,0 +1,27 @@
+{
+  "id": "buck-5v-sync",
+  "name": "同步降压 5V（USB 5V 稳压或 12V→5V）",
+  "version": "1.0",
+  "evidence": "source-only（SY8089 类参考设计，待现场复现）",
+  "nets": ["VIN", "5V", "GND", "EN_BUCK"],
+  "parts": [
+    { "designator": "U_BUCK", "role": "buck", "ref": "SY8089", "footprint": "SOT-23-5" },
+    { "designator": "L1", "role": "inductor", "value": "2.2uH", "footprint": "0805" },
+    { "designator": "C_IN", "role": "decoupling", "value": "10uF", "footprint": "0603" },
+    { "designator": "C_OUT", "role": "decoupling", "value": "22uF", "footprint": "0603" },
+    { "designator": "C_FF", "role": "feedforward", "value": "100pF", "footprint": "0603" },
+    { "designator": "R_EN", "role": "pull-up", "value": "100k", "footprint": "0603" }
+  ],
+  "connections": [
+    ["U_BUCK.IN", "VIN"], ["C_IN.1", "VIN"], ["C_IN.2", "GND"],
+    ["U_BUCK.SW", "L1.1"], ["L1.2", "5V"],
+    ["C_OUT.1", "5V"], ["C_OUT.2", "GND"],
+    ["U_BUCK.EN", "EN_BUCK"], ["R_EN.1", "VIN"], ["R_EN.2", "EN_BUCK"]
+  ],
+  "rules": [
+    "热回路最小：C_IN(+) → U_BUCK.SW → L1 → C_OUT(+) → 地 围成最小环",
+    "L1 紧贴 SW 脚；C_OUT 紧贴 L1 输出",
+    "SW 节点铜皮最小化（噪声源）",
+    "EN 100k 上拉常通（可接 MCU 控制）"
+  ]
+}
