@@ -1,0 +1,20 @@
+{
+  "unit":"mil",
+  "target":{"kind":"pcb","projectId":"demo","documentId":"demo-layout"},
+  "copperCount":4,
+  "layerList":[
+    {"id":1,"type":"SIGNAL","layerStatus":1},
+    {"id":15,"type":"SIGNAL","layerStatus":1},
+    {"id":16,"type":"SIGNAL","layerStatus":2},
+    {"id":2,"type":"SIGNAL","layerStatus":1},
+    {"id":17,"type":"SIGNAL","layerStatus":0}
+  ],
+  "stack":{"layers":[{"kind":"copper","layerId":1},{"kind":"dielectric","layerId":361},{"kind":"copper","layerId":2}]},
+  "rules":{"name":"JLCPCB Capability(Two Layers Board)"},
+  "Line":[
+    {"id":"a","Layer":1,"Net":"IN","StartX":20,"StartY":20,"EndX":50,"EndY":20},
+    {"id":"b","Layer":15,"Net":"SENSE","StartX":10,"StartY":60,"EndX":90,"EndY":60},
+    {"id":"c","Layer":16,"Net":"OUT","StartX":40,"StartY":10,"EndX":40,"EndY":80}
+  ],
+  "Arc":[],"Fill":[],"Pour":[],"Poured":[],"Pad":[],"Polyline":[]
+}

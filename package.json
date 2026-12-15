@@ -1,8 +1,15 @@
 {
   "name": "cli-eda",
-  "version": "0.1.0",
+  "version": "2.3.0",
   "private": true,
   "type": "module",
   "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "test": "node --test test/launcher.test.mjs test/pcb-v02.test.mjs test/regressions.test.mjs test/sch-v03.test.mjs test/sch-zones.test.mjs test/sch-flow.test.mjs test/release-22.test.mjs test/release-23.test.mjs",
+    "test:python": "python -B -X utf8 -m unittest discover -s test -p \"test_*.py\"",
+    "learn": "python -X utf8 tools/learn.py",
+    "cases": "node tools/knowledge.mjs",
+    "schematic": "node tools/sch-layout.mjs",
+    "pack:github": "python -B -X utf8 tools/package_github.py"
+  }
 }

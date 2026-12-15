@@ -1,0 +1,7 @@
+{
+  "unit":"mil", "net":"DEMO", "bounds":[0,0,500,300], "clearance":6,
+  "start":[40,100,1], "end":[451.5,167.25,1], "grid":10,
+  "width":8, "layers":[1,2], "via":{"hole":12,"diameter":24,"cost":90},
+  "viaKeepouts":[[30,90,50,110],[440,157,462,178]],
+  "obstacles":[{"box":[210,0,260,300],"layer":1},{"box":[110,60,160,130],"layer":2}]
+}

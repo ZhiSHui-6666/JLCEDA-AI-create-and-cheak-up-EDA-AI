@@ -5,7 +5,9 @@ description: 对已有 PCB 逐项核查并给出是否可以打样的结论。
 
 # PCB 打样前审查
 
-先运行默认 `node tools/pcb-gate.mjs` 和 `node tools/eda-selfcheck.mjs`，再对下面十二类记录适用性、测量和依据。
+按[执行步骤](../eda-execution/SKILL.md)取得新快照，运行 `node tools/pcb-audit.mjs <快照.json>` 补查重复段、回路、过孔和填充记录。候选项逐项解释，几何近似的局限见[工具说明](../../../docs/pcb-tools.md)。
+
+先运行 `node tools/pcb-gate.mjs --stack 层数决策.json --out 现场门禁.json` 和 `node tools/eda-selfcheck.mjs --stack 层数决策.json`，核对 stack.counts、active、physical、usage、reference 和 pending。零飞线与零 DRC 仍须核验用层与参考连续性。核对 [2.3 装配证据](../../../docs/pcb-quality.md)，模型表面、位号、丝印外框、阻焊开窗、钻孔及锡膏分别记录。封装自带孔核实工艺后才关闭。再对下面十二类记录适用性、测量和依据。
 
 | 类别 | 审查内容 |
 |---|---|

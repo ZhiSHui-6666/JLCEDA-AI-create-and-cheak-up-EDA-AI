@@ -1,0 +1,26 @@
+{
+  "unit": "10mil",
+  "area": [0, 0, 1000, 720],
+  "keepouts": [[700, 0, 1000, 180]],
+  "clearance": {"page":30, "frame":20, "part":20, "label":15, "wire":10, "keepout":20},
+  "title": 35,
+  "blocks": [
+    {
+      "name":"信号指示模块",
+      "layout":"信号指示模块 · 版式 01",
+      "parts":[
+        {"ref":"J1","from":"J1","angle":0,"body":[-18,-25,18,25],"pins":[[25,20],[25,-20]],"labels":[{"text":"J1","box":[-10,31,10,44]}]},
+        {"ref":"R1","from":"R1","angle":0,"body":[-15,-6,15,6],"pins":[[-20,0],[20,0]],"labels":[{"text":"R1","box":[-9,12,10,24]}]},
+        {"ref":"D1","from":"D1","angle":90,"body":[-10,-10,10,10],"pins":[[0,20],[0,-20]],"labels":[{"text":"D1","box":[14,0,35,13]}]}
+      ]
+    },
+    {
+      "name":"测试接口模块",
+      "parts":[
+        {"ref":"J2","role":"input","angle":0,"body":[-20,-22,20,22],"pins":[[30,0]],"labels":[{"text":"J2","box":[-11,26,11,39]}]},
+        {"ref":"TP1","role":"output","angle":0,"body":[-10,-10,10,10],"pins":[[-15,0]],"labels":[{"text":"TP1","box":[-12,18,12,31]}]}
+      ]
+    }
+  ],
+  "links":[["J1","R1"],["R1","D1"],["J2","TP1"]]
+}

@@ -8,7 +8,11 @@
  * 退出码：0 = 无 error 级问题；1 = 有 error；2 = 连接不可用
  */
 import process from 'node:process';
+import {readFileSync} from 'node:fs';
+import {decideStack} from '../lib/pcb-stack.mjs';
 import { classifySch } from './drc-severity.mjs';
+import { inspectLayers,readLayerFacts } from '../lib/pcb-layers.mjs';
+import { ratlines, drcSummary } from '../lib/pcb-checks.mjs';
 
 import { connect, runMain } from '../lib/eda.mjs';
 const wantStatus = process.argv.includes('--status');
@@ -104,42 +108,23 @@ if (isPcb) {
 
   await run('检查空网络走线', async () => {
     const tracks = (await eda.pcb_PrimitiveLine.getAll()) || [];
-    const noNet = tracks.filter((t) => !t || !t.net).length;
+    const noNet = tracks.filter((t) => !t || !t.getState_Net()).length;
     if (noNet) add('warn', 'TRACK_NO_NET', noNet + ' 段走线没有网络名');
     return noNet;
   });
 
-  await run('检查未布线网络', async () => {
-    const nets = (await eda.pcb_Net.getAllNets()) || [];
-    const unrouted = [];
-    for (const n of nets) {
-      const name = n && (n.net || n.name);
-      if (!name) continue;
-      try {
-        const len = await eda.pcb_Net.getNetLength(name);
-        if (len === 0) unrouted.push(name);
-      } catch {}
-    }
-    out.stats.unrouted = unrouted.length;
-    if (unrouted.length) add('warn', 'UNROUTED', unrouted.length + ' 个网络未布线: ' + unrouted.slice(0, 10).join(', '));
-    return unrouted.length;
+  await run('核对实际 PCB 飞线', async () => {
+    const rats = await (${ratlines.toString()})(eda.pcb_Document);
+    const names = [...new Set(rats.items.map(item=>item.net))];
+    out.stats.ratlines = rats.total;
+    out.stats.unrouted = names.length;
+    if(rats.total) add('error','UNROUTED',rats.total+' 条飞线，涉及 '+names.slice(0,10).join(', '));
+    return rats.total;
   });
-
   await run('PCB DRC', async () => {
-    const v = await eda.pcb_Drc.check(true, false, true);
-    if (Array.isArray(v)) {
-      const by = {};
-      for (const it of v) {
-        const k = (it.type || '?') + '/' + (it.rule || '?');
-        by[k] = (by[k] || 0) + 1;
-      }
-      const errs = Object.keys(by).filter((k) => k.indexOf('error') === 0);
-      for (const k of errs) add('error', 'PCB_DRC', k + ' x' + by[k]);
-      if (errs.length === 0 && v.length) add('warn', 'PCB_DRC_WARN', v.length + ' 项警告');
-      return v.length + ' 项 (' + Object.keys(by).map((k) => k + ':' + by[k]).join(', ') + ')';
-    }
-    if (v === false) add('error', 'PCB_DRC', 'PCB DRC 未通过');
-    return String(v);
+    const counts = (${drcSummary.toString()})(await eda.pcb_Drc.checkDetailed({includeGroups:true}));
+    for(const item of counts.det) add('error','PCB_DRC',item);
+    return counts.det.join(', ') || '0';
   });
 }
 
@@ -210,6 +195,24 @@ export async function main() {
   if (target.kind === 'schematic') await cli.waitConsistent();
   const raw = await cli.exec(PAYLOAD);
   const report = typeof raw === 'string' ? JSON.parse(raw) : raw;
+  if(target.kind==='pcb'){
+    const board=await cli.exec('return await ('+readLayerFacts.toString()+')(eda);');
+    const pos=process.argv.indexOf('--stack');
+    if(pos!==-1&&!process.argv[pos+1])throw Error('--stack 需要层数决策文件');
+    board.target=target;
+    const review=pos===-1?inspectLayers(board,{}, {partial:true}):
+      decideStack(JSON.parse(readFileSync(process.argv[pos+1],'utf8').replace(/^\uFEFF/,'')),board,{partial:true});
+    report.stats.layers=review;
+    for(const msg of review.issues)report.issues.push({sev:'error',code:'PCB_LAYER_CONFLICT',msg});
+    for(const msg of [...review.missing,...review.warnings])report.issues.push({sev:'warn',code:'PCB_LAYER_REVIEW',msg});
+    report.summary={errors:report.issues.filter(i=>i.sev==='error').length,warns:report.issues.filter(i=>i.sev==='warn').length};
+    report.target=target;report.server=cli.server;report.sessionId=cli.session.sessionId;
+    if(review.missing.length&&!report.summary.errors){
+      console.log(JSON.stringify({...report,verdict:'INCOMPLETE'},null,2));
+      await cli.requireDocument(target.kind,target);
+      return 2;
+    }
+  }
   await cli.requireDocument(target.kind, target);
   if (report.checks.some(check => !check.pass)) {
     throw new Error('自查缺测: ' + report.checks.filter(check => !check.pass).map(check => check.name).join(', '));

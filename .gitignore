@@ -21,3 +21,13 @@ _tmp/
 *.pem
 *.key
 *.token
+/PCB设计基础/
+/.dsh/knowledge/local/
+/.dsh/memory/local/
+__pycache__/
+/dist/
+/.dsh/skills/easyeda-design/library/modules/power/
+*.7z
+*.pyc
+*.pcb-snapshot.json
+*.sch-snapshot.json

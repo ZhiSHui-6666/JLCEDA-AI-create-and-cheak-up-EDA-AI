@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>PCB 模块库 · CLI EDA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 "Microsoft YaHei",sans-serif;color:#152d39;background:#edf2f3}
+header,section,nav,aside{background:white}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:14px 22px;border-bottom:1px solid #cedadd}h1,h2,p{margin:0}h1,h2{font-size:20px}h1{border-left:6px solid #00897a;padding-left:12px}
+header span{margin-left:auto}small,span,p{color:#516672}main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;padding:16px;max-width:1800px;margin:auto}
+nav,section,aside{border:1px solid #d9e2e5;border-radius:10px;overflow:hidden}nav{align-self:start;position:sticky;top:10px}
+section,aside,.search{padding:16px}aside{margin-top:12px;overflow-wrap:anywhere}input,button,select{font:inherit;color:inherit;background:white;padding:7px 10px;border:1px solid #bccacf;border-radius:6px;max-width:100%}
+input[type=search]{width:100%;margin-bottom:9px}label{display:inline-flex;gap:4px;align-items:center}
+button,select{cursor:pointer}button:hover{background:#eff8f7}#list{max-height:calc(100vh - 230px);overflow:auto}
+#list button{display:block;text-align:left;border:none;border-left:4px solid transparent;width:100%;border-top:1px solid #e1eaec;border-radius:0;padding:11px 14px;overflow-wrap:anywhere}
+#list button.active{background:#e4f5f2;border-left-color:#00897a}strong,b,small{display:block}
+#chip{color:#007567;font-size:15px}#stats{margin:10px 0 14px;display:flex;gap:6px;flex-wrap:wrap}
+summary{cursor:pointer;color:#516672}details{margin-top:10px}#info{white-space:pre-line;padding-top:6px}
+#version{max-width:100%;margin-left:auto}#list button b{display:flex;align-items:center;justify-content:space-between}
+#list button span{font-size:12px;font-weight:400}#list button small{padding-top:2px}
+#stats span{background:#eff5f6;border-radius:5px;padding:5px 10px;color:#233b46}
+canvas{width:100%;height:clamp(300px,52vh,700px);display:block;background:#102333;border-radius:7px;cursor:crosshair;touch-action:none}
+#controls{margin:10px 0}#net{max-width:240px}#legend{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0;font-size:12px}
+i{display:inline-block;border-radius:50%;width:9px;height:9px;margin-right:5px}#detail{margin:8px 0;font:14px/1.6 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#note{color:#884e16;margin-bottom:7px}#info{overflow-wrap:anywhere}#tag{background:#e6f2ee;padding:3px 8px;color:#086854;border-radius:4px}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:8px}nav{position:static}#list{max-height:160px}header span{margin-left:0}h2{font-size:17px}#version{margin-left:0}}
+</style>
+<header><h1>PCB 模块库</h1><a href="schematics.html">原理图版式库</a><span id="tag">本地只读 · 参考资料</span><span id="totals"></span></header>
+<main><nav><div class="search"><input type="search" id="q" placeholder="查模块、芯片或网络" aria-label="检索">
+<div class="row"><label><input id="routed" type="checkbox">仅带走线</label><select id="stack" aria-label="层数"><option value="">所有层数</option></select><small id="hits"></small></div></div><div id="list"></div></nav>
+<div id="board"><section><div class="row"><h2 id="title"></h2><span id="chip"></span><select id="version" aria-label="模块版本"></select></div><div id="stats"></div>
+<div id="controls" class="row"><select id="layer" aria-label="选择层"></select><select id="net" aria-label="选择网络"></select>
+<button id="reset">全图</button><small>滚轮缩放 · 拖动平移 · 点选元件</small></div>
+<canvas id="map" aria-label="原板直线走线与元件原点示意"></canvas><div id="legend"></div>
+<p>圆点为元件原点，空心圆为过孔。仅示意直线，未绘制焊盘外廓、圆弧、板框和实际覆铜。层数按启用铜层统计。</p></section>
+<aside><strong>局部信息</strong><div id="detail"></div><p id="note"></p><details id="provenance"><summary>来源与检索编号</summary><small id="info"></small></details></aside></div></main>
+<script type="application/json" id="data"><!--CASES--></script>
+<script>
+const $=id=>document.getElementById(id), all=JSON.parse($('data').textContent);
+const map=$('map'), ctx=map.getContext('2d'), color=['#ff897a','#69b8ff','#64dfc4','#ffce79','#bf9eff','#fc99d0','#d7da78','#9ad5e7'];
+let current,selected,zoom=1,tx=0,ty=0,drag=null,points=[];
+const routed=r=>r.stats.routedNets>0;
+$('totals').textContent=new Set(all.map(r=>r.family)).size+' 个模块 · '+all.length+' 个版本 · '+all.filter(routed).length+' 个版本含走线';
+for(const n of [...new Set(all.map(r=>r.stats.layers))].sort((a,b)=>a-b)) $('stack').add(new Option(n+' 层',n));
+function list(){
+ const q=$('q').value.toLowerCase().trim().split(/\s+/),n=$('stack').value;
+ const rows=all.filter(r=>(!n||r.stats.layers===+n)&&(!$('routed').checked||routed(r))&&
+  q.every(w=>[r.id,r.chip,r.title,...r.chips,...r.sheets,...r.nets].join(' ').toLowerCase().includes(w)));
+ const groups=new Map();
+ for(const r of rows){
+  if(!groups.has(r.family))groups.set(r.family,[]);
+  groups.get(r.family).push(r);
+ }
+ $('list').replaceChildren();$('hits').textContent=groups.size+' 个模块';$('board').hidden=!rows.length;
+ if(!rows.length){current=null;$('list').textContent='没有匹配的模块';return}
+ if(!rows.includes(current))openBoard(rows[0]);
+ const versions=groups.get(current.family);
+ $('version').replaceChildren(...versions.map(r=>new Option(r.variant+' · '+r.stats.layers+' 层',r.id,false,r===current)));
+ $('version').disabled=versions.length===1;
+ for(const [name,items] of groups){
+  const b=document.createElement('button'),title=document.createElement('b'),sub=document.createElement('small');
+  title.textContent=name;
+  const count=document.createElement('span');count.textContent=items.length+' 版';title.append(count);
+  sub.textContent=[...new Set(items.map(r=>r.chip))].join(' / ');
+  b.append(title,sub);b.classList.toggle('active',name===current.family);
+  b.onclick=()=>{if(name!==current.family){openBoard(items[0]);list()}};$('list').append(b);
+ }
+}
+$('version').onchange=()=>openBoard(all.find(r=>r.id===$('version').value));
+function openBoard(r){
+ current=r;selected=null;
+ $('title').textContent=r.family;$('chip').textContent=r.chip;
+ $('stats').replaceChildren();
+ for(const [k,v] of Object.entries({器件:'components',引脚记录:'pins',网络:'nets',直线:'lines',弧段:'arcs',过孔:'vias',覆铜定义:'pours'})){
+  const s=document.createElement('span');s.textContent=k+' '+r.stats[v];$('stats').append(s);
+ }
+ $('layer').replaceChildren(new Option('全部铜层',''));$('net').replaceChildren(new Option('全部网络',''));
+ $('legend').replaceChildren();
+ Object.entries(r.layers).forEach(([k,v],i)=>{
+  $('layer').add(new Option(k+' · '+v,k));
+  const dot=document.createElement('i'),label=document.createElement('span');
+  dot.style.background=color[i%color.length];label.append(dot,document.createTextNode(v));$('legend').append(label);
+ });
+ for(const n of r.nets) $('net').add(new Option(n,n));
+ $('note').textContent=r.cautions.join('。');$('provenance').open=false;
+ $('info').textContent='案例编号　'+r.id+'\n来源 SHA-256　'+r.sha256;
+ points=[...r.components.map(c=>[c.x,c.y]),...r.paths.flatMap(p=>[p.slice(2,4),p.slice(4,6)]),...r.vias.map(v=>v.slice(1,3))];
+ reset();
+}
+function reset(){
+ if(!current)return;
+ const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+ const [x,y,u,v]=points.length?[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]:[0,0,1,1];
+ zoom=.91*Math.min(map.clientWidth/Math.max(1,u-x),map.clientHeight/Math.max(1,v-y));
+ tx=(map.clientWidth-(u+x)*zoom)/2;ty=(map.clientHeight+(v+y)*zoom)/2;draw();
+}
+function draw(){
+ if(!current)return;
+ const d=devicePixelRatio||1;map.width=map.clientWidth*d;map.height=map.clientHeight*d;ctx.scale(d,d);
+ const r=current,layer=+$('layer').value,n=$('net').value,keys=Object.keys(r.layers);
+ const X=x=>x*zoom+tx,Y=y=>ty-y*zoom;
+ ctx.lineCap='round';
+ const paths=r.paths.filter(p=>p[0]&&!p[7]&&(!layer||p[1]===layer)&&keys.includes(String(p[1])));
+ for(const [net,l,x,y,u,v,w] of paths){
+   ctx.globalAlpha=n?(n===net?1:.06):.77;ctx.strokeStyle=color[keys.indexOf(String(l))%color.length];
+   ctx.lineWidth=Math.max(n===net?2:0.65,w*zoom);ctx.beginPath();ctx.moveTo(X(x),Y(y));ctx.lineTo(X(u),Y(v));ctx.stroke();
+ }
+ ctx.lineWidth=1;ctx.strokeStyle='#f0d297';
+ for(const [net,x,y,,diameter] of r.vias){
+  ctx.globalAlpha=n&&n!==net?.08:.85;ctx.beginPath();ctx.arc(X(x),Y(y),Math.max(1,diameter*zoom/2),0,Math.PI*2);ctx.stroke();
+ }
+ const pins=[], labels=[];
+ for(const c of r.components){
+   const hits=n?c.pins.filter(p=>p[1]===n):[];
+   for(const pin of hits) pins.push(c.ref+'.'+pin[0]);
+   if(layer&&c.layer!==layer)continue;
+   const x=X(c.x),y=Y(c.y),large=/^(U|IC|CPU)\d/.test(c.ref);
+   ctx.globalAlpha=n&&!hits.length?.15:1;
+   ctx.fillStyle=c===selected?'#ffb800':'#eefaff';
+   ctx.beginPath();ctx.arc(x,y,c===selected?6:large?3.4:1.8,0,Math.PI*2);ctx.fill();
+   if(c===selected||hits.length||(!n&&(large||zoom>1.2))){
+     ctx.font='bold 12px Consolas';ctx.strokeStyle='#102333';ctx.lineWidth=3;
+     const w=ctx.measureText(c.ref).width+5;
+     for(const [a,b] of [[x+5,y-5],[x+5,y+15],[x-w,y-5],[x-w,y+15]]){
+       if(a<0||a+w>map.clientWidth||b<13||b>map.clientHeight||
+          labels.some(([p,q,r])=>a<p+r&&p<a+w&&Math.abs(b-q)<15))continue;
+       labels.push([a,b,w]);ctx.strokeText(c.ref,a,b);ctx.fillText(c.ref,a,b);break;
+     }
+   }
+ }
+ const c=selected;
+ $('detail').textContent=(n?n+' · 当前视图 '+paths.filter(p=>p[0]===n).length+' 段直线 · 全网 '+pins.length+' 个引脚记录\n'+pins.slice(0,32).join(' ')+(pins.length>32?' …':'')+'\n':'')+
+ (c?[c.ref,c.model,c.footprint,'层 '+c.layer,c.angle+'°','('+c.x+', '+c.y+') mil'].join('   ')+'\n'+c.pins.slice(0,50).map(p=>p[0]+'→'+(p[1]||'空网')).join('  '):
+ '主器件　'+(r.chips.slice(0,10).join(' · ')||'请按原板位号核对'));
+}
+for(const id of ['q','stack','routed'])$(id).oninput=list;
+$('reset').onclick=reset;$('layer').onchange=()=>{selected=null;draw()};$('net').onchange=draw;
+map.onwheel=e=>{e.preventDefault();const factor=e.deltaY<0?1.2:1/1.2;
+ if(zoom*factor>.0001&&zoom*factor<80){tx=e.offsetX+(tx-e.offsetX)*factor;ty=e.offsetY+(ty-e.offsetY)*factor;zoom*=factor;draw()}};
+map.onpointerdown=e=>{map.setPointerCapture(e.pointerId);drag=[e.offsetX,e.offsetY,tx,ty]};
+map.onpointermove=e=>{if(drag){tx=drag[2]+e.offsetX-drag[0];ty=drag[3]+e.offsetY-drag[1];draw()}};
+map.onpointerup=e=>{
+ if(drag&&Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1])<4){
+  let best=15;selected=null;
+  for(const c of current.components){
+   if($('layer').value&&+$('layer').value!==c.layer)continue;
+   const d=Math.hypot(c.x*zoom+tx-e.offsetX,ty-c.y*zoom-e.offsetY);
+   if(d<best){selected=c;best=d}
+  }draw();
+ }drag=null;
+};
+map.onpointercancel=()=>drag=null;
+window.onresize=reset;list();
+</script></html>

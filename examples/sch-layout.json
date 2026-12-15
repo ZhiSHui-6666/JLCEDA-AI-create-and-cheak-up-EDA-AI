@@ -1,0 +1,32 @@
+{
+  "unit": "10mil",
+  "area": [20, 20, 920, 530],
+  "keepouts": [[695, 20, 920, 105]],
+  "gap": 12,
+  "grid": 5,
+  "title": 35,
+  "blocks": [
+    {
+      "name": "降压与反馈模块",
+      "layout": "DC-DC 降压模块 · 版式 01",
+      "parts": [
+        {"ref":"U1","role":"core","from":"U6","angle":0,"body":[-42,-35,42,35],"pins":[[-52,20],[52,20]],"labels":[{"text":"TPS54302DDCR","box":[-41,41,50,54]}]},
+        {"ref":"C1","from":"C8","angle":90,"body":[-9,-12,9,12],"labels":[{"text":"C1","box":[13,0,35,13]}]},
+        {"ref":"R1","from":"R7","angle":90,"body":[-7,-15,7,15],"labels":[{"text":"R1","box":[11,0,33,13]}]},
+        {"ref":"R2","from":"R9","angle":90,"body":[-7,-15,7,15],"labels":[{"text":"R2","box":[11,0,33,13]}]},
+        {"ref":"L1","from":"L1","angle":90,"body":[-18,-10,18,10],"labels":[{"text":"L1","box":[-10,14,12,27]}]},
+        {"ref":"C2","from":"C10","angle":90,"body":[-9,-12,9,12],"labels":[{"text":"C2","box":[13,0,35,13]}]},
+        {"ref":"C3","from":"C11","angle":90,"body":[-9,-12,9,12],"labels":[{"text":"C3","box":[13,0,35,13]}]}
+      ]
+    },
+    {
+      "name": "接口模块",
+      "parts": [
+        {"ref":"J1","role":"input","angle":0,"body":[-25,-30,25,30],"labels":[{"text":"接口","box":[-22,35,22,48]}]},
+        {"ref":"D1","role":"core","angle":90,"body":[-15,-15,15,15],"labels":[{"text":"保护","box":[-18,20,18,33]}]},
+        {"ref":"J2","role":"output","angle":180,"body":[-25,-30,25,30],"labels":[{"text":"输出","box":[-22,35,22,48]}]}
+      ]
+    }
+  ],
+  "links":[["C1","U1"],["U1","L1"],["L1","C2"],["C2","C3"],["R1","R2"],["J1","D1"],["D1","J2"]]
+}

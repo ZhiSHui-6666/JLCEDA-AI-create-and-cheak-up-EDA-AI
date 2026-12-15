@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>原理图版式库 · CLI EDA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163444;background:#eff4f6;font:14px/1.6 'Microsoft YaHei',sans-serif}
+header,.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{padding:16px 24px;border-bottom:1px solid #d6e0e4;background:white}
+h1,h2,p{margin:0}h1{font-size:21px;border-left:6px solid #008574;padding-left:12px}h2{font-size:17px}header a{margin-left:auto;color:#006858}
+main{display:grid;grid-template-columns:296px minmax(0,1fr);gap:14px;max-width:1900px;padding:16px;margin:auto}
+nav,section{border:1px solid #d9e2e5;border-radius:10px;background:white;padding:16px;min-width:0}
+input,select,button{font:inherit;color:inherit;background:white;border:1px solid #c2d1d5;border-radius:6px;padding:6px 10px;max-width:100%}
+button,select{cursor:pointer}input[type=search],#items button{width:100%}#items{max-height:calc(100vh - 210px);overflow:auto;margin-top:12px}
+#items button{padding:10px;text-align:left;border:none;border-bottom:1px solid #e0e9ed;border-radius:0;display:flex;justify-content:space-between}
+#items button.active,#items button:hover{background:#e2f4ee;color:#056c5f}#items button.active{border-left:4px solid #008574}
+small,span{color:#536b78}#variant{margin-left:auto}#stats{margin:10px 0;color:#056c5f}#note{color:#795414}
+svg{width:100%;height:clamp(340px,55vh,900px);border:1px solid #dde5e7;background:#f9fbfb;touch-action:none;cursor:grab}
+svg g{cursor:pointer}svg g:hover circle{fill:#e78610}#info{overflow-wrap:anywhere;min-height:48px}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:8px}#items{max-height:148px}#variant{margin:0}}
+</style>
+<header><h1>合成演示 · 原理图版式库</h1><span id="totals"></span><a href="catalog.html">PCB 模块库</a></header>
+<main><nav><input id="q" type="search" placeholder="查模块、型号或网络" aria-label="检索"><div id="items"></div></nav>
+<section><div class="bar"><h2 id="title"></h2><select id="variant" aria-label="版式"></select><button id="fit">适应页面</button></div>
+<p id="stats"></p><div class="bar"><select id="focus" aria-label="局部查看"></select><label><input id="wires" type="checkbox" checked> 导线</label><label><input id="names" type="checkbox" checked> 位号</label>
+<label><input id="flags" type="checkbox"> 旗标与网名</label><span>滚轮缩放，拖动平移，点元件查看相对位置</span></div>
+<svg id="map" aria-label="版式示意图"></svg><p id="info"></p><p id="note"></p>
+<small>蓝点为器件原点，绿色为原图线段，橙点为选中器件。未还原符号外形，网表、料号和电气性能待核。</small></section></main>
+<script>
+const all=[{"id":"sch-63233ce80b-c92a17eb70","family":"信号指示模块","projectModule":"信号指示模块","chip":"LED · 演示","conflicts":[],"doc":"demo-led","sha256":"63233ce80b35539d5bb52cf4afbffc78b87a5ef146785079430f012ae9085690","content":"ae4b22e0f856ccd39d94c620183b456b9780b96373ba5a9bbb6c92e54d0762b0","chips":["LED"],"stats":{"parts":3,"flags":0,"segments":7,"frames":1,"labels":3},"evidence":"synthetic","title":"信号指示模块 · 版式 01","copies":1,"parts":[{"angle":0,"key":"J1","labels":[{"angle":0,"field":"Designator","offset":[-8,30],"text":"J1"}],"mirror":false,"model":"输入接口","pos":[100,190],"ref":"J1","symbol":"输入接口","value":""},{"angle":0,"key":"R1","labels":[{"angle":0,"field":"Designator","offset":[-8,30],"text":"R1"}],"mirror":false,"model":"串联电阻","pos":[240,210],"ref":"R1","symbol":"串联电阻","value":""},{"angle":90,"key":"D1","labels":[{"angle":0,"field":"Designator","offset":[-8,30],"text":"D1"}],"mirror":false,"model":"LED","pos":[390,165],"ref":"D1","symbol":"LED","value":""}],"wires":[{"net":"IN","segments":[[125,210,220,210]]},{"net":"LED_A","segments":[[260,210,390,210],[390,210,390,185]]},{"net":"GND","segments":[[125,170,150,170],[150,170,150,110],[150,110,390,110],[390,110,390,145]]}],"flags":[],"labels":[],"frames":[[[35,60],[465,60],[465,300],[35,300],[35,60]]]}];
+const $=s=>document.getElementById(s),svg=$('map');
+let current,view,drag,selected;
+$('totals').textContent=new Set(all.map(r=>r.family)).size+' 个模块　'+all.length+' 个版式　'+all.reduce((s,r)=>s+r.copies,0)+' 页';
+function list(){
+ const terms=$('q').value.trim().toLowerCase().split(/\s+/);
+ const groups=new Map();
+ for(const r of all){
+  const index=[r.title,r.projectModule,r.id,...r.parts.map(p=>p.model),...r.wires.map(w=>w.net)].join(' ').toLowerCase();
+  if(!terms.every(t=>index.includes(t)))continue;
+  if(!groups.has(r.family))groups.set(r.family,[]);
+  groups.get(r.family).push(r);
+ }
+ $('items').replaceChildren();
+ const groupRows=[...groups].sort(([a],[b])=>Number(b==='USB 供电模块')-Number(a==='USB 供电模块'));
+ for(const [family,rows] of groupRows){
+  rows.sort((a,b)=>a.conflicts.length-b.conflicts.length);
+  const b=document.createElement('button');b.textContent=family;
+  const span=document.createElement('span');span.textContent=rows.length;b.append(span);
+  b.onclick=()=>{
+   for(const item of $('items').children)item.classList.toggle('active',b===item);
+   $('variant').replaceChildren(...rows.map(r=>new Option(r.title,r.id)));
+   $('variant').onchange=()=>{
+    current=rows.find(r=>r.id===$('variant').value);
+    const parts=[...current.parts].sort((a,b)=>Number(/^U/.test(b.ref))-Number(/^U/.test(a.ref)));
+    $('focus').replaceChildren(new Option('全页视图',''),...parts.map(p=>new Option(p.key+'　'+p.model.slice(0,18),p.key)));
+    fit();
+   };
+   $('variant').onchange();
+  };
+  $('items').append(b);
+ }
+ if(groups.size)$('items').firstChild.click();
+ else{current=null;svg.replaceChildren();$('variant').replaceChildren();$('focus').replaceChildren();$('title').textContent='暂无匹配版式';
+  for(const k of ['info','stats','note'])$(k).textContent=''}
+}
+function el(tag,attrs,text,parent=svg){
+ const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+ if(text!=null)e.textContent=text;parent.append(e);return e;
+}
+function update(){svg.setAttribute('viewBox',view.join(' '))}
+function fit(){
+ if(!current)return;
+ const r=current;
+ const pts=[...r.parts.map(p=>p.pos),...r.flags.map(p=>p.pos),...r.frames.flat(),
+ ...r.wires.flatMap(w=>w.segments.flatMap(s=>[s.slice(0,2),s.slice(2)]))];
+ if(!pts.length)pts.push([0,0]);
+ const x=pts.map(p=>p[0]),y=pts.map(p=>-p[1]);
+ view=[Math.min(...x)-45,Math.min(...y)-45,Math.max(...x)-Math.min(...x)+90,Math.max(...y)-Math.min(...y)+90];
+ $('focus').value='';selected=null;update();draw();
+}
+function draw(){
+ if(!current)return;
+ const r=current;svg.replaceChildren();
+ $('title').textContent=r.family;
+ $('stats').textContent=[r.stats.parts+' 个符号',r.stats.segments+' 段导线',r.stats.labels+' 处标注',r.copies+' 份来源',r.id].join('　');
+ $('note').textContent=r.conflicts.length?'库属性与位号存在冲突，涉及 '+r.conflicts.length+' 个符号，请核对实库。':'';
+ for(const line of r.frames)el('polyline',{points:line.map(([x,y])=>x+','+(-y)).join(' '),fill:'none',stroke:'#8496a6','stroke-dasharray':'6 3'});
+ if($('wires').checked)for(const w of r.wires)el('path',{d:w.segments.map(([a,b,c,d])=>'M'+a+' '+(-b)+'L'+c+' '+(-d)).join(' '),stroke:'#16866c',fill:'none','stroke-width':1.4});
+ if($('flags').checked)for(const f of [...r.flags,...r.labels])el('text',{x:f.pos[0],y:-f.pos[1],fill:'#9c4f19','font-size':10},f.name||f.text);
+ for(const p of r.parts){
+  const [x,y]=p.pos,g=el('g',{transform:'translate('+x+' '+(-y)+')'});
+  el('circle',{r:5,fill:p===selected?'#e78610':'#2c589c'},null,g);
+  const [a,b]=p.labels.find(l=>l.field==='Designator')?.offset??[6,6];
+  if($('names').checked)el('text',{x:a,y:-b,'font-size':11,fill:'#1b4474'},p.key,g);
+  el('title',{},p.key+' '+p.model,g);
+  g.onclick=()=>{selected=p;draw()};
+ }
+ const p=selected;
+ $('info').textContent=p?[p.key,p.identityConflict?'型号待核':p.model,'坐标 '+p.pos,p.angle+'°'+(p.mirror?' 镜像':''),'邻件偏移（10 mil）',
+ ...r.parts.filter(q=>q!==p).map(q=>[q.key,Math.round(q.pos[0]-p.pos[0]),Math.round(q.pos[1]-p.pos[1])])
+ .sort((a,b)=>Math.hypot(a[1],a[2])-Math.hypot(b[1],b[2])).slice(0,5).map(([k,x,y])=>k+' ('+x+', '+y+')')].join('　'):
+ '主要器件　'+(r.chips.slice(0,8).join(' · ')||'按位号查看');
+}
+const point=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+svg.onwheel=e=>{if(!current)return;e.preventDefault();const p=point(e),s=e.deltaY>0?1.2:1/1.2;
+ if(view[2]*s>20&&view[2]*s<1e5){view=[p.x+(view[0]-p.x)*s,p.y+(view[1]-p.y)*s,view[2]*s,view[3]*s];update()}};
+svg.onpointerdown=e=>{if(current&&e.target.closest('g')==null){drag=point(e);svg.setPointerCapture(e.pointerId)}};
+svg.onpointermove=e=>{if(drag){const p=point(e);view[0]+=drag.x-p.x;view[1]+=drag.y-p.y;update()}};
+svg.onpointerup=svg.onpointercancel=()=>drag=null;
+$('q').oninput=list;$('fit').onclick=fit;
+$('focus').onchange=()=>{
+ const p=current.parts.find(p=>p.key===$('focus').value);
+ if(!p)return fit();
+ selected=p;view=[p.pos[0]-210,-p.pos[1]-120,420,240];update();draw();
+};
+for(const k of ['wires','names','flags'])$(k).onchange=draw;
+list();
+</script></html>

@@ -1,0 +1,188 @@
+[
+  {
+    "id":"PLACE-004","stage":"placement","evidence":"offline-verified",
+    "tags":["装配","模型","干涉","间距","紧凑度"],
+    "when":"局部器件过近，周边却有明显空白",
+    "action":"先用 --assembly 采集，按 pcb-quality --partial 核实三维穿插和开窗。核对禁布原因、关键脚对与朝向后局部调整。外框接近仍要区分器件、丝印和位号。",
+    "source":"test/release-23.test.mjs，模型、丝印和关键脚距回归"
+  },
+  {
+    "id":"ROUTE-004","stage":"routing","evidence":"offline-verified",
+    "tags":["过孔","压孔","同网","换层","焊盘"],
+    "when":"走线可以直达焊盘但换层孔落在开窗或焊盘边缘",
+    "action":"把同网和起终点焊盘、开窗纳入 viaKeepouts。先同层直连，确需换层再引出下孔。区分孔心、钻孔切边、铜环与封装源自带孔，逐孔核实工艺。",
+    "source":"test/release-23.test.mjs，过孔分类和工艺例外"
+  },
+  {
+    "id":"SCH-006","stage":"schematic","evidence":"offline-verified",
+    "tags":["压线","网名","重描","绕线","版式"],
+    "when":"网表和 DRC 通过但网名贴线，分支原路折返或绕行",
+    "action":"用同版 SVG 比对每组端点和次数。检查 wireDrawing，先移网名属性，保留主干和每个接点。逐脚核实受影响组并重采。",
+    "source":"test/release-22.test.mjs，网名压线与反向重描"
+  },
+  {
+    "id":"PLACE-003","stage":"placement","evidence":"offline-verified",
+    "tags":["叠层","层数","双层","内层"],
+    "when":"准备确认布局，或编辑器读数和物理叠层不同",
+    "action":"建板后用 stack 决策与新快照核对层数、启用层号、板厂规则和图元用层。冲突或缺测时停写，不通过删内层解决。",
+    "source":"test/release-22.test.mjs，启用四层与物理双层冲突"
+  },
+  {
+    "id":"ROUTE-003","stage":"routing","evidence":"offline-verified",
+    "tags":["自动布线","授权","回流","铜层"],
+    "when":"布局通过准备布线，或零飞线准备验收",
+    "action":"默认逐网局部规划，禁止整板自动布线和导入。检查决策、实际用层及同层覆铜定义与填充，对照回流方案复核连通性。",
+    "source":"test/release-22.test.mjs，授权范围与未填充覆铜"
+  },
+  {
+    "id":"SCH-004","stage":"schematic","evidence":"offline-verified",
+    "tags":["网标","信号","主链","支路","短桩"],
+    "when":"同一区内大量同名短线，接收端到输出端无法沿线追踪",
+    "action":"按 mainPath 与支路锚点试排，传 --intent。先连每区信号树，再接跨区接口与电源。折线交点显式拆段，检查 flow.issues 和逐脚网表。",
+    "source":"test/sch-flow.test.mjs，断链与重复网标回归"
+  },
+  {
+    "id":"SCH-005","stage":"schematic","evidence":"offline-verified",
+    "tags":["选型","料号","供应商编号","器件标准化","ATTRMATCHCODE"],
+    "when":"多个阻容出现同类器件属性与供应商编号冲突",
+    "action":"展开警告组逐位号对照冻结料号与实值。不要复用旧料号改值。完成重新选料或更正绑定后，复核封装、网表、DRC 和 BOM。",
+    "source":"test/sch-flow.test.mjs，改值和两组警告回归"
+  },
+  {
+    "id":"SCH-003","stage":"schematic","evidence":"offline-verified",
+    "tags":["分区","框线","版式","自检"],
+    "when":"重排、落图或保存重开后需要确认框线及器件归属",
+    "action":"按冻结方案使用 --layout 逐框核对。检查所有引脚和整段可见文字，禁止分区共边或贴图纸外边。先定位、修复并复检再交付。",
+    "source":"test/sch-zones.test.mjs，分区边界与回读归属回归"
+  },
+  {
+    "id":"SCH-001","stage":"schematic","evidence":"offline-verified",
+    "tags":["版式","穿框","标注"],
+    "when":"分区框使用多段线或网名由旗标显示",
+    "action":"逐段检查有限框边和所有折点，核对长网标的文字范围。旗标中心距合格后仍检查是否叠字。",
+    "source":"test/sch-v03.test.mjs，穿框与长旗标回归"
+  },
+  {
+    "id":"SCH-002","stage":"schematic","evidence":"offline-verified",
+    "tags":["版式","局部修复","锁定"],
+    "when":"只需修改少数位号周围的摆放冲突",
+    "action":"用最新方案与指定可移动位号试修，核对 moves，冲突未减少时保留旧方案。",
+    "source":"test/sch-v03.test.mjs，局部修复与锁定回归"
+  },
+  {
+    "id": "PWR-001",
+    "evidence": "preference",
+    "stage": "design",
+    "tags": [
+      "电源",
+      "默认",
+      "LDO",
+      "Buck"
+    ],
+    "when": "用户未指定电源需求",
+    "action": "按输入、负载优先查 TPS5430-Q1、ME6217C33M5G、SY8088AAC，已有电源轨就省去相应级。",
+    "source": "用户提供的电源样例与偏好，见 easyeda-design/library/modules/README.md"
+  },
+  {
+    "id": "PLACE-001",
+    "evidence": "source-only",
+    "stage": "placement",
+    "tags": [
+      "晶振",
+      "crystal",
+      "去耦",
+      "摆放"
+    ],
+    "when": "晶振附近出线受阻",
+    "action": "按真实振荡脚分别比较晶振、负载电容的旋转与局部走线，核对器件外廓、回地路径和两条线的层。",
+    "source": "资料 d9b47a0743ba 第 11–13 页，项目器件手册优先"
+  },
+  {
+    "id": "PLACE-002",
+    "evidence": "source-only",
+    "stage": "placement",
+    "tags": [
+      "电源",
+      "power",
+      "PMIC",
+      "buck",
+      "布局"
+    ],
+    "when": "从参考板提取相对坐标",
+    "action": "先按器件型号和引脚网络找到锚点，核对封装原点、板面和旋转。按芯片旁路、回流、反馈分组比较，不能直接复制绝对坐标。",
+    "source": "PMIC 参考版 7d5d7862f0-300a1561、资料 aef02f446667 第 19–26 页"
+  },
+  {
+    "id": "ROUTE-001",
+    "evidence": "source-only",
+    "stage": "routing",
+    "tags": [
+      "重复",
+      "重线",
+      "回路",
+      "冗余",
+      "cycle"
+    ],
+    "when": "DRC 无错误但走线绕行",
+    "action": "对已有铜线建立连通关系，检查重叠段和非预期闭环。保留有意并联，复核焊盘、过孔、分支和完整网表后才决定清理范围。",
+    "source": "本地通信板专项前后对比，独立回路和近平行候选在专项优化后减少。仅作排查经验"
+  },
+  {
+    "id": "ROUTE-002",
+    "evidence": "offline-verified",
+    "stage": "routing",
+    "tags": [
+      "partial",
+      "飞线",
+      "检查",
+      "错误",
+      "未布通"
+    ],
+    "when": "局部检查通过后仍有连接错误",
+    "action": "检查目标网飞线和 DRC 连接明细。局部检查不阻断连接计数，完工必须运行全板检查。",
+    "source": "test/regressions.test.mjs 中 PCB 局部检查回归"
+  },
+  {
+    "id": "WIDTH-001",
+    "evidence": "offline-verified",
+    "stage": "routing",
+    "tags": [
+      "分层",
+      "线宽",
+      "规则",
+      "widths"
+    ],
+    "when": "同一网络存在不同线宽",
+    "action": "按层核对项目宽度规则并传入 --widths。同层局部收窄需独立审查，不能按实测值改写规则消除报警。",
+    "source": "tools/pcb-gate.mjs 线宽规则与 test/regressions.test.mjs"
+  },
+  {
+    "id": "GND-001",
+    "evidence": "source-only",
+    "stage": "pour",
+    "tags": [
+      "GND",
+      "铺铜",
+      "接地",
+      "回流",
+      "缝合"
+    ],
+    "when": "过孔只接一层导线或看起来孤立",
+    "action": "先核实际铜区、反焊盘、热焊盘和过孔的连通。不能单凭导线计数删除地孔。",
+    "source": "资料 d9b47a0743ba 第 14–17 页及本地通信板地铜复核经验"
+  },
+  {
+    "id": "API-001",
+    "evidence": "source-only",
+    "stage": "execution",
+    "tags": [
+      "超时",
+      "半落地",
+      "重试",
+      "timeout"
+    ],
+    "when": "调用超时或部分成功",
+    "action": "按会话、工程及文档核对对象 ID、网络和坐标，仅补缺失项。",
+    "source": "docs/cli.md，调用超时处理"
+  }
+]

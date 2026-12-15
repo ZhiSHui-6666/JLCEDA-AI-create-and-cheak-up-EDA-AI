@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * route-nets.mjs — 按「分区块 × 就近簇 + 同名旗标」布线（官方 CLI / Source API）
+ * route-nets.mjs — 同区信号先走实体线，电源与地允许端点旗标（官方 CLI / Source API）
  *
  * 实测机制（docs/WIRING-HANDOFF.md）：
  *   1. sch_SourcePrimitiveWire.add 每次创建一个独立导线组，组间端点重合也**不连通**
@@ -8,10 +8,18 @@
  *   2. 只有「折线顶点 = 引脚连接点」才连通；导线从引脚上穿过不连通
  *   3. 网络符号压在**本组导线端点**上才给这一组命名；同名旗标跨距离逻辑合并
  *
- * 拓扑：每个簇 = 一条脊柱（水平/竖直）+ 各脚引出 L 支线 + 一端立管挂旗标，整簇一次 add。
+ * 本地信号用一个带名导线组。分支显式拆段，电源与地才可使用逐脚旗标。
  */
 import { connect, runMain } from '../lib/eda.mjs';
 import { CREATE_BATCH_SIZE, FLAG_GAP } from '../lib/rules.mjs';
+import { frameIssues, touches, segments, outline, overlap, textBox, inside } from '../lib/sch-visual.mjs';
+import { constraints, contentBox, frameLimits, inset, sameFrame, verifyIdentity } from '../lib/sch-zones.mjs';
+import { localTree, signalOrder } from '../lib/sch-local-router.mjs';
+import { isRail, auditFlow, paths } from '../lib/sch-flow.mjs';
+import { canvasWires,uniqueBranches } from '../lib/sch-wire-check.mjs';
+import { hits } from '../lib/sch-geometry.mjs';
+import { expectedLayout } from '../lib/sch-layout.mjs';
+import { readFileSync } from 'node:fs';
 import { compareNetlist, readIntent, readNetlist } from './sch-net-verify.mjs';
 
 const LEAD = 20;       // 引脚引出长度
@@ -155,6 +163,9 @@ function planPerPin(net, pins, c) {
       const ex = p.x + d[0] * L, ey = p.y + d[1] * L;
       const seg = [p.x, p.y, ex, ey];
       let hard = 0;
+      if(!c.permitted(seg)||c.edges.some(edge=>touches(edge,seg))) hard+=300;
+      if(!c.permittedLabel(textBox({text:net,x:ex,y:ey})))hard+=80;
+      if(c.flags.concat(mine).some(f=>overlap(f.box,textBox({text:net,x:ex,y:ey})))) hard+=80;
       for (const e of c.usedSegs) {
         if (overlapCollinear(seg, e)) { hard += 5; continue; }
         for (const q of [[seg[0], seg[1]], [seg[2], seg[3]]]) if (pointOnSegStrict(q[0], q[1], e)) hard += 4;
@@ -170,7 +181,7 @@ function planPerPin(net, pins, c) {
     out.push({ net, mode: 'perpin', pin: p.des + '.' + p.n, pts: [[best.ex, best.ey], [p.x, p.y]], segs: [[p.x, p.y, best.ex, best.ey]],
       // 四向网名朝向（可按需整体对调）：right/left/top/bottom
       // Ground 符号在 rot=0 时朝下（Power 朝上），同一侧要再补 180° 才与 Power 同向读
-      flag: { x: best.ex, y: best.ey, type: isGnd ? 'Ground' : 'Power', _m: (mine.push({ x: best.ex, y: best.ey }), 0),
+      flag: { x: best.ex, y: best.ey, type: isGnd ? 'Ground' : 'Power', _m: (mine.push({ x: best.ex, y: best.ey, box:textBox({text:net,x:best.ex,y:best.ey}) }), 0),
         // 实测最终规则：Power 用 rotMap + 上下补 180；GND 在此基础上四向再补 180（符号本身朝下）
         rot: ((((c.rotMap || { right: 270, left: 90, top: 180, bottom: 0 })[p.s] || 0) + ((p.s === 'top' || p.s === 'bottom') ? 180 : 0) + (isGnd ? 180 : 0)) % 360) }, hard: best.hard, cost: best.cost });
   }
@@ -272,11 +283,20 @@ for (const item of await eda.sch_PrimitiveComponent.getAll(undefined, false)) {
   if (!boxes.length) throw new Error("缺少器件本体范围: " + des);
   const bb = { x1: Math.min(...boxes.map(b => b.minX)), y1: Math.min(...boxes.map(b => b.minY)),
     x2: Math.max(...boxes.map(b => b.maxX)), y2: Math.max(...boxes.map(b => b.maxY)) };
-  parts.push({ des, pins, bb });
+  parts.push({ id:item.getState_PrimitiveId(), des, pins, bb });
 }
-return { parts, width, height,
+const annotations=[];
+for(const a of await eda.sch_PrimitiveAttribute.getAll()){
+  if(!parts.some(p=>p.id===a.getState_ParentPrimitiveId())||(!a.getState_ValueVisible()&&!a.getState_KeyVisible())) continue;
+  const text=[a.getState_KeyVisible()&&a.getState_Key(),a.getState_ValueVisible()&&a.getState_Value()].filter(Boolean).join(' ');
+  if(!text||text.startsWith('={'))throw Error('器件可见属性缺测');
+  annotations.push({text,x:a.getState_X(),y:a.getState_Y(),size:a.getState_FontSize()||12,angle:a.getState_Rotation()||0,align:a.getState_AlignMode()||5});
+}
+return { parts, width, height, annotations,
   ...await (async () => { PAYLOAD })(),
   polys: (await eda.sch_PrimitivePolygon.getAll()).map(item => item.getState_Line()),
+  rects: (await eda.sch_PrimitiveRectangle.getAll()).map(r=>[r.getState_TopLeftX(),r.getState_TopLeftY(),
+    r.getState_Width(),r.getState_Height(),r.getState_Rotation()]),
 };`.replace('PAYLOAD', readObjects);
 
 export async function main(opts = {}) {
@@ -292,13 +312,44 @@ export async function main(opts = {}) {
 
   // 分区框
   const boxes = [];
-  for (const pl of (geo.polys || [])) {
+  const frames = [...(geo.polys||[])];
+  for(const [x,y,w,h,angle] of geo.rects??[]){
+    if(angle%360!==0||!(w>0&&h>0)) throw Error('分区矩形几何缺测或有旋转');
+    frames.push(outline([x,y-h,x+w,y]));
+  }
+  const edges=frames.flatMap(segments);
+  const plan=opts.layout?expectedLayout(opts.layout):null;
+  verifyIdentity({target},plan);
+  const limits=constraints(plan??{area:[0,0,geo.width,geo.height]});
+  const r=limits.clearance;
+  const zones=frameIssues(frames,[],[]).boxes;
+  const permitted=([a,b,c,d])=>!zones.length||zones.some(box=>inside(
+    [Math.min(a,c),Math.min(b,d),Math.max(a,c),Math.max(b,d)],inset(contentBox(box,limits.title),r.wire)));
+  const permittedLabel=label=>!zones.length||zones.some(box=>inside(label,inset(contentBox(box,limits.title),r.label)));
+  if(plan){
+    if(!inside(plan.area,[0,0,geo.width,geo.height]))log.push('版式超出实际图幅');
+    if(zones.length!==plan.blocks.length||plan.blocks.some(b=>!zones.some(q=>sameFrame(q,b.box))))
+      log.push('现场分区与版式不符');
+    for(const b of plan.blocks)for(const p of b.parts){
+      const current=geo.parts.find(q=>q.des===p.ref);
+      if(!current?.bb||(p.id&&p.id!==current.id)||!inside([current.bb.x1,current.bb.y1,current.bb.x2,current.bb.y2],inset(contentBox(b.box,limits.title),r.part))||
+          current.pins.some(q=>!inside([q.x,q.y,q.x,q.y],inset(contentBox(b.box,limits.title),r.part))))
+        log.push('器件或引脚未在指定区域 '+b.name+' '+p.ref);
+    }
+    if(plan.blocks.reduce((n,b)=>n+b.parts.length,0)!==geo.parts.length)log.push('现场器件数量与方案不符');
+  }
+  for(const [i,b] of zones.entries()){
+    for(const v of frameLimits(b,i,limits))log.push(v.code+' '+i);
+    if(zones.slice(0,i).some(q=>overlap(q,b,r.frame)))log.push('框间距不足 '+i);
+  }
+  for (const pl of frames) {
     if (!pl || pl.length < 8) continue;
     const xs = [], ys = [];
     for (let i = 0; i + 1 < pl.length; i += 2) { xs.push(pl[i]); ys.push(pl[i + 1]); }
     boxes.push({ x1: Math.min(...xs), y1: Math.min(...ys), x2: Math.max(...xs), y2: Math.max(...ys) });
   }
-  const blockOf = (p) => boxes.findIndex(b => p.x >= b.x1 - 2 && p.x <= b.x2 + 2 && p.y >= b.y1 - 2 && p.y <= b.y2 + 2);
+  const blockIndex=new Map(plan?.blocks.flatMap((b,i)=>b.parts.map(p=>[p.ref,i]))??[]);
+  const blockOf = (p) => blockIndex.get(p.des)??boxes.findIndex(b => p.x >= b.x1 - 2 && p.x <= b.x2 + 2 && p.y >= b.y1 - 2 && p.y <= b.y2 + 2);
 
   const pinList = [];
   for (const p of geo.parts) for (const q of p.pins) pinList.push({ des: p.des, n: q.n, x: q.x, y: q.y, s: q.s });
@@ -323,16 +374,45 @@ export async function main(opts = {}) {
   if (missing.length || unplanned.length || !byNet.size) {
     throw new Error('意图不完整。缺几何: ' + missing.join(', ') + '；未登记引脚: ' + unplanned.join(', '));
   }
-  const netOrder = [...byNet.keys()].sort((a, b) => byNet.get(b).length - byNet.get(a).length);
+  const signalNets=signalOrder(pinList.map(p=>({...p,net:intent[p.des+'.'+p.n]})),plan);
+  if(signalNets.length&&opts.topology==='perpin')
+    throw Error('--per-pin 只接受全为电源或地的意图，信号需同区实体连线 '+signalNets.join(', '));
+  const netOrder=[...signalNets,...[...byNet.keys()].filter(k=>isRail(k,plan)).sort((a,b)=>byNet.get(b).length-byNet.get(a).length)];
+  const annotations=(geo.annotations??[]).map(textBox);
+  const flowPlan=plan??{blocks:[{name:'全页',parts:geo.parts.map(p=>({ref:p.des}))}]};
+  const flowOf=objects=>auditFlow({...objects,parts:geo.parts.map(p=>({...p,ref:p.des}))},flowPlan,intent,{planning:!plan});
 
   const ctx = { usedSegs: [], bodies, flags: [] };
+  const remember=g=>{
+    if(g.flag){
+      g.segs=uniqueBranches(g.pts);
+      g.line=g.segs;
+    }
+    groups.push(g);
+    ctx.usedSegs.push(...g.segs);
+    if(g.flag){
+      g.flag.box=textBox({text:g.net,x:g.flag.x,y:g.flag.y});
+      ctx.flags.push(g.flag);
+    }
+  };
   const groups = [];
   for (const net of netOrder) {
     const pins = byNet.get(net);
-    // 先按分区框分组，框内再按距离聚类
+    // 信号严格按目标分区合组，仅电源和地允许进一步分簇
     const byBlock = new Map();
     for (const p of pins) { const b = blockOf(p); (byBlock.get(b) || byBlock.set(b, []).get(b)).push(p); }
-    if (opts.topology === 'perpin') {
+    if(!isRail(net,plan)){
+      for(const cl of byBlock.values()){
+        const blocked=s=>!permitted(s)||edges.some(e=>touches(s,e))||
+          annotations.some(b=>hits(s,b))||bodies.some(b=>segHitsBox(s,b.bb))||
+          pinList.some(p=>!cl.includes(p)&&pointOnSegStrict(p.x,p.y,s));
+        const g=localTree(net,cl,{blocked,used:ctx.usedSegs});
+        if(g)remember(g);
+        else log.push('同区信号无可行走廊，移动或旋转后重试 '+net+' '+cl.map(p=>p.des+'.'+p.n).join(','));
+      }
+      continue;
+    }
+    if (opts.topology === 'perpin'||(!opts.chain&&byBlock.size===pins.length)) {
       if (!ctx.levelMap) {
         const m = new Map();
         const cols = new Map();
@@ -349,7 +429,7 @@ export async function main(opts = {}) {
         ctx.levelMap = m;
       }
       const c = { usedSegs: ctx.usedSegs, bodies, flags: ctx.flags, ownDes: new Set(pins.map(x => x.des)), others: pinList.filter(q => !pins.some(s => s.des === q.des && s.n === q.n)), bounds, level: (q) => ctx.levelMap.get(q.des + '.' + q.n) || 0, rotMap: opts.rotMap };
-      for (const g of planPerPin(net, pins, c)) { groups.push(g); for (const s of g.segs) ctx.usedSegs.push(s); ctx.flags.push({ x: g.flag.x, y: g.flag.y }); }
+      for (const g of planPerPin(net, pins, {...c,edges,permitted,permittedLabel})) remember(g);
       continue;
     }
     const clusters = [];
@@ -359,7 +439,14 @@ export async function main(opts = {}) {
       const others = pinList.filter(q => !cl.some(s => s.des === q.des && s.n === q.n));
       const c = { usedSegs: ctx.usedSegs, bodies, flags: ctx.flags, ownDes, others, bounds };
       let best = null;
-      const evalCand = (cand) => { if (!cand) return; if (!best || cand.cost < best.cost) best = cand; };
+      const evalCand = cand => {
+        if(!cand) return;
+        const label=textBox({text:net,x:cand.flag.x,y:cand.flag.y});
+        if(!permittedLabel(label)||cand.segs.some(s=>!permitted(s)||edges.some(e=>touches(s,e)))||ctx.flags.some(f=>overlap(f.box,label))){
+          cand.hard+=100; cand.cost+=100000;
+        }
+        if(!best||cand.cost<best.cost) best=cand;
+      };
       const byX = (a, b) => (a.x - b.x) || (a.y - b.y);
       const byY = (a, b) => (a.y - b.y) || (a.x - b.x);
       const xs0 = cl.map(p => p.x), ys0 = cl.map(p => p.y);
@@ -376,14 +463,25 @@ export async function main(opts = {}) {
         }
       }
       if (!best) { log.push('❌ 无解 ' + net + ' ' + cl.map(p => p.des + '.' + p.n).join(',')); continue; }
-      groups.push(best);
-      for (const s of best.segs) ctx.usedSegs.push(s);
-      ctx.flags.push({ x: best.flag.x, y: best.flag.y });
+      remember(best);
     }
   }
 
   // 全局体检
-  const audit = [];
+  const audit = [...log];
+  const model={wires:groups.map((g,i)=>({id:String(i),line:g.line??g.pts,net:g.flag?'':g.net})),
+    flags:groups.filter(g=>g.flag).map(g=>({...g.flag,net:g.net}))};
+  const flow=flowOf(model);
+  for(const item of [...flow.issues,...flow.missing])audit.push(JSON.stringify(item));
+  const review=frameIssues(frames,model.wires.flatMap(w=>paths(w.line).map(line=>({...w,line}))),model.flags,r);
+  if(zones.length&&!plan&&opts.dryRun===false)audit.push('写入分区页前须用 --layout 核对分区归属');
+  for(const g of groups){
+    if(!g.segs.every(permitted))audit.push('WIRE-MARGIN '+g.net);
+    if(g.flag&&!permittedLabel(g.flag.box))audit.push('LABEL-MARGIN '+g.net);
+  }
+  for(const hit of review.crossing)audit.push('FRAME-CROSS '+hit.net+' '+hit.segment);
+  for(const hit of review.nearLine)audit.push('FLAG-NEAR-FRAME '+hit);
+  for(const hit of review.openBoxes)audit.push('OPEN-FRAME '+hit);
   for (let i = 0; i < groups.length; i++) {
     const g = groups[i];
     const gPins = g.pins || (g.pin ? [g.pin] : []);
@@ -399,10 +497,12 @@ export async function main(opts = {}) {
           for (const q of [[s2[0], s2[1]], [s2[2], s2[3]]]) if (pointOnSegStrict(q[0], q[1], s1)) audit.push('T-JOIN ' + groups[j].net + ' 端点压 ' + g.net);
         }
       }
+      if(!g.flag||!groups[j].flag)continue;
       const d = Math.hypot(g.flag.x - groups[j].flag.x, g.flag.y - groups[j].flag.y);
+      if(overlap(g.flag.box,groups[j].flag.box))audit.push('FLAG-TEXT '+g.net+' ~ '+groups[j].net);
       if (d < FLAG_GAP) audit.push('FLAG-DIST ' + g.net + '~' + groups[j].net + ' d=' + Math.round(d) + ' @' + g.flag.x + ',' + g.flag.y);
     }
-    for (const p of pinList) if (!gPins.includes(p.des + '.' + p.n) && Math.abs(p.x - g.flag.x) < 2.5 && Math.abs(p.y - g.flag.y) < 2.5) audit.push('FLAG-ON-PIN ' + g.net + ' ' + p.des + '.' + p.n);
+    if(g.flag)for (const p of pinList) if (!gPins.includes(p.des + '.' + p.n) && Math.abs(p.x - g.flag.x) < 2.5 && Math.abs(p.y - g.flag.y) < 2.5) audit.push('FLAG-ON-PIN ' + g.net + ' ' + p.des + '.' + p.n);
   }
   for (const group of groups) {
     if (group.pts.some(([x, y]) => x < bounds.x1 || x > bounds.x2 || y < bounds.y1 || y > bounds.y2)) {
@@ -412,11 +512,12 @@ export async function main(opts = {}) {
       audit.push('BODY-CROSS ' + group.net);
     }
   }
+  for(const g of groups)if(g.segs.some(s=>annotations.some(box=>hits(s,box))))audit.push('TEXT-CROSS '+g.net);
   const issues = [...new Set(audit)];
   const existing = { wires: geo.wires.length, flags: geo.flags.length };
   if (!groups.length) issues.push('没有可执行的导线组');
   if (!opts.wipe && (existing.wires || existing.flags)) issues.push('当前页已有导线或旗标，整页重布须显式使用 --wipe');
-  if (opts.dryRun !== false) return { ok: issues.length === 0, mode: 'plan', target, existing, groups, issues };
+  if (opts.dryRun !== false) return { ok: issues.length === 0, mode: 'plan', target, existing, groups, flow, issues };
   if (issues.length) return { ok: false, mode: 'plan-rejected', target, issues };
 
   async function source(method, args) {
@@ -456,7 +557,7 @@ export async function main(opts = {}) {
       const batch = groups.slice(offset, offset + (offset === 0 ? 1 : CREATE_BATCH_SIZE));
       for (const g of batch) {
         started = true;
-        const wire = await source('eda.sch_SourcePrimitiveWire.add', { line: g.pts });
+        const wire = await source('eda.sch_SourcePrimitiveWire.add', g.flag?{line:g.line}:{line:g.line,net:g.net});
         if (!wire?.primitiveId) throw new Error('导线未返回 ID: ' + g.net);
         g.wireId = wire.primitiveId;
       }
@@ -470,6 +571,7 @@ export async function main(opts = {}) {
         }
       }
       for (const g of batch) {
+        if(!g.flag)continue;
         const flag = await source('eda.sch_SourcePrimitiveComponent.addNetFlag', {
           type: g.flag.type, net: g.net, x: g.flag.x, y: g.flag.y, rotation: g.flag.rot ?? 0,
         });
@@ -478,6 +580,7 @@ export async function main(opts = {}) {
       }
       const flagged = await snapshot();
       for (const g of batch) {
+        if(!g.flag)continue;
         const flag = flagged.flags.find(item => item.id === g.flagId);
         if (!flag || flag.net !== g.net || Math.abs(flag.x - g.flag.x) >= 0.01 || Math.abs(flag.y - g.flag.y) >= 0.01) {
           throw new Error('旗标读回不符: ' + g.net);
@@ -486,6 +589,12 @@ export async function main(opts = {}) {
       offset += batch.length;
       log.push('Step ' + (log.length + 1) + ' ✓ 已读回导线组和旗标 ' + offset + '/' + groups.length);
     }
+    const readFlow=async()=>{
+      const objects=await snapshot();
+      return flowOf({...objects,wires:canvasWires(objects.wires)});
+    };
+    const readback=await readFlow();
+    if(readback.issues.length||readback.missing.length)return {ok:false,target,log,partialChanges:true,flow:readback};
     const beforeSave = compareNetlist(intent, await readNetlist(cli));
     if (!beforeSave.ok) return { ok: false, target, log, partialChanges: true, netlist: beforeSave };
     await cli.requireDocument('schematic', target);
@@ -499,9 +608,11 @@ return await eda.sch_Document.save();`, 60000, { documentId: target.documentId }
     await cli.waitConsistent();
     await cli.requireDocument('schematic', target);
     const netlist = compareNetlist(intent, await readNetlist(cli));
-    if (!netlist.ok) return { ok: false, target, log, saved: true, netlist };
+    const finalFlow=await readFlow();
+    if (!netlist.ok||finalFlow.issues.length||finalFlow.missing.length)
+      return {ok:false,target,log,saved:true,netlist,flow:finalFlow};
     log.push('Step ' + (log.length + 1) + ' ✓ 已保存并重新读取逐脚网表');
-    return { ok: true, target, log, saved: true, persist, netlist,
+    return { ok: true, target, log, saved: true, persist, netlist, flow:finalFlow,
       groups: groups.map(({ net, wireId, flagId }) => ({ net, wireId, flagId })) };
   } catch (error) {
     if (!started) throw error;
@@ -511,13 +622,20 @@ return await eda.sch_Document.save();`, 60000, { documentId: target.documentId }
 
 runMain(import.meta.url, async () => {
   const args = process.argv.slice(2);
+  const pos=args.indexOf('--layout');
+  let layout;
+  if(pos>=0){
+    if(!args[pos+1]||args[pos+1].startsWith('--'))throw Error('--layout 需要版式文件');
+    layout=JSON.parse(readFileSync(args[pos+1],'utf8').replace(/^\uFEFF/,''));
+    args.splice(pos,2);
+  }
   const input = args.filter(arg => !arg.startsWith('--'));
   if (input.length !== 1 || (args.includes('--apply') && args.includes('--dry-run')) ||
       (args.includes('--per-pin') && args.includes('--chain')) || args.some(arg => arg.startsWith('--') &&
       !['--apply', '--dry-run', '--wipe', '--per-pin', '--chain'].includes(arg))) {
-    throw new Error('用法: node tools/route-nets.mjs <intent.json> [--dry-run | --apply] [--wipe] [--per-pin | --chain]');
+    throw new Error('用法: node tools/route-nets.mjs <intent.json> --layout <方案.json> [--dry-run | --apply] [--wipe] [--per-pin | --chain]');
   }
-  const report = await main({ intentPath: input[0], dryRun: !args.includes('--apply'),
+  const report = await main({ intentPath: input[0], layout, dryRun: !args.includes('--apply'),
     wipe: args.includes('--wipe'), topology: args.includes('--per-pin') ? 'perpin' : undefined, chain: args.includes('--chain') });
   console.log(JSON.stringify(report, null, 2));
   return report.ok ? 0 : 1;

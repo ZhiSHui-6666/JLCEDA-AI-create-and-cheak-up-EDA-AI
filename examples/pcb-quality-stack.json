@@ -1,0 +1,20 @@
+{
+  "scope":"new",
+  "layers":2,
+  "method":"local",
+  "evidence":"合成信号模块，已评估双层试排。示例数值仅用于离线验证。",
+  "quality":{
+    "minGapMm":0.25,
+    "gapEvidence":"合成装配示例，请用项目的装配要求替换",
+    "modules":[{
+      "name":"信号连接模块",
+      "refs":["T1","T2"],
+      "maxSizeMm":[5,2],
+      "rotations":{"T1":[0,180]},
+      "links":[{"from":"T1.1","to":"T2.1","maxMm":4}],
+      "evidence":"合成试排，按机械和信号条件换成工程依据"
+    }],
+    "nets":{"OUT":{"maxVias":0,"maxLengthMm":5,"evidence":"合成短接线示例"}},
+    "viaExceptions":[]
+  }
+}

@@ -1,10 +1,53 @@
-# CLI eda · 嘉立创 EDA 专业版绘图技能
+# CLI EDA 2.3 · 嘉立创 EDA 专业版绘图技能
 
 **#嘉立创EDA AI生态热身赛**
 
-通过嘉立创 EDA 专业版自带的 CLI 和本机 MCP HTTP 服务，辅助设计原理图、检查网表、规划 PCB 布局和复核布线。仓库包含 10 个技能、15 个电路拓扑示例、配套脚本与离线测试。工具使用 Node.js 内置模块，无需安装 npm 依赖。
+通过嘉立创 EDA 专业版自带的 CLI 和本机 MCP HTTP 服务，辅助设计原理图、检查网表、规划 PCB 布局和复核布线。仓库包含 24 个技能、18 个电路拓扑示例、配套脚本与离线测试。Node.js 工具无需安装 npm 依赖。
 
-版本为 `0.1.0`，面向 Windows 和 Node.js 20 及以上版本。已在嘉立创 EDA 专业版 4.1.128 上验证过从原理图到双面 PCB 的绘图和检查流程。不同版本的 API 请以本机 CLI 帮助为准。
+版本 **2.3.0**。适用于 Windows、Node.js 20 及以上版本。离线示例无需登录、连接编辑器或安装 npm 包。PCB 装配检查、测试、建库与打包另需 Python 3.10 及以上版本。
+
+## 先跑通一个离线示例
+
+公开仓库附带自编的[原理图版式演示](.dsh/knowledge/demo/schematics.html)和[PCB 检索演示](.dsh/knowledge/demo/catalog.html)。下载后在浏览器里打开 HTML 即可交互查看。以下命令在仓库根目录运行，生成的 JSON 和 SVG 使用新文件名。
+
+```powershell
+node tools/sch-layout.mjs search 信号指示 --demo
+node tools/sch-layout.mjs plan examples/sch-quickstart.json --demo --out _artifacts/plan.json --svg _artifacts/preview.svg
+node tools/sch-layout.mjs check _artifacts/plan.json
+node tools/knowledge.mjs summary --demo
+```
+
+## 2.3 重点功能
+
+- [装配与布线复核](docs/pcb-quality.md)检查实体模型、丝印冲突、阻焊开窗及焊盘压孔。模块范围、朝向、关键脚距和布线预算可按项目设定。布局确认及正式布线前先取带 `--assembly` 的快照。
+
+- 导出 SVG 后逐组比对线段，定位网名压自身导线、同组重描和疑似绕线。检查报告提供可复核的文字位置建议。
+- [原理图主链与支路](docs/schematic-flow.md)会用真实引脚试走区内信号，拦截逐脚短桩、同区重复网标和越出图纸的文字。选型与落图按位号核对，供应商编号冲突阻断交付。
+- [PCB 层数与布线范围](docs/pcb-tools.md#先确定层数与布线范围)先核实用户要求和原板叠层。新板无指定层数时先评估双层。建板后核对计划层数、编辑器读数、启用层、物理叠层、规则和实际用层。整板自动布线默认禁止。
+
+```powershell
+node tools/sch-layout.mjs plan examples/sch-signal.json --intent examples/sch-signal-intent.json --out _artifacts/signal.json --svg _artifacts/signal.svg
+node tools/sch-layout.mjs check _artifacts/signal.json --intent examples/sch-signal-intent.json
+node tools/pcb-plan.mjs stack examples/pcb-stack.json
+```
+
+用合成反例验证层数拦截，以下命令应返回 `BLOCKED` 和退出码 1。仅核对决策文件不能证明现场层数一致。
+
+```powershell
+node tools/pcb-plan.mjs stack examples/pcb-stack.json --snapshot examples/pcb-layer-conflict.json
+```
+
+## DSH V4.1 Flash 的原理图流程
+
+按[原理图生成技能](.dsh/skills/schematic-drawing/SKILL.md)冻结分区和位号归属。试排会计算元件本体、引脚和文字的占用范围，预留图纸外边距、框间距、标题带和标题栏。布线前核对分区，落图后用 `check 现场.json --layout 方案.json` 比对目标与实际位置。未给方案时，分区归属标为缺测。
+
+[版式工具](docs/schematic-layout.md)可根据实测偏差计算局部修复建议。保留未授权移动的器件和已锁定位置。几何复检、逐脚网表、实际 SVG 目视检查和用户验收分别记录。工具不会自行写入返修结果。
+
+## PCB 与经验库
+
+- [PCB 模块库](.dsh/knowledge/INDEX.md) 按功能模块组织，支持按型号和网络查布局、分层走线、版本对照与资料页。将资料放到 `PCB设计基础/` 后运行 `python -X utf8 tools/learn.py`。首次处理 PDF 需 Python 的 `pypdf`。本机目录生成在 `.dsh/knowledge/local/catalog.html`。
+- [记忆与偏好](.dsh/memory/INDEX.md) 按阶段检索经验，隔离未验证内容。项目进度按工程及文档单独记录。
+- [PCB 专项工具](docs/pcb-tools.md) 提供局部快照查询、矩形试排、外层 A* 寻路预览、布线与铺铜复核。优先每次只取一个功能区或网络。
 
 ## 开始使用
 
@@ -28,27 +71,29 @@
 | 用途 | 命令 |
 |---|---|
 | 搜立创器件库 | `node tools/parts-search.mjs "<料号或关键词>"` |
-| 原理图自动门禁与逐脚网表 | `node tools/sch-gate.mjs --intent <引脚意图.json> --pages 1` |
+| 原理图自动门禁与逐脚网表 | `node tools/sch-gate.mjs --layout <方案.json> --intent <引脚意图.json> --parts <选型.json> --pages 1` |
 | 原理图布局检查 | `node tools/sch-lint.mjs` |
 | 单独比对网表 | `node tools/sch-net-verify.mjs <引脚意图.json>` |
 | 导出原理图 SVG | `node tools/sch-export.mjs` |
-| 原理图整页布线方案 | `node tools/route-nets.mjs <引脚意图.json>` |
-| 已有导线页面的重布方案 | `node tools/route-nets.mjs <引脚意图.json> --wipe` |
-| PCB 完整连接与几何自动检查 | `node tools/pcb-gate.mjs` |
-| PCB 布线中几何检查 | `node tools/pcb-gate.mjs --partial` |
-| PCB 按网络和层验证线宽 | `node tools/pcb-gate.mjs --widths <线宽规则.json>` |
+| 原理图整页布线方案 | `node tools/route-nets.mjs <引脚意图.json> --layout <方案.json>` |
+| 已有导线页面的重布方案 | `node tools/route-nets.mjs <引脚意图.json> --layout <方案.json> --wipe` |
+| PCB 采集含装配证据的本地快照 | `node tools/pcb-snapshot.mjs 现场.json --assembly --stack 层数决策.json` |
+| PCB 布局确认前检查 | `node tools/pcb-quality.mjs 现场.json --partial --stack 层数决策.json --out 布局诊断.json` |
+| PCB 完整连接与几何自动检查 | `node tools/pcb-gate.mjs --stack <层数决策.json>` |
+| PCB 布线中几何检查 | `node tools/pcb-gate.mjs --partial --stack <层数决策.json>` |
+| PCB 按网络和层验证线宽 | `node tools/pcb-gate.mjs --stack <层数决策.json> --widths <线宽规则.json>` |
 | 通用自查 | `node tools/eda-selfcheck.mjs` |
 | 离线回归 | `node --test` |
 
-整页布线目前用于单原理图页工程，默认只生成方案。核过预览与目标页后，可加 `--apply` 写入。已有导线和旗标的页面同时使用 `--wipe --apply` 时会先清除这些对象。写入中断后先回读，输出的 `partialChanges` 表明页面可能已有部分改动。布线完成会保存和逐脚复核，另按流程完成重开后读回与视觉检查。
+原理图整页布线目前用于单原理图页工程，默认只生成方案。核过预览与目标页后，可加 `--apply` 写入。已有导线和旗标的页面同时使用 `--wipe --apply` 时会先清除这些对象。写入中断后先回读，输出的 `partialChanges` 表明页面可能已有部分改动。布线完成会保存和逐脚复核，另按流程完成重开后读回与视觉检查。
 
 自动门禁的退出码为 0 通过所列自动项，1 有失败项，2 缺测或执行失败。打样须另外完成 [十二类 PCB 审查](.dsh/skills/check-pcb/SKILL.md)，发布流程见 [发布技能](.dsh/skills/release/SKILL.md)。
 
 [CLI 约定和排障](docs/cli.md) · [工作流与阶段验收](docs/workflow.md) · [技能入口](.dsh/skills/easyeda-design/SKILL.md) · [引脚示例](examples/net-intent.json)
 
-## 注意事项
+## 测试和源码发布
 
-该版本在GPT6.2以及6.3完整跑过三次实例确认可用性，在dshV4.1flash模型实例仅跑通过一次，而且并不太顺利，如果使用dsh开发请等待后续优化后的版本，后续版本会去尝试兼容更多小模型。
+运行 `npm test` 和 `npm run test:python`。涉及本机实例的测试仅在本机库存在时运行。运行 `npm run pack:github` 可从[公开文件清单](tools/github-files.json)重建发布包。详见[版本说明和发布检查](docs/release-2.3.md)。
 
 ## 许可
 

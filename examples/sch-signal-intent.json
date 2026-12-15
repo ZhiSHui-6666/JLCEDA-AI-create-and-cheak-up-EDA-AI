@@ -1,0 +1,5 @@
+{
+  "J1.1":"IN", "U1.1":"IN", "U1.2":"AMP_OUT", "U1.3":"FB", "U1.4":"3V3", "U1.5":"GND",
+  "R2.1":"FB", "R2.2":"AMP_OUT", "R1.1":"AMP_OUT", "R1.2":"FILTER_OUT",
+  "C1.1":"FILTER_OUT", "C1.2":"GND", "J2.1":"FILTER_OUT"
+}

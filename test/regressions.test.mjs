@@ -104,6 +104,20 @@ test("原理图缺标题栏采集不得给自动通过", async () => {
   await assert.rejects(checkSchematic(cli), /标题栏/);
 });
 
+test("矩形框与多段框阻挡出线时，整页布线先报告冲突，保留原导线", async () => {
+  for(const shape of [{rects:[[292,560,400,320,0]]},{polys:[[292,240,692,240,692,560,292,560,292,240]]}]){
+    const cli=editor(),exec=cli.exec;
+    cli.exec=async(code,...args)=>{
+      const data=await exec(code,...args);
+      return code.includes("sch_SourcePin.getGeometry")?{...data,...shape}:data;
+    };
+    const result=await route({cli,intentPath,topology:"perpin",wipe:true,dryRun:false});
+    assert.equal(result.mode,"plan-rejected");
+    assert.ok(result.issues.some(s=>s.includes("FRAME-CROSS")));
+    assert.deepEqual(cli.calls,[]);
+  }
+});
+
 test("PCB 默认检查阻断连接错误，局部检查保留数量", () => {
   const drc = { clearance: 0, connection: 149, other: 0 };
   const geometry = { pads: 4, widths: [], rightAngles: [], non45: 0, stubs: [] };

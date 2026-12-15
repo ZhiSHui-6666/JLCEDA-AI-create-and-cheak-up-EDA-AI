@@ -19,7 +19,7 @@ export const SCH_RULES = {
   SHOWFLOATING: 'warn',        // 浮空提示（与 G2 浮空脚检查互补）
   SHOWDANDLING: 'warn',        // 悬空导线（EDA 拼写即 SHOWDANDLING）
   CHECKFLOATPIN: 'warn',       // 浮空脚检查
-  ATTRMATCHCODE: 'warn',       // 属性值 vs 库名不符（被动件值=电参量，已知豁免类）
+  ATTRMATCHCODE: 'error',      // EDA 原始级别为 warn，采购身份冲突阻断交付（含阻容）
   CHECKNETLABEL: 'warn'
 };
 

@@ -1,0 +1,40 @@
+{
+  "id": "buck-tps5430-q1",
+  "name": "24V → 约 5V 异步降压（TPS5430-Q1）",
+  "version": "1.0",
+  "evidence": "source-only",
+  "nets": ["24V", "BOOT", "PH", "VSENSE", "5V_PRE_FUSE", "FUSED_OUT", "GND"],
+  "parts": [
+    { "designator": "D4", "role": "input-tvs", "ref": "SMBJ26CA" },
+    { "designator": "C52", "role": "input", "value": "4.7uF" },
+    { "designator": "C51", "role": "input", "value": "4.7uF" },
+    { "designator": "U40", "role": "buck", "ref": "TPS5430QDDARQ1", "footprint": "DDA (SO PowerPAD-8)", "note": "原图 EP 编为 9，按库核实散热焊盘编号" },
+    { "designator": "C53", "role": "bootstrap", "value": "10nF" },
+    { "designator": "D10", "role": "catch-diode", "ref": "B340A-E3/61T", "note": "K 为阴极，A 为阳极" },
+    { "designator": "L1", "role": "inductor", "value": "22uH" },
+    { "designator": "C55", "role": "output", "value": "220uF", "note": "有极性，1 为正极" },
+    { "designator": "R91", "role": "feedback-upper", "value": "10k" },
+    { "designator": "R92", "role": "feedback-lower", "value": "3.24k" },
+    { "designator": "U41", "role": "output-tvs", "ref": "SMBJ6.5CA" },
+    { "designator": "FUSE2", "role": "fuse", "note": "图中可见 XF-508P，右侧和 1 脚去向超出截图，完整型号和额定值待核" }
+  ],
+  "connections": [
+    ["D4.2", "24V"], ["D4.1", "GND"],
+    ["C52.2", "24V"], ["C52.1", "GND"], ["C51.2", "24V"], ["C51.1", "GND"],
+    ["U40.7", "24V"], ["U40.6", "GND"], ["U40.9", "GND"],
+    ["U40.1", "BOOT"], ["C53.1", "BOOT"], ["C53.2", "PH"], ["U40.8", "PH"],
+    ["D10.K", "PH"], ["D10.A", "GND"], ["L1.1", "PH"], ["L1.2", "5V_PRE_FUSE"],
+    ["C55.1", "5V_PRE_FUSE"], ["C55.2", "GND"],
+    ["R91.1", "5V_PRE_FUSE"], ["R91.2", "VSENSE"], ["U40.4", "VSENSE"],
+    ["R92.1", "VSENSE"], ["R92.2", "GND"],
+    ["U41.2", "5V_PRE_FUSE"], ["U41.1", "GND"],
+    ["FUSE2.2", "5V_PRE_FUSE"], ["FUSE2.1", "FUSED_OUT"]
+  ],
+  "nc": ["U40.2", "U40.3", "U40.5"],
+  "rules": [
+    "U40 的 2、3 脚为 NC。5 脚是 ENA，原图利用内部上拉，刻意悬空。",
+    "VSENSE 取样在保险丝前。5V_PRE_FUSE 和 FUSED_OUT 为本模块局部名，保留保险丝两侧的网络边界，复用前确认后端负载。",
+    "按输入瞬态和负载校核 TVS 钳位、D10 反压与电流、L1 饱和电流、C55 容量与 ESR 及保险丝动作特性。",
+    "C51/C52 贴近 VIN 与 GND，缩小输入电容、U40 与 D10 间的换流回路。C53 靠近 BOOT 和 PH，VSENSE 走线避开 PH，EP 接地并核对散热路径。"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ldo-me6217c33m5g",
+  "name": "5V → 3.3V LDO（ME6217C33M5G）",
+  "version": "1.0",
+  "evidence": "source-only",
+  "nets": ["5V", "3V3", "GND"],
+  "parts": [
+    { "designator": "U6", "role": "input-tvs", "ref": "SMBJ6.5CA" },
+    { "designator": "C6", "role": "input", "value": "10uF" },
+    { "designator": "C19", "role": "decoupling", "value": "100nF" },
+    { "designator": "U24", "role": "regulator", "ref": "ME6217C33M5G", "footprint": "SOT-23-5" },
+    { "designator": "C44", "role": "output", "value": "10uF" },
+    { "designator": "C43", "role": "decoupling", "value": "100nF" }
+  ],
+  "connections": [
+    ["U6.1", "5V"], ["U6.2", "GND"],
+    ["C6.1", "5V"], ["C6.2", "GND"], ["C19.1", "5V"], ["C19.2", "GND"],
+    ["U24.1", "5V"], ["U24.2", "GND"], ["U24.3", "5V"], ["U24.5", "3V3"],
+    ["C44.1", "3V3"], ["C44.2", "GND"], ["C43.1", "3V3"], ["C43.2", "GND"]
+  ],
+  "nc": ["U24.4"],
+  "rules": [
+    "1 脚 VIN 与 3 脚 CE 同接 5V，2 脚 VSS 单独接地。原图 CE 与 VSS 走线交叉处无连接。4 脚 NC，5 脚 VOUT 输出 3V3。",
+    "用 (VIN − VOUT) × IOUT 初估耗散，按实际封装、铜面积和环境温度核算结温。复核压差、输出电容稳定性和 U6 在预期浪涌下的钳位电压。",
+    "C6/C19 靠近 VIN，C44/C43 靠近 VOUT，两侧电容到 VSS 的回流路径尽量短。"
+  ]
+}

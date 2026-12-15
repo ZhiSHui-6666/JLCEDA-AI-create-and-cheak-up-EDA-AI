@@ -1,0 +1,7 @@
+{
+  "unit":"mil", "layer":1, "locked":false, "bounds":[0,0,600,400], "clearance":6,
+  "size":[60,30], "centers":[[200,150],[260,150],[300,220],[30,60]],
+  "angles":[0,90,180,270],
+  "obstacles":[{"box":[150,80,220,200],"layer":1}],
+  "links":[{"pin":[-22,0],"target":[213,155],"weight":2},{"pin":[22,0],"target":[290,165]}]
+}

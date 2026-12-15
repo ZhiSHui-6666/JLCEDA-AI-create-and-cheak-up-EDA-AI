@@ -8,25 +8,13 @@
 import process from 'node:process';
 
 import { connect, runMain } from '../lib/eda.mjs';
+import {checkWireDrawing} from '../lib/sch-wire-check.mjs';
+import { capture } from '../lib/sch-capture.mjs';
+import { shift, union } from '../lib/sch-visual.mjs';
 const MIN_GAP = 40;
 const BBOX_MARGIN = 6;
 const EPS = 5;
 const c = { reset: '\x1b[0m', bold: '\x1b[1m', dim: '\x1b[2m', red: '\x1b[31m', green: '\x1b[32m', yellow: '\x1b[33m' };
-
-const PAYLOAD = `
-const comps=await eda.sch_PrimitiveComponent.getAll();
-const parts=(comps||[]).filter(x=>x.componentType==="part");
-const out=[];
-for(const p of parts){
-  const pins=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(p.primitiveId);
-  if(!Array.isArray(pins)||!pins.length) throw new Error('缺少器件引脚几何: '+p.designator);
-  const xs=pins.map(q=>q.x), ys=pins.map(q=>q.y);
-  out.push({d:p.designator,x:p.x,y:p.y,minx:Math.min(...xs),maxx:Math.max(...xs),miny:Math.min(...ys),maxy:Math.max(...ys),pins:pins.length});
-}
-const wires=await eda.sch_PrimitiveWire.getAll();
-const ws=(wires||[]).map(w=>({id:w.primitiveId,net:w.net,line:w.line||[]}));
-return JSON.stringify({parts:out,wires:ws});
-`;
 
 function segsOf(w) {
   const L = w.line || [];
@@ -78,13 +66,21 @@ export async function main() {
   }
 
   const cli = await connect();
-  const target = await cli.requireDocument('schematic');
-  await cli.waitConsistent();
-  const raw = await cli.exec(PAYLOAD);
-  await cli.requireDocument('schematic', target);
-  const { parts, wires } = typeof raw === 'string' ? JSON.parse(raw) : raw;
-
+  const sheet=await capture(cli);
+  const {parts:items,wires,missing}=sheet;
+  const parts=items.map(p=>{
+    const [x,y]=p.at;
+    const [minx,miny,maxx,maxy]=union([shift(p.body,p.at),...p.labels.map(a=>shift(a.box,p.at)),
+      ...p.pins.map(q=>[q.x,q.y,q.x,q.y])]);
+    return {d:p.ref,x,y,minx,miny,maxx,maxy};
+  });
   const errors = [], warns = [];
+  const drawing=checkWireDrawing(sheet);
+  for(const a of drawing.overprints)errors.push('网名压自身导线 '+a.net+' @'+a.at);
+  for(const a of drawing.retraced)errors.push('同组重复描线 '+a.net+' 整段 '+a.duplicates+' 局部 '+a.partial.length);
+  for(const a of drawing.detours)warns.push('绕线复核 '+a.net+' 长度 '+a.length);
+  for(const a of drawing.pinContacts)warns.push('引脚文字压线复核 '+a.text+' @'+a.at);
+  if(missing.length) errors.push('可见属性缺测 '+missing.length+' 项');
 
   // 1. 包围盒重叠
   for (let i = 0; i < parts.length; i++) {
@@ -108,7 +104,7 @@ export async function main() {
   for (let i = 0; i < wires.length; i++) {
     for (let j = i + 1; j < wires.length; j++) {
       const wa = wires[i], wb = wires[j];
-      if (wa.net && wb.net && wa.net === wb.net) continue;   // 同网合并不算
+      if (wa.id===wb.id || (wa.net && wb.net && wa.net === wb.net)) continue;   // 同组、同网合并不算
       for (const s1 of segsOf(wa)) {
         for (const s2 of segsOf(wb)) {
           if (collinearOverlap(s1, s2)) errors.push(`导线共线重叠：${wa.net || '?'} ↔ ${wb.net || '?'} 段 (${s1}) / (${s2})`);
@@ -141,7 +137,7 @@ export async function main() {
   console.log('');
   console.log(E.length ? `${c.red}${c.bold}结论：不通过${c.reset}（${E.length} 错误 / ${W.length} 警告）` : `${c.green}${c.bold}结论：通过${c.reset}（${W.length} 警告）`);
   console.log('');
-  return E.length ? 1 : 0;
+  return missing.length ? 2 : E.length ? 1 : 0;
 }
 
 runMain(import.meta.url, main);

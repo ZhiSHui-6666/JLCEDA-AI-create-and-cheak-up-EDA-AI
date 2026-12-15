@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * check-pcb gate script — PCB 落板五项 + DRC 自动项
- * 用法：node tools/pcb-gate.mjs [--json]
+ * 用法：node tools/pcb-gate.mjs --stack <层数决策.json> [--widths <规则.json>] [--partial]
  * 退出码：0 = 自动项通过；1 = 自动项失败；2 = 缺测或连接异常
  *
  * 自动项：
@@ -12,22 +12,20 @@
  *   5) 悬空残桩（端点四条件）
  *   6) 过孔/线/网络计数
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync,writeFileSync } from 'node:fs';
+import { snapshot } from './pcb-snapshot.mjs';
+import { reviewQuality } from '../lib/pcb-quality.mjs';
+import { qualitySummary } from './pcb-quality.mjs';
+import { parseArgs } from 'node:util';
+import { readLayerFacts,inspectLayers } from '../lib/pcb-layers.mjs';
+import { decideStack } from '../lib/pcb-stack.mjs';
 import { connect, runMain } from '../lib/eda.mjs';
+import { ratlines, drcSummary } from '../lib/pcb-checks.mjs';
 
 const CODE_DRC = `
-const r = await eda.pcb_Drc.check(false, false, true);
-if (!Array.isArray(r)) throw new Error('PCB DRC 明细缺失');
-let clearance = 0, connection = 0, other = 0;
-const det = [];
-for (const g of (r || [])) for (const sub of (g.list || [])) {
-  if (!Array.isArray(sub.list)) throw new Error('PCB DRC 子组缺少明细');
-  const n = sub.list.length;
-  if (g.name === 'Clearance Error') { clearance += n; det.push(sub.name + ':' + n); }
-  else if (g.name === 'Connection Error') connection += n;
-  else other += n;
-}
-return { clearance, connection, other, det };
+const drc = (${drcSummary.toString()})(await eda.pcb_Drc.checkDetailed({includeGroups:true}));
+const rats = await (${ratlines.toString()})(eda.pcb_Document);
+return {...drc, ratlines:rats.total, remainingNets:[...new Set(rats.items.map(item=>item.net))]};
 `;
 
 export function straightPadPolygon(source) {
@@ -163,6 +161,7 @@ export function assessPcb(drc, geometry, { partial = false, widths = {} } = {}) 
   if (drc.clearance) blockers.push('DRC 间距: ' + drc.clearance);
   if (drc.other) blockers.push('DRC 其他: ' + drc.other);
   if (!partial && drc.connection) blockers.push('DRC 连接错误: ' + drc.connection);
+  if (!partial && drc.ratlines) blockers.push('剩余飞线: ' + drc.ratlines);
   if (geometry.rightAngles.length) blockers.push('直角: ' + geometry.rightAngles.length);
   if (geometry.non45) blockers.push('非 45° 斜段: ' + geometry.non45);
   if (geometry.stubs.length) blockers.push('疑似悬空残桩: ' + geometry.stubs.length);
@@ -186,19 +185,45 @@ export function assessPcb(drc, geometry, { partial = false, widths = {} } = {}) 
     blockers: [...new Set(blockers)], mode: partial ? 'partial' : 'full', drc };
 }
 
-runMain(import.meta.url, async () => {
-  const args = process.argv.slice(2);
-  const at = args.indexOf('--widths');
-  if (at >= 0 && (!args[at + 1] || args[at + 1].startsWith('--'))) throw new Error('--widths 需要 JSON 文件路径');
-  const widths = at >= 0 ? JSON.parse(readFileSync(args[at + 1], 'utf8')) : {};
-  const cli = await connect();
-  const target = await cli.requireDocument('pcb');
-  const drc = await cli.exec(CODE_DRC);
-  const geometry = await cli.exec(CODE_GEOM);
-  await cli.requireDocument('pcb', target);
-  const report = assessPcb(drc, geometry, { partial: args.includes('--partial'), widths });
-  const { widths: measured, ...summary } = geometry;
-  console.log(JSON.stringify({ ...report, target, geometry: summary,
-    pending: ['在对应阶段完成 PCB 人工检查及打样审查'] }, null, 2));
-  return report.blockers.length ? 1 : 0;
+export async function checkBoard(cli,{decision,widths={},partial=false}={}){
+  const target=await cli.requireDocument('pcb');
+  const drc=await cli.exec(CODE_DRC);
+  const geometry=await cli.exec(CODE_GEOM);
+  let board;
+  try{board=await snapshot(cli,{assembly:true,expected:target})}
+  catch(e){
+    await cli.requireDocument('pcb',target);
+    board=await cli.exec('return await ('+readLayerFacts.toString()+')(eda);');
+    board.assemblyError=e.message;
+  }
+  await cli.requireDocument('pcb',target);
+  if(!board)throw Error('铜层、布线及规则回读缺测');
+  board.target=target;
+  const stack=decision?decideStack(decision,board,{partial,project:true}):inspectLayers(board,{}, {partial,project:true});
+  const report=assessPcb(drc,geometry,{partial,widths});
+  const quality=reviewQuality(board,decision??{},partial);
+  const missing=[...stack.missing,...quality.missing];
+  if(board.assemblyError)missing.push(board.assemblyError);
+  for(const [code,n] of Object.entries(qualitySummary(quality).counts))
+    report.blockers.push(code+' × '+n);
+  if(!decision)missing.push('缺少 --stack 层数决策与现场比对');
+  report.blockers.push(...stack.issues);
+  if(Array.isArray(board.Line)&&geometry.lines!==board.Line.length)missing.push('回读期间走线数量变化');
+  if(report.blockers.length)report.verdict='FAIL';
+  else if(missing.length)report.verdict='INCOMPLETE';
+  const {widths:measured,...summary}=geometry;
+  return {...report,target,sessionId:cli.session.sessionId,server:cli.server,stack,missing,quality,geometry:summary,
+    pending:[...(partial?['仅局部检查，逐网核对剩余连接与飞线']:[]),...stack.warnings,
+      '复核铜区与回流连续性，完成 PCB 人工检查及打样审查']};
+}
+
+runMain(import.meta.url,async()=>{
+  const {values:v}=parseArgs({options:{partial:{type:'boolean'},stack:{type:'string'},widths:{type:'string'},json:{type:'boolean'},out:{type:'string'}}});
+  const read=file=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''));
+  const report=await checkBoard(await connect(),{decision:v.stack?read(v.stack):null,
+    widths:v.widths?read(v.widths):{},partial:v.partial});
+  if(v.out)writeFileSync(v.out,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+  console.log(JSON.stringify(v.out?{verdict:report.verdict,target:report.target,out:v.out,blockers:report.blockers,
+    missing:report.missing.slice(0,6),quality:qualitySummary(report.quality)}:report,null,2));
+  return report.blockers.length?1:report.missing.length?2:0;
 });
