@@ -118,6 +118,9 @@ node tools/pcb-plan.mjs stack examples/pcb-stack.json --snapshot examples/pcb-la
 
 运行 `npm test` 和 `npm run test:python`。涉及本机实例的测试仅在本机库存在时运行。运行 `npm run pack:github` 可从[公开文件清单](tools/github-files.json)重建发布包。详见[版本说明和发布检查](docs/release-2.3.md)。
 
+## 实例以及后续升级方向
+当前这个版本已经通过Dshv4.1flash1214这个模型的实例，绘制二层板用时约2小时30分钟-3小时，消耗额度大约10RMB-14RMB,四层板待测。该版本是针对dsh这个模型的优化板本，后续依旧会对这个版本进行决策层面以及布局布线层面的优化。同时这个版本后续将会出支线版本，该版本是没有元器件和原理图库的，可以通过自建原理图库和元器件库达到想要的PCB绘制效果，如6层板及以上的板，不想要低层板的一些规则限制，可以使用这个无约束版本自行定制。
+
 ## 许可
 
 [MIT License](LICENSE) 适用于本仓库代码与文档。嘉立创 EDA 客户端、工程和第三方元件库需另行获取。
