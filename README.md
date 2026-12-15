@@ -17,6 +17,29 @@ node tools/sch-layout.mjs check _artifacts/plan.json
 node tools/knowledge.mjs summary --demo
 ```
 
+## 版本更新
+
+主线从 0.1.0（一代）起步，依次发布 [2.0.0](docs/release-2.0.md)、[2.1.0](docs/release-2.1.md)、[2.2.0](docs/release-2.2.md)、[2.3.0](docs/release-2.3.md)。
+
+| 版本 | 主要更新 |
+|---|---|
+| [2.3.0](docs/release-2.3.md) | 新增 [PCB 装配与布线检查](docs/pcb-quality.md)：模型干涉、丝印冲突、阻焊开窗与焊盘压孔；原理图主链与支路、选型按位号核对；先核实 PCB 层数与布线范围，整板自动布线默认禁止。 |
+| [2.2.0](docs/release-2.2.md) | 原理图导出同版 SVG 做线组检查（网名压线、重描、绕行）；PCB 用层与内层回流复核；门禁与进度队列统一带 `--stack`。 |
+| [2.1.0](docs/release-2.1.md) | 模块内实体连线与主链、支路；器件标准化（供应商编号冲突阻断）；PCB 层数决策；技能增至 24 个。 |
+| [2.0.0](docs/release-2.0.md) | 原理图版式方案成为布局、布线和现场检查的共同依据；分区与间距约束；局部修复 `repair --only`；技能 23 个、拓扑 18 个。 |
+| 0.1.0（一代） | 初版：10 个技能、15 个拓扑示例、59 个文件；原理图与 PCB 基础门禁、整页布线、器件搜索。 |
+
+### 与一代 0.1.0 相比多了什么
+
+- **技能 10 → 24 个**：新增 `schematic-placement`、`schematic-routing`、`schematic-repair`、`schematic-scoring`、`schematic-visual-check`、`schematic-layout-patterns`、`schematic-memory`、`pcb-placement`、`pcb-routing`、`pcb-pouring`、`pcb-repair`、`pcb-layout-patterns`、`easyeda-learn`、`eda-execution`。
+- **工具脚本 10 → 22 个**：新增 `sch-layout.mjs`（试排/检查/修复/信号链）、`pcb-plan.mjs`（层数决策）、`pcb-snapshot.mjs`、`pcb-quality.mjs`、`pcb-progress.mjs`、`pcb-audit.mjs`、`pcb-focus.mjs`、`knowledge.mjs`、`memory.mjs`、`learn.py`、`build_demo.py`、`package_github.py`。
+- **库 5 → 23 个文件**：版式几何、走线与线组检查、网表拓扑、装配与布线质量、层数决策等（`lib/sch-*.mjs`、`lib/pcb-*.mjs` 及 Python 辅助脚本）。
+- **文档 2 → 10 篇**：新增 `docs/pcb-quality.md`、`docs/pcb-tools.md`、`docs/schematic-flow.md`、`docs/schematic-layout.md` 和 2.0～2.3 发布说明。
+- **示例 2 → 13 个、测试 2 → 10 个**：离线版式、信号链、层数、装配样例与回归测试。
+- **拓扑示例 15 → 18 个**：新增 `buck-sy8088aac`、`buck-tps5430-q1`、`ldo-me6217c33m5g`。
+- **知识库与记忆库**：`.dsh/knowledge/`（模块目录、索引与离线演示 HTML）、`.dsh/memory/`（按阶段检索的经验）。
+- **发布文件 59 → 148 个**。
+
 ## 2.3 重点功能
 
 - [装配与布线复核](docs/pcb-quality.md)检查实体模型、丝印冲突、阻焊开窗及焊盘压孔。模块范围、朝向、关键脚距和布线预算可按项目设定。布局确认及正式布线前先取带 `--assembly` 的快照。
