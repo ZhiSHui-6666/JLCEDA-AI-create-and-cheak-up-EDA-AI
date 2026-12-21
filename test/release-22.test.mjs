@@ -68,6 +68,9 @@ test('合法四层允许内电层，不以有无走线推断层数，指定参�
   }
   const r={scope:'existing',existingLayers:4,evidence:'sample',layerRoles:{15:'reference',16:'signal'},
     returnPath:{mode:'plane',net:'GND',layer:15,evidence:'reference review'}};
+  assert.equal(decideStack(r,b).status,'INCOMPLETE');
+  b.stack=JSON.parse(readFileSync(new URL('../examples/pcb-local.json',import.meta.url))).stack;
+  r.physicalSpec=JSON.parse(readFileSync(new URL('../examples/pcb-local-stack.json',import.meta.url))).physicalSpec;
   assert.equal(decideStack(r,b).status,'OK');
   b.Line=[conflict.Line[1]];assert.equal(decideStack(r,b).status,'BLOCKED');
 });
@@ -127,14 +130,14 @@ test('路由进度绑定实际铜层配置，层数改变即失效',()=>{
   assert.equal(advance(state,b,'status').stage,'stale');
   assert.throws(()=>advance(state,b,'done','sample','GND'));
 });
-test('通用桥接阻断内置自动布线和整板导入，读取作业日志及正常画线不受影响',async()=>{
+test('通用桥接阻断内置自动布线和整板导入，允许读日志，未核验画线拒绝执行',async()=>{
   const calls=[],cli=await connect({sessionId:'demo',mcp:{command:async p=>{calls.push(p);return [{sessionId:'demo'}]}}});
   for(const code of ['eda.pcb_Document.autoRouting()','eda.pcb_Document["startAutoRouting"]({})',
     'eda.pcb_Document.importAutoRouteJsonFile(file)','eda.pcb_Document.importAutoRouteSesFile(file)'])
     await assert.rejects(cli.exec(code),/整板自动布线/);
   assert.deepEqual(calls,['session.list']);
   assert.doesNotThrow(()=>checkRoutingCall('return eda.pcb_Document.getAutoJobLog(jobId)'));
-  assert.doesNotThrow(()=>checkRoutingCall('return eda.pcb_PrimitiveLine.create(opts)'));
+  assert.throws(()=>checkRoutingCall('return eda.pcb_PrimitiveLine.create(opts)'),/pcb-commit/);
   const record={...decision,method:'board-auto',autoAuthorization:{approved:true,projectId:'demo',documentId:'wrong',
     layers:[1,2],scope:'sample',source:'sample'}};
   assert.equal(decideStack(record,clean()).status,'BLOCKED');

@@ -1,0 +1,292 @@
+{
+  "unit": "mil",
+  "target": {
+    "kind": "pcb",
+    "projectId": "sample",
+    "documentId": "local"
+  },
+  "copperCount": 4,
+  "layerList": [
+    {
+      "id": 1,
+      "type": "SIGNAL",
+      "layerStatus": 1
+    },
+    {
+      "id": 15,
+      "type": "PLANE",
+      "layerStatus": 1
+    },
+    {
+      "id": 16,
+      "type": "SIGNAL",
+      "layerStatus": 1
+    },
+    {
+      "id": 2,
+      "type": "SIGNAL",
+      "layerStatus": 1
+    }
+  ],
+  "stack": {
+    "unit": "mm",
+    "totalThickness": 1.6,
+    "layers": [
+      {
+        "kind": "copper",
+        "layerId": 1,
+        "thickness": 0.035
+      },
+      {
+        "kind": "dielectric",
+        "thickness": 0.18
+      },
+      {
+        "kind": "copper",
+        "layerId": 15,
+        "thickness": 0.018
+      },
+      {
+        "kind": "dielectric",
+        "thickness": 1.134
+      },
+      {
+        "kind": "copper",
+        "layerId": 16,
+        "thickness": 0.018
+      },
+      {
+        "kind": "dielectric",
+        "thickness": 0.18
+      },
+      {
+        "kind": "copper",
+        "layerId": 2,
+        "thickness": 0.035
+      }
+    ]
+  },
+  "rules": {
+    "name": "JLCPCB Capability(Four Layers Board)"
+  },
+  "Pad": [
+    {
+      "id": "end",
+      "Net": "DATA",
+      "X": 270,
+      "Y": 60,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        12,
+        12
+      ],
+      "Rotation": 0
+    },
+    {
+      "id": "part0",
+      "Net": "",
+      "X": 70,
+      "Y": 28,
+      "Layer": 1,
+      "Pad": [
+        "ELLIPSE",
+        10,
+        10
+      ],
+      "PadNumber": "A1",
+      "Rotation": 0
+    },
+    {
+      "id": "part1",
+      "Net": "",
+      "X": 102,
+      "Y": 28,
+      "Layer": 1,
+      "Pad": [
+        "ELLIPSE",
+        10,
+        10
+      ],
+      "PadNumber": "A2",
+      "Rotation": 0
+    },
+    {
+      "id": "part2",
+      "Net": "",
+      "X": 134,
+      "Y": 28,
+      "Layer": 1,
+      "Pad": [
+        "ELLIPSE",
+        10,
+        10
+      ],
+      "PadNumber": "A3",
+      "Rotation": 0
+    },
+    {
+      "id": "part3",
+      "Net": "",
+      "X": 70,
+      "Y": 60,
+      "Layer": 1,
+      "Pad": [
+        "ELLIPSE",
+        10,
+        10
+      ],
+      "PadNumber": "B1",
+      "Rotation": 0
+    },
+    {
+      "id": "part4",
+      "Net": "DATA",
+      "X": 102,
+      "Y": 60,
+      "Layer": 1,
+      "Pad": [
+        "ELLIPSE",
+        10,
+        10
+      ],
+      "PadNumber": "B2",
+      "Rotation": 0
+    },
+    {
+      "id": "part5",
+      "Net": "",
+      "X": 134,
+      "Y": 60,
+      "Layer": 1,
+      "Pad": [
+        "ELLIPSE",
+        10,
+        10
+      ],
+      "PadNumber": "B3",
+      "Rotation": 0
+    },
+    {
+      "id": "part6",
+      "Net": "",
+      "X": 70,
+      "Y": 92,
+      "Layer": 1,
+      "Pad": [
+        "ELLIPSE",
+        10,
+        10
+      ],
+      "PadNumber": "C1",
+      "Rotation": 0
+    },
+    {
+      "id": "part7",
+      "Net": "",
+      "X": 102,
+      "Y": 92,
+      "Layer": 1,
+      "Pad": [
+        "ELLIPSE",
+        10,
+        10
+      ],
+      "PadNumber": "C2",
+      "Rotation": 0
+    },
+    {
+      "id": "part8",
+      "Net": "",
+      "X": 134,
+      "Y": 92,
+      "Layer": 1,
+      "Pad": [
+        "ELLIPSE",
+        10,
+        10
+      ],
+      "PadNumber": "C3",
+      "Rotation": 0
+    }
+  ],
+  "Via": [],
+  "Arc": [],
+  "Component": [
+    {
+      "id": "part",
+      "Designator": "U1",
+      "Layer": 1,
+      "Footprint": {
+        "name": "BGA-9"
+      },
+      "Pads": [
+        {
+          "primitiveId": "0"
+        },
+        {
+          "primitiveId": "1"
+        },
+        {
+          "primitiveId": "2"
+        },
+        {
+          "primitiveId": "3"
+        },
+        {
+          "primitiveId": "4"
+        },
+        {
+          "primitiveId": "5"
+        },
+        {
+          "primitiveId": "6"
+        },
+        {
+          "primitiveId": "7"
+        },
+        {
+          "primitiveId": "8"
+        }
+      ]
+    }
+  ],
+  "Fill": [],
+  "Pour": [],
+  "Poured": [],
+  "Polyline": [],
+  "Line": [],
+  "rats": {
+    "total": 1,
+    "hasMore": false,
+    "items": [
+      {
+        "net": "DATA",
+        "start": {
+          "x": 102,
+          "y": 60
+        },
+        "end": {
+          "x": 270,
+          "y": 60
+        }
+      }
+    ]
+  },
+  "drc": {
+    "state": "failed",
+    "totalCount": 1,
+    "failedItems": 0,
+    "groups": [
+      {
+        "name": "Connection Error",
+        "count": 1
+      }
+    ],
+    "violations": [
+      {
+        "errorType": "No Connection"
+      }
+    ]
+  }
+}

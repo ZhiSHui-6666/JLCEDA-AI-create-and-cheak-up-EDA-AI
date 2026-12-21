@@ -1,0 +1,128 @@
+{
+  "notice": "合成示例，仅演示铺铜决策。无现场回读和制造数据。",
+  "unit": "mil",
+  "copperCount": 4,
+  "stack": {
+    "layers": [
+      {
+        "kind": "copper",
+        "layerId": 1
+      },
+      {
+        "kind": "copper",
+        "layerId": 15
+      },
+      {
+        "kind": "copper",
+        "layerId": 16
+      },
+      {
+        "kind": "copper",
+        "layerId": 2
+      }
+    ]
+  },
+  "layerList": [
+    {
+      "id": 1,
+      "type": "SIGNAL",
+      "layerStatus": 1
+    },
+    {
+      "id": 15,
+      "type": "PLANE",
+      "layerStatus": 1
+    },
+    {
+      "id": 16,
+      "type": "SIGNAL",
+      "layerStatus": 1
+    },
+    {
+      "id": 2,
+      "type": "SIGNAL",
+      "layerStatus": 1
+    }
+  ],
+  "Pad": [
+    {
+      "id": "reg",
+      "Net": "VTT",
+      "Layer": 1,
+      "X": 80,
+      "Y": 200,
+      "Rotation": 0,
+      "Pad": [
+        "RECT",
+        22,
+        22
+      ]
+    },
+    {
+      "id": "term",
+      "Net": "VTT",
+      "Layer": 1,
+      "X": 320,
+      "Y": 200,
+      "Rotation": 0,
+      "Pad": [
+        "RECT",
+        22,
+        22
+      ]
+    },
+    {
+      "id": "sense",
+      "Net": "VTT",
+      "Layer": 1,
+      "X": 120,
+      "Y": 200,
+      "Rotation": 0,
+      "Pad": [
+        "RECT",
+        22,
+        22
+      ]
+    },
+    {
+      "id": "fb",
+      "Net": "VREF",
+      "Layer": 1,
+      "X": 400,
+      "Y": 380,
+      "Rotation": 0,
+      "Pad": [
+        "RECT",
+        22,
+        22
+      ]
+    }
+  ],
+  "Via": [
+    {
+      "id": "return",
+      "ViaType": 0,
+      "Net": "GND",
+      "X": 70,
+      "Y": 440,
+      "Diameter": 22,
+      "HoleDiameter": 10
+    }
+  ],
+  "Line": [
+    {
+      "id": "data",
+      "Net": "DDR_DQ0",
+      "Layer": 1,
+      "StartX": 80,
+      "StartY": 330,
+      "EndX": 320,
+      "EndY": 330,
+      "LineWidth": 6
+    }
+  ],
+  "Arc": [],
+  "Pour": [],
+  "Poured": [],
+  "Fill": []
+}

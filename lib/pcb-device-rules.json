@@ -1,0 +1,21 @@
+[
+  {
+    "family": "TPS5430-Q1",
+    "mpns": ["TPS5430QDDARQ1", "TPS5430QDDAQ1", "TPS5430-Q1"],
+    "source": "https://www.ti.com/lit/ds/symlink/tps5430-q1.pdf",
+    "sections": "Pin Functions 7, 7.4.1",
+    "supply": ["7","6"],
+    "bypass": {"limitMm":1,"minimumUf":4.7,"dielectrics":["X5R","X7R"]},
+    "local": {"1":"BOOT","8":"PH","4":"VSENSE"},
+    "review": "核实输入陶瓷旁路、续流、自举与开关节点面积，反馈远离 PH。"
+  },
+  {
+    "family": "INA333",
+    "mpns": ["INA333AIDGKR","INA333AIDGKT","INA333AIDRGR","INA333AIDRGT","INA333"],
+    "source": "https://www.ti.com/lit/ds/symlink/ina333.pdf",
+    "sections": "10.1",
+    "supply": ["7","4"],
+    "local": {"1":"RG1","8":"RG2"},
+    "review": "先比较增益电阻的同层候选，核对供电脚旁的 100 nF 电容、差分两侧和参考回流。"
+  }
+]

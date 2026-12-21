@@ -4,10 +4,10 @@ import {writeFileSync} from 'node:fs';
 import {bindEvidence} from '../lib/pcb-quality.mjs';
 import {runMain} from '../lib/eda.mjs';
 
-export function sample(faults=false,{selfSilk=false,pasteHole=false}={}){
+export function sample(faults=false,{selfSilk=false,pasteHole=false,misalign=false}={}){
   const src=fileURLToPath(new URL('./pcb-assembly.py',import.meta.url));
   const p=spawnSync(process.env.CLI_EDA_PYTHON||'python',
-    ['-I','-B','-X','utf8',src,...(faults?['--faults']:[]),...(selfSilk?['--self-silk']:[]),
+    ['-I','-B','-X','utf8',src,...(misalign?['--misalign']:[]),...(faults?['--faults']:[]),...(selfSilk?['--self-silk']:[]),
       ...(pasteHole?['--paste-hole']:[])],{encoding:'utf8',windowsHide:true});
   if(p.status!==0)throw Error(p.error?.message??p.stderr);
   const {board,data}=JSON.parse(p.stdout);

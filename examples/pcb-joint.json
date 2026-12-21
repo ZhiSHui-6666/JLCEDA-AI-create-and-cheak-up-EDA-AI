@@ -1,0 +1,474 @@
+{
+  "unit": "mil",
+  "target": {
+    "kind": "pcb",
+    "projectId": "sample",
+    "documentId": "joint"
+  },
+  "copperCount": 4,
+  "layerList": [
+    {
+      "id": 1,
+      "type": "SIGNAL",
+      "layerStatus": 1
+    },
+    {
+      "id": 15,
+      "type": "PLANE",
+      "layerStatus": 1
+    },
+    {
+      "id": 16,
+      "type": "SIGNAL",
+      "layerStatus": 1
+    },
+    {
+      "id": 2,
+      "type": "SIGNAL",
+      "layerStatus": 1
+    }
+  ],
+  "stack": {
+    "unit": "mm",
+    "totalThickness": 1.6,
+    "layers": [
+      {
+        "kind": "copper",
+        "layerId": 1,
+        "thickness": 0.035
+      },
+      {
+        "kind": "dielectric",
+        "thickness": 0.18
+      },
+      {
+        "kind": "copper",
+        "layerId": 15,
+        "thickness": 0.018
+      },
+      {
+        "kind": "dielectric",
+        "thickness": 1.134
+      },
+      {
+        "kind": "copper",
+        "layerId": 16,
+        "thickness": 0.018
+      },
+      {
+        "kind": "dielectric",
+        "thickness": 0.18
+      },
+      {
+        "kind": "copper",
+        "layerId": 2,
+        "thickness": 0.035
+      }
+    ]
+  },
+  "rules": {
+    "name": "JLCPCB Capability(Four Layers Board)"
+  },
+  "Pad": [
+    {
+      "id": "demo0-p0",
+      "PadNumber": "1",
+      "X": 40,
+      "Y": 32,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        10,
+        10
+      ],
+      "Net": "CK_P",
+      "Rotation": 0
+    },
+    {
+      "id": "demo0-p1",
+      "PadNumber": "2",
+      "X": 40,
+      "Y": 52,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        10,
+        10
+      ],
+      "Net": "CK_N",
+      "Rotation": 0
+    },
+    {
+      "id": "demo0-p2",
+      "PadNumber": "3",
+      "X": 40,
+      "Y": 95,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        10,
+        10
+      ],
+      "Net": "A7",
+      "Rotation": 0
+    },
+    {
+      "id": "demo0-p3",
+      "PadNumber": "4",
+      "X": 40,
+      "Y": 140,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        10,
+        10
+      ],
+      "Net": "DQS0_P",
+      "Rotation": 0
+    },
+    {
+      "id": "demo0-p4",
+      "PadNumber": "5",
+      "X": 40,
+      "Y": 160,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        10,
+        10
+      ],
+      "Net": "DQS0_N",
+      "Rotation": 0
+    },
+    {
+      "id": "demo1-p0",
+      "PadNumber": "1",
+      "X": 150,
+      "Y": 32,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        10,
+        10
+      ],
+      "Net": "CK_P",
+      "Rotation": 0
+    },
+    {
+      "id": "demo1-p1",
+      "PadNumber": "2",
+      "X": 150,
+      "Y": 52,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        10,
+        10
+      ],
+      "Net": "CK_N",
+      "Rotation": 0
+    },
+    {
+      "id": "demo1-p2",
+      "PadNumber": "3",
+      "X": 150,
+      "Y": 95,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        10,
+        10
+      ],
+      "Net": "A7",
+      "Rotation": 0
+    },
+    {
+      "id": "demo1-p3",
+      "PadNumber": "4",
+      "X": 150,
+      "Y": 140,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        10,
+        10
+      ],
+      "Net": "DQS0_P",
+      "Rotation": 0
+    },
+    {
+      "id": "demo1-p4",
+      "PadNumber": "5",
+      "X": 150,
+      "Y": 160,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        10,
+        10
+      ],
+      "Net": "DQS0_N",
+      "Rotation": 0
+    },
+    {
+      "id": "demo2-p0",
+      "PadNumber": "1",
+      "X": 260,
+      "Y": 32,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        10,
+        10
+      ],
+      "Net": "CK_P",
+      "Rotation": 0
+    },
+    {
+      "id": "demo2-p1",
+      "PadNumber": "2",
+      "X": 260,
+      "Y": 52,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        10,
+        10
+      ],
+      "Net": "CK_N",
+      "Rotation": 0
+    },
+    {
+      "id": "demo2-p2",
+      "PadNumber": "3",
+      "X": 260,
+      "Y": 95,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        10,
+        10
+      ],
+      "Net": "A7",
+      "Rotation": 0
+    }
+  ],
+  "Via": [],
+  "Arc": [],
+  "Component": [
+    {
+      "Designator": "U1",
+      "id": "demo0-",
+      "X": 40,
+      "Y": 90,
+      "Layer": 1,
+      "Pads": [
+        {
+          "primitiveId": "p0"
+        },
+        {
+          "primitiveId": "p1"
+        },
+        {
+          "primitiveId": "p2"
+        },
+        {
+          "primitiveId": "p3"
+        },
+        {
+          "primitiveId": "p4"
+        }
+      ],
+      "Rotation": 0,
+      "Footprint": {
+        "name": "sample"
+      }
+    },
+    {
+      "Designator": "U2",
+      "id": "demo1-",
+      "X": 150,
+      "Y": 90,
+      "Layer": 1,
+      "Pads": [
+        {
+          "primitiveId": "p0"
+        },
+        {
+          "primitiveId": "p1"
+        },
+        {
+          "primitiveId": "p2"
+        },
+        {
+          "primitiveId": "p3"
+        },
+        {
+          "primitiveId": "p4"
+        }
+      ],
+      "Rotation": 0,
+      "Footprint": {
+        "name": "sample"
+      }
+    },
+    {
+      "Designator": "U3",
+      "id": "demo2-",
+      "X": 260,
+      "Y": 90,
+      "Layer": 1,
+      "Pads": [
+        {
+          "primitiveId": "p0"
+        },
+        {
+          "primitiveId": "p1"
+        },
+        {
+          "primitiveId": "p2"
+        }
+      ],
+      "Rotation": 0,
+      "Footprint": {
+        "name": "sample"
+      }
+    }
+  ],
+  "Fill": [],
+  "Pour": [],
+  "Poured": [],
+  "Polyline": [],
+  "Line": [],
+  "rats": {
+    "total": 8,
+    "hasMore": false,
+    "items": [
+      {
+        "net": "CK_P",
+        "start": {
+          "x": 40,
+          "y": 32
+        },
+        "end": {
+          "x": 150,
+          "y": 32
+        }
+      },
+      {
+        "net": "CK_N",
+        "start": {
+          "x": 40,
+          "y": 52
+        },
+        "end": {
+          "x": 150,
+          "y": 52
+        }
+      },
+      {
+        "net": "A7",
+        "start": {
+          "x": 40,
+          "y": 95
+        },
+        "end": {
+          "x": 150,
+          "y": 95
+        }
+      },
+      {
+        "net": "DQS0_P",
+        "start": {
+          "x": 40,
+          "y": 140
+        },
+        "end": {
+          "x": 150,
+          "y": 140
+        }
+      },
+      {
+        "net": "DQS0_N",
+        "start": {
+          "x": 40,
+          "y": 160
+        },
+        "end": {
+          "x": 150,
+          "y": 160
+        }
+      },
+      {
+        "net": "CK_P",
+        "start": {
+          "x": 150,
+          "y": 32
+        },
+        "end": {
+          "x": 260,
+          "y": 32
+        }
+      },
+      {
+        "net": "CK_N",
+        "start": {
+          "x": 150,
+          "y": 52
+        },
+        "end": {
+          "x": 260,
+          "y": 52
+        }
+      },
+      {
+        "net": "A7",
+        "start": {
+          "x": 150,
+          "y": 95
+        },
+        "end": {
+          "x": 260,
+          "y": 95
+        }
+      }
+    ]
+  },
+  "drc": {
+    "state": "failed",
+    "totalCount": 8,
+    "failedItems": 0,
+    "groups": [
+      {
+        "name": "Connection Error",
+        "count": 8
+      }
+    ],
+    "violations": [
+      {
+        "errorType": "No Connection"
+      },
+      {
+        "errorType": "No Connection"
+      },
+      {
+        "errorType": "No Connection"
+      },
+      {
+        "errorType": "No Connection"
+      },
+      {
+        "errorType": "No Connection"
+      },
+      {
+        "errorType": "No Connection"
+      },
+      {
+        "errorType": "No Connection"
+      },
+      {
+        "errorType": "No Connection"
+      }
+    ]
+  }
+}

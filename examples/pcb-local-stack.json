@@ -1,0 +1,41 @@
+{
+  "scope": "existing",
+  "existingLayers": 4,
+  "layers": 4,
+  "method": "local",
+  "evidence": "合成示例，基于四个已启用铜层",
+  "layerRoles": {
+    "15": "reference",
+    "16": "signal"
+  },
+  "returnPath": {
+    "mode": "plane",
+    "layer": 15,
+    "net": "GND",
+    "evidence": "示例需要内层地，尚未填充"
+  },
+  "physicalSpec": {
+    "totalMm": 1.6,
+    "toleranceMm": 0.02,
+    "foilToleranceUm": 1,
+    "dielectricToleranceMm": 0.01,
+    "order": [
+      1,
+      15,
+      16,
+      2
+    ],
+    "copperUm": [
+      35,
+      18,
+      18,
+      35
+    ],
+    "dielectricMm": [
+      0.18,
+      1.134,
+      0.18
+    ],
+    "evidence": "合成教学数据，生产须填板厂叠层与公差"
+  }
+}

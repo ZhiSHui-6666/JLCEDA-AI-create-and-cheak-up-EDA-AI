@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs';
+import {readFileSync} from '../lib/workspace.mjs';
 import { parseArgs } from 'node:util';
 import { runMain } from '../lib/eda.mjs';
 

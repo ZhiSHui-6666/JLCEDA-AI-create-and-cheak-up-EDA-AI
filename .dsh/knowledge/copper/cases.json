@@ -1,0 +1,4404 @@
+{
+  "evidence": "公开脱敏铺铜定义。用途在原始资料中判别后脱敏，pin-map 为脚表匹配，name-only 仅供初筛，孔和引脚是全板同网数量。填充、连通、温升和工艺均未验证。",
+  "cases": [
+    {
+      "id": "3b8ec3ee21-5244341f-1",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 1,
+      "net": "NET_0001",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.86,
+          1.056
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 19,
+      "vias": 32,
+      "hash": "376490505dccf962c55ed8f33d4fa5f061e0f5d75703518e6d10deb6474fcd8a"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-2",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 2,
+      "net": "VDD_LOGIC",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 10,
+      "hash": "2a3abbc4ecfcd1096cc5c7342db419457f6f2dd332dff5687b708814b35fc2ee"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-3",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 3,
+      "net": "NET_0001",
+      "layer": 2,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 19,
+        "spanMm": [
+          3.516,
+          2.458
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 19,
+      "vias": 32,
+      "hash": "722b8a67bcb48ce1f1c42f83ecd4a874ce876ae3fd5d0e45c85f9f1d12863010"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-4",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 4,
+      "net": "NET_0001",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          2.262,
+          0.833
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 19,
+      "vias": 32,
+      "hash": "a88d6a839d2a93d92835aadf21b161c6bd24827883458bf37b504a237426bb23"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-5",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 5,
+      "net": "NET_0001",
+      "layer": 2,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          1.748,
+          1.23
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 19,
+      "vias": 32,
+      "hash": "5da7296cebb43066354c639586a0d9337a1ec7fac878033f4ac49cdb1e3e7970"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-6",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 6,
+      "net": "NET_0011",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 11,
+      "hash": "016f615e9a028de5878a9640dd724edc35c90349a6ab7a1993eec424aacbff5f"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-7",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 7,
+      "net": "NET_0038",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 19,
+        "spanMm": [
+          2.608,
+          2.04
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 2,
+      "vias": 0,
+      "hash": "e638f05189267a44c65482ccbd58b4aca8f79675ddde185e08c7665becd86bbc"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-8",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 8,
+      "net": "NET_0005",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 11,
+      "hash": "3a301f24b8f3bef601b1d9e9809274eab951390694352ad472845172bbce0922"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-9",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 9,
+      "net": "VCC_DDR",
+      "layer": 2,
+      "layers": 4,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 5,
+      "vias": 10,
+      "hash": "0514ae1a77b4f06541f8aad752ba86a1be1e25203412146e1d56145a80c6c0a7"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-10",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 10,
+      "net": "NET_0014",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 4,
+      "vias": 10,
+      "hash": "5232985149f496c58d9efc3ed184fbc3541af517d640c3248ead0bc8096d9239"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-11",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 11,
+      "net": "VDD_LOGIC",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          7.163,
+          1.614
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 10,
+      "hash": "b0510f9589fe09fb28afdc08b47e4e10adfef6c4fa9fbf734db9bc74ac0c26a3"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-12",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 12,
+      "net": "NET_0011",
+      "layer": 2,
+      "layers": 4,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 11,
+      "hash": "7bc7b8e7b3b8cf929612f63b14436c9f90d6252a79ec24b1aa84b17d8decb1d5"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-13",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 13,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          5.741,
+          2.153
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 11,
+      "hash": "671a4b213d2cdf83f357c38621c985e7ae0ef230e180aa292a32e4e8d89c8817"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-14",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 14,
+      "net": "VDD_LOGIC",
+      "layer": 2,
+      "layers": 4,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 10,
+      "hash": "e73e23d244a73ccd9e9e6de0e8a446b22ba51b6fd99ef4f7ec86fcbc8bb3abab"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-15",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 15,
+      "net": "VCC_DDR",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 5,
+      "vias": 10,
+      "hash": "addd8a5c43e453f02647dae71f672471f2b3453b8d09eff6e825d18146ed36fd"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-16",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 16,
+      "net": "NET_0005",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          1.709,
+          6.845
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 11,
+      "hash": "30af2e3595e092b211932d04c2265a4578243e2368ae9487a44092dba9acdb97"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-17",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 17,
+      "net": "NET_0001",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          41.753,
+          31.666
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 19,
+      "vias": 32,
+      "hash": "95ecb1b06065745c3d9b1425f2c62f0012c97454a37442d3015ad5146764590b"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-18",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 18,
+      "net": "NET_0005",
+      "layer": 2,
+      "layers": 4,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 11,
+      "hash": "ce3eab166ce09a67e7d89f14e01206bdfba28bd80abf873766f3896546336b58"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-19",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 19,
+      "net": "NET_0014",
+      "layer": 2,
+      "layers": 4,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 4,
+      "vias": 10,
+      "hash": "a1f78d6cc65a964e9978b82fba42f23e39ba66f84bbe0f619e872017e6706922"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-20",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 20,
+      "net": "NET_0014",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          2.439,
+          5.762
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 4,
+      "vias": 10,
+      "hash": "e0c66ea16ba84c628266931947d7aeeda0760e2811e94771ab62cb7b654c061f"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-21",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 21,
+      "net": "GND",
+      "layer": 2,
+      "layers": 4,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 63,
+      "vias": 146,
+      "hash": "d60ea409970a9bf9b476f11be540f54411dce00e1e0ce893c3cdbea241cd1c70"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-22",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 22,
+      "net": "NET_0024",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          1.323,
+          0.637
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 2,
+      "vias": 2,
+      "hash": "31ea256347be1b0c64666ee38b88735c08e48d580b097d9991a70921320e214e"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-23",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 23,
+      "net": "VCC_DDR",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          2.264,
+          4.683
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 5,
+      "vias": 10,
+      "hash": "a91b2add0c20ac080e898ec2f1796402b5f32738febb5ca8b3535f0739446c35"
+    },
+    {
+      "id": "3b8ec3ee21-5244341f-24",
+      "module": "PMIC 电源管理模块 · 多路供电与铺铜",
+      "source": "3b8ec3ee21-5244341f",
+      "definition": 24,
+      "net": "GND",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          41.219,
+          31.636
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 63,
+      "vias": 146,
+      "hash": "5600a850cc3dcb4c90b46a295a75ac7d257af8746fdb5999385c5973e770e2c2"
+    },
+    {
+      "id": "17a6c428df-83757d4e-1",
+      "module": "蓝牙与语音控制模块 · 双面布线与铺铜",
+      "source": "17a6c428df-83757d4e",
+      "definition": 1,
+      "net": "GND",
+      "layer": 1,
+      "layers": 2,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          53.975,
+          63.881
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 78,
+      "vias": 207,
+      "hash": "70466c0f4cbe0128fdecdbe42f25237d4e56dbd88268d889936f0c5a5b4984d8"
+    },
+    {
+      "id": "17a6c428df-83757d4e-2",
+      "module": "蓝牙与语音控制模块 · 双面布线与铺铜",
+      "source": "17a6c428df-83757d4e",
+      "definition": 2,
+      "net": "GND",
+      "layer": 2,
+      "layers": 2,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          54.229,
+          64.262
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 78,
+      "vias": 207,
+      "hash": "fabeba7062a3780461dbfa70060390e36a08c8fcc2328a7ecbc6504501cd0160"
+    },
+    {
+      "id": "1d6a5983f8-2be5eda9-1",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（8 个铜区）",
+      "source": "1d6a5983f8-2be5eda9",
+      "definition": 1,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 18,
+        "spanMm": [
+          3.306,
+          5.889
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 5,
+      "vias": 1,
+      "hash": "b0d4154e93fbdf88ec84f93e3492b90acbaefd8c5b27242303e8b9e3796181f0"
+    },
+    {
+      "id": "1d6a5983f8-2be5eda9-2",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（8 个铜区）",
+      "source": "1d6a5983f8-2be5eda9",
+      "definition": 2,
+      "net": "NET_0001",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          51.054,
+          74.93
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 61,
+      "vias": 41,
+      "hash": "7aa97a34205f4d6b438991755beacdb48323ce1673f20c1eb6e638092a592267"
+    },
+    {
+      "id": "1d6a5983f8-2be5eda9-3",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（8 个铜区）",
+      "source": "1d6a5983f8-2be5eda9",
+      "definition": 3,
+      "net": "NET_0007",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 23,
+        "spanMm": [
+          38.505,
+          42.772
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 26,
+      "vias": 24,
+      "hash": "b368d512afedfc3c78713bd0cb65eef358ab1ee527218801e2cfd268f5a3333f"
+    },
+    {
+      "id": "1d6a5983f8-2be5eda9-4",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（8 个铜区）",
+      "source": "1d6a5983f8-2be5eda9",
+      "definition": 4,
+      "net": "GND",
+      "layer": 15,
+      "layers": 4,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          54.356,
+          75.184
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 208,
+      "vias": 262,
+      "hash": "9dd8926110cbbfe4a290421a0d4fec4932de9938ece505684eb5a283a1d5589a"
+    },
+    {
+      "id": "1d6a5983f8-2be5eda9-5",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（8 个铜区）",
+      "source": "1d6a5983f8-2be5eda9",
+      "definition": 5,
+      "net": "GND",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          54.483,
+          77.47
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 208,
+      "vias": 262,
+      "hash": "daf73236f13671b0c1cf8cca5a22283cbd9c639f0b718176d86346197702ae0e"
+    },
+    {
+      "id": "1d6a5983f8-2be5eda9-6",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（8 个铜区）",
+      "source": "1d6a5983f8-2be5eda9",
+      "definition": 6,
+      "net": "GND",
+      "layer": 2,
+      "layers": 4,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          55.372,
+          80.518
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 208,
+      "vias": 262,
+      "hash": "112b2623469ebf93f5d9f9e247be667681fc6169b5e6556cbd9bc66411d0a5cf"
+    },
+    {
+      "id": "1d6a5983f8-2be5eda9-7",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（8 个铜区）",
+      "source": "1d6a5983f8-2be5eda9",
+      "definition": 7,
+      "net": "NET_0015",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 25,
+        "spanMm": [
+          22.75,
+          18.059
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 11,
+      "vias": 7,
+      "hash": "dd5c3b3b9a61a1c03de09bf47a400e423d8d85db7a35d7c5bd00d30f2f30ab10"
+    },
+    {
+      "id": "1d6a5983f8-2be5eda9-8",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（8 个铜区）",
+      "source": "1d6a5983f8-2be5eda9",
+      "definition": 8,
+      "net": "GND",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          14.33,
+          15.367
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 208,
+      "vias": 262,
+      "hash": "2e69a28d33594a45d8723518dd1763149affc6adc914a558f5ad84214ce038a6"
+    },
+    {
+      "id": "60de4d9c5f-282c88cb-1",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（7 个铜区）",
+      "source": "60de4d9c5f-282c88cb",
+      "definition": 1,
+      "net": "NET_0001",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          51.054,
+          74.93
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 61,
+      "vias": 42,
+      "hash": "7aa97a34205f4d6b438991755beacdb48323ce1673f20c1eb6e638092a592267"
+    },
+    {
+      "id": "60de4d9c5f-282c88cb-2",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（7 个铜区）",
+      "source": "60de4d9c5f-282c88cb",
+      "definition": 2,
+      "net": "NET_0007",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 23,
+        "spanMm": [
+          38.505,
+          40.74
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 26,
+      "vias": 24,
+      "hash": "213f0f6adc59339ea6a7f96f99d58778f2576d2f771b923a76e81437196a1333"
+    },
+    {
+      "id": "60de4d9c5f-282c88cb-3",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（7 个铜区）",
+      "source": "60de4d9c5f-282c88cb",
+      "definition": 3,
+      "net": "GND",
+      "layer": 15,
+      "layers": 4,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          54.356,
+          75.184
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 208,
+      "vias": 256,
+      "hash": "9dd8926110cbbfe4a290421a0d4fec4932de9938ece505684eb5a283a1d5589a"
+    },
+    {
+      "id": "60de4d9c5f-282c88cb-4",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（7 个铜区）",
+      "source": "60de4d9c5f-282c88cb",
+      "definition": 4,
+      "net": "GND",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          54.483,
+          77.47
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 208,
+      "vias": 256,
+      "hash": "daf73236f13671b0c1cf8cca5a22283cbd9c639f0b718176d86346197702ae0e"
+    },
+    {
+      "id": "60de4d9c5f-282c88cb-5",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（7 个铜区）",
+      "source": "60de4d9c5f-282c88cb",
+      "definition": 5,
+      "net": "GND",
+      "layer": 2,
+      "layers": 4,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          55.372,
+          80.518
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 208,
+      "vias": 256,
+      "hash": "112b2623469ebf93f5d9f9e247be667681fc6169b5e6556cbd9bc66411d0a5cf"
+    },
+    {
+      "id": "60de4d9c5f-282c88cb-6",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（7 个铜区）",
+      "source": "60de4d9c5f-282c88cb",
+      "definition": 6,
+      "net": "NET_0015",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 25,
+        "spanMm": [
+          22.75,
+          18.059
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 11,
+      "vias": 7,
+      "hash": "dd5c3b3b9a61a1c03de09bf47a400e423d8d85db7a35d7c5bd00d30f2f30ab10"
+    },
+    {
+      "id": "60de4d9c5f-282c88cb-7",
+      "module": "RGB 与 LVDS 显示模块 · 电源与地覆铜（7 个铜区）",
+      "source": "60de4d9c5f-282c88cb",
+      "definition": 7,
+      "net": "GND",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          14.33,
+          15.367
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 208,
+      "vias": 256,
+      "hash": "2e69a28d33594a45d8723518dd1763149affc6adc914a558f5ad84214ce038a6"
+    },
+    {
+      "id": "fed0fe5606-4719530f-1",
+      "module": "RGB 与 LVDS 显示模块 · 电源覆铜（3 个铜区）",
+      "source": "fed0fe5606-4719530f",
+      "definition": 1,
+      "net": "NET_0001",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          51.054,
+          74.93
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 61,
+      "vias": 42,
+      "hash": "c05158ca359573de1424099d1f702043451c05e4e3f2afd36042e263e7da9df7"
+    },
+    {
+      "id": "fed0fe5606-4719530f-2",
+      "module": "RGB 与 LVDS 显示模块 · 电源覆铜（3 个铜区）",
+      "source": "fed0fe5606-4719530f",
+      "definition": 2,
+      "net": "NET_0007",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 28,
+        "spanMm": [
+          43.987,
+          44.902
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 26,
+      "vias": 23,
+      "hash": "22bad36fe10d627a12f88be4f739dde96a1fa3b62e137ecbb41ffa2255a7cb3e"
+    },
+    {
+      "id": "fed0fe5606-4719530f-3",
+      "module": "RGB 与 LVDS 显示模块 · 电源覆铜（3 个铜区）",
+      "source": "fed0fe5606-4719530f",
+      "definition": 3,
+      "net": "NET_0015",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 23,
+        "spanMm": [
+          28.386,
+          17.215
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 11,
+      "vias": 7,
+      "hash": "285f02dfcdc6e2a13e4386437648c718be08f6cbed6e620524a01186889942f9"
+    },
+    {
+      "id": "c97b4c423a-c2320cc0-1",
+      "module": "SDRAM 与 Flash 存储模块 · 菊花链布线",
+      "source": "c97b4c423a-c2320cc0",
+      "definition": 1,
+      "net": "NET_0001",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 29,
+        "spanMm": [
+          16.825,
+          7.976
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 23,
+      "vias": 17,
+      "hash": "cdb48df3b58cc7e83fa1555d6ed9ab7542f90ac01e9c0a4536156f84ece7f01e"
+    },
+    {
+      "id": "c97b4c423a-c2320cc0-2",
+      "module": "SDRAM 与 Flash 存储模块 · 菊花链布线",
+      "source": "c97b4c423a-c2320cc0",
+      "definition": 2,
+      "net": "NET_0002",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 26,
+        "spanMm": [
+          19.01,
+          18.343
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 15,
+      "vias": 11,
+      "hash": "2289cbe14dedfe6229466bddd5bdf21669c7205c21d47fc94d8036d9b5ad6108"
+    },
+    {
+      "id": "c97b4c423a-c2320cc0-3",
+      "module": "SDRAM 与 Flash 存储模块 · 菊花链布线",
+      "source": "c97b4c423a-c2320cc0",
+      "definition": 3,
+      "net": "NET_0003",
+      "layer": 16,
+      "layers": 4,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          75.235,
+          47.396
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 62,
+      "vias": 39,
+      "hash": "5818ab42ac668b05775f3a5ff0985a2720946ba2ec6fc3a15804bdf92d8d60cb"
+    },
+    {
+      "id": "c97b4c423a-c2320cc0-4",
+      "module": "SDRAM 与 Flash 存储模块 · 菊花链布线",
+      "source": "c97b4c423a-c2320cc0",
+      "definition": 4,
+      "net": "GND",
+      "layer": 1,
+      "layers": 4,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          71.526,
+          47.092
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 188,
+      "vias": 189,
+      "hash": "a2c3b77689d200cd969de3fabbed4faca88963f3f1816091dbf265ca00c71b66"
+    },
+    {
+      "id": "c97b4c423a-c2320cc0-5",
+      "module": "SDRAM 与 Flash 存储模块 · 菊花链布线",
+      "source": "c97b4c423a-c2320cc0",
+      "definition": 5,
+      "net": "GND",
+      "layer": 2,
+      "layers": 4,
+      "outline": {
+        "shape": "rectangle",
+        "spanMm": [
+          72.034,
+          46.533
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 188,
+      "vias": 189,
+      "hash": "4b6ddec046fc6bb5ddc3d48ad087599a5bec4961345d973c0c9099d30176075f"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-1",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 1,
+      "net": "NET_0097",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          5.528,
+          5.077
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 2,
+      "vias": 0,
+      "hash": "e101e461171abb297b5e448a3849f4e112e9134878f4290261ef9912de8a6758"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-2",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 2,
+      "net": "NET_0072",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          6.436,
+          6.051
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 4,
+      "vias": 0,
+      "hash": "0a2eaefb868c665ee109b67bf740b2d6e4e69a2b28c5a3fc076bf067edc1d3b6"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-3",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 3,
+      "net": "NET_0058",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          6.988,
+          4.456
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 24,
+      "vias": 30,
+      "hash": "6b8812f9f286a35938af7afd07190dd5ed7943a67ab17324e98a0046949e7d6c"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-4",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 4,
+      "net": "NET_0059",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          5.159,
+          3.776
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 20,
+      "vias": 26,
+      "hash": "f4603d5343f3fdeb712a39074d31bdeb431addb51dba088f0fb369003cdb6744"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-5",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 5,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 17,
+        "spanMm": [
+          2.701,
+          6.538
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "c566a296fda8ef9c953b9be92017c2d44315dadd9c9958e3682d833c8b118927"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-6",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 6,
+      "net": "VCC_SD",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          3.356,
+          2.861
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 4,
+      "vias": 3,
+      "hash": "d212bd244c31ca08f4e0b2b3e383a4c6d990344a002b380da903653155afdcec"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-7",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 7,
+      "net": "NET_0011",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 14,
+        "spanMm": [
+          2.831,
+          4.153
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "4fb93b8152187bc9442fb87ad19b7250d6c0b74b03243af50e2f469c7b183f1e"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-8",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 8,
+      "net": "NET_0050",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 10,
+        "spanMm": [
+          2.106,
+          1.123
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 32,
+      "vias": 34,
+      "hash": "fe6c45ff4bfb88dd783267d2ac276050b36bf52b2a3ca3330bcc8ac47c932b71"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-9",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 9,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.816,
+          1.389
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "302882b12b1f0adf4600b7639e326c7cf5f8fa45d4f79e5d69c37fe736dc0ead"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-10",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 10,
+      "net": "NET_0070",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 12,
+        "spanMm": [
+          1.242,
+          0.944
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 3,
+      "vias": 3,
+      "hash": "4341b5c8a9fb3810fa3425847eb3505d6f4e560aeae2882c73e75a0463123449"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-11",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 11,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 12,
+        "spanMm": [
+          1.086,
+          1.439
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "df8f64db52e1d785aea2dbca15e2362dd17c5fdbd3d208ffd2b6370ac3602a15"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-12",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 12,
+      "net": "NET_0136",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          2.516,
+          3.626
+        ]
+      },
+      "hint": "switch",
+      "basis": "pin-map",
+      "rule": "TPS650864-SW",
+      "grade": "Q1",
+      "pins": 2,
+      "vias": 0,
+      "hash": "87e93be2c368df7a9c370ae37457913f319af1a04b2c95add0f95a2b1179dce8"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-13",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 13,
+      "net": "NET_0133",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          2.294,
+          4.084
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 2,
+      "vias": 0,
+      "hash": "51ef355ec2fb7280c3de1489ff57df17857ba341cc2e4afa8546f54ad2da941a"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-14",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 14,
+      "net": "NET_0050",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          1.354,
+          4.467
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 32,
+      "vias": 34,
+      "hash": "afb8d542e2e386fb9306065a7a78fa1746832913a9101da7f91a92d13e250781"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-15",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 15,
+      "net": "NET_0059",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          0.88,
+          1.713
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 20,
+      "vias": 26,
+      "hash": "71429a47d81ffb1f0bf96599a14cf269ecf9f42267ce3973b886bbe1b8c90bf4"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-16",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 16,
+      "net": "NET_0135",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 18,
+        "spanMm": [
+          1.604,
+          5.924
+        ]
+      },
+      "hint": "switch",
+      "basis": "pin-map",
+      "rule": "TPS650864-SW",
+      "grade": "Q1",
+      "pins": 2,
+      "vias": 0,
+      "hash": "c6f67312a27476b7119db3c495bc03e36d34d1f934caf7e96794d25933353181"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-17",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 17,
+      "net": "NET_0065",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          4.188,
+          2.592
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 6,
+      "vias": 11,
+      "hash": "e90d1513ad69764e8ec4ed8e0b4bb569e2ad82a0a0bca9667a9bea0292d5520d"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-18",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 18,
+      "net": "NET_0059",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.889,
+          1.026
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 20,
+      "vias": 26,
+      "hash": "83b701c07c1c5defb2c61620f1827f21d50f717d5906e98ea265b056837b90ef"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-19",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 19,
+      "net": "NET_0134",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 16,
+        "spanMm": [
+          4.694,
+          4.075
+        ]
+      },
+      "hint": "switch",
+      "basis": "pin-map",
+      "rule": "TPS650864-SW",
+      "grade": "Q1",
+      "pins": 2,
+      "vias": 0,
+      "hash": "6c3b8c262e8a5fce28479fb0f8f87e2b3c99ebb65637ee407d0656b9575e3762"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-20",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 20,
+      "net": "NET_0011",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          1.049,
+          3.482
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "f9793210549b1c9332ccf5ba1a33e6357bee6da38441eee55a69e82ff3acc378"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-21",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 21,
+      "net": "NET_0065",
+      "layer": 17,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 43,
+        "spanMm": [
+          69.54,
+          58.27
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 6,
+      "vias": 11,
+      "hash": "964573dbb3e74386a96f376555c1ea896d4ccec4b848b9b4b51ed07743f0360a"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-22",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 22,
+      "net": "NET_0062",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          7.503,
+          2.533
+        ]
+      },
+      "hint": "switch",
+      "basis": "pin-map",
+      "rule": "TPS650864-SW",
+      "grade": "Q1",
+      "pins": 4,
+      "vias": 0,
+      "hash": "eaefceb2ae2d670ec0f689f1c781510c8ea02e29aa6fc8764b7cb68af6b14aaa"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-23",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 23,
+      "net": "NET_0059",
+      "layer": 17,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 19,
+        "spanMm": [
+          25.501,
+          11.263
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 20,
+      "vias": 26,
+      "hash": "64f64c8cd267ca3854a6531a759bb43c9cea41d7c70bbdd44a7643d0c9535c90"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-24",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 24,
+      "net": "NET_0006",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          1.649,
+          1.036
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 6,
+      "hash": "acb2875c712d228c80e27d8b1dabcfb171126e3d8ddc372059f9397ada5f1446"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-25",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 25,
+      "net": "NET_0007",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 16,
+        "spanMm": [
+          3.576,
+          3.497
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 17,
+      "vias": 9,
+      "hash": "89c5f1628ad5b0fad59c7a1f35cd9d6b4335f75581f328826b52bde56bf1f1c3"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-26",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 26,
+      "net": "NET_0041",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 8,
+        "spanMm": [
+          1.303,
+          2.55
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 13,
+      "vias": 11,
+      "hash": "8c9e9d051de6ef034abea9810e524f8db71c8818dc9fb5a919456ccad6c69050"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-27",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 27,
+      "net": "NET_0002",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          2.188,
+          1.266
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "0814eac1a47afc197da3a042654ef192569d0a56cc5e64f228e94b3e4ef8f964"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-28",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 28,
+      "net": "NET_0068",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 15,
+        "spanMm": [
+          9.423,
+          2.737
+        ]
+      },
+      "hint": "switch",
+      "basis": "pin-map",
+      "rule": "TPS650864-SW",
+      "grade": "Q1",
+      "pins": 4,
+      "vias": 0,
+      "hash": "55ec002ec4a2c05a184144c237c61e26979c5f00ce9ffd235bcd008feacb4fde"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-29",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 29,
+      "net": "NET_0058",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 15,
+        "spanMm": [
+          1.65,
+          4.912
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 24,
+      "vias": 30,
+      "hash": "37c82b467fba48ce8a794bd370458a50362eddc9d92919d2404e25d7a0c06dbc"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-30",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 30,
+      "net": "NET_0060",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 14,
+        "spanMm": [
+          8.859,
+          2.894
+        ]
+      },
+      "hint": "switch",
+      "basis": "pin-map",
+      "rule": "TPS650864-SW",
+      "grade": "Q1",
+      "pins": 4,
+      "vias": 0,
+      "hash": "f67754ef45241bc0f92e898a4eee9af74419eecf63e584c43ff016be0ed25d56"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-31",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 31,
+      "net": "NET_0011",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          1.049,
+          3.482
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "058cbd116e5347a838b74acd1d8e26ce12bbb7bfa900ff6f4a42147723b0cb77"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-32",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 32,
+      "net": "NET_0050",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 10,
+        "spanMm": [
+          2.106,
+          1.123
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 32,
+      "vias": 34,
+      "hash": "0c505adfdd903f79b543003a25139287cdd133d39b439b7c8324392cd847dea2"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-33",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 33,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.816,
+          1.389
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "9774d0dbea3f7d7cecb622c6626cc5dbbc4c5226fca6f558bbe3a88ff8516ce7"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-34",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 34,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 12,
+        "spanMm": [
+          1.086,
+          1.439
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "2a5a07c25ae2b5255ca68bc07350ad97a9cf372968abcbcb83373cc605361d3e"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-35",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 35,
+      "net": "NET_0137",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          2.294,
+          4.084
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 2,
+      "vias": 0,
+      "hash": "b3bccb8eaab8819d479cca3a0f39c9909c8cd653cc2cea160045799e58177c9c"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-36",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 36,
+      "net": "NET_0050",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          1.354,
+          4.467
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 32,
+      "vias": 34,
+      "hash": "d83e3868f93d256059573d633a79994ff47085050014e34f7ea432ef5a89c9b2"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-37",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 37,
+      "net": "NET_0008",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          2.633,
+          4.272
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 117,
+      "vias": 57,
+      "hash": "13083794ba37be433b88a894bc8888fa0728091374d27e0af584261c300d257f"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-38",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 38,
+      "net": "NET_0042",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 22,
+        "spanMm": [
+          12.917,
+          27.757
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 11,
+      "vias": 7,
+      "hash": "c8f1948dae3d57a44275ec161f76e976c5bc662f9da0d9d79f0f4019d0e5fa72"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-39",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 39,
+      "net": "NET_0064",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 10,
+        "spanMm": [
+          1.042,
+          1.723
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 3,
+      "vias": 3,
+      "hash": "d4b5a6fb378dae8b0be83d1a8415d071e1d1275e28d2ac722df2b71a8e0bcc3e"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-40",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 40,
+      "net": "NET_0057",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 17,
+        "spanMm": [
+          1.516,
+          2.824
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 7,
+      "hash": "c5cc9bf4777f1a117ea8cade54dd00e0ad514a6e5823b453182787065ce220a9"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-41",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 41,
+      "net": "NET_0058",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          0.966,
+          1.821
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 24,
+      "vias": 30,
+      "hash": "b78fc37101d324ace660be7f750e3cc6ff60106e09c5fee2bc00ed1be7df79bc"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-42",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 42,
+      "net": "NET_0066",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 12,
+        "spanMm": [
+          1.646,
+          2.519
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 6,
+      "vias": 6,
+      "hash": "064625a7f2a554b9091373b03fa43fa5122553b4631a0d76b39124c0a97a02bc"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-43",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 43,
+      "net": "NET_0058",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          6.769,
+          1.226
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 24,
+      "vias": 30,
+      "hash": "326723d7f3eb1167977928b411c6c3b68ed2383b11614e6e762aacfdde4b0261"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-44",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 44,
+      "net": "NET_0001",
+      "layer": 17,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 39,
+        "spanMm": [
+          27.925,
+          38.226
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 12,
+      "vias": 6,
+      "hash": "e1883b10ba308b4309311b9d31a14e36bf9dfea0cd304dd96d954e59c8c64b6c"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-45",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 45,
+      "net": "NET_0002",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          2.71,
+          5.689
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "3d6be4a41ba34a5da57b5275bac1a726c03f5f1e4e7f5e8ac712eecc18688186"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-46",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 46,
+      "net": "NET_0007",
+      "layer": 17,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 14,
+        "spanMm": [
+          8.76,
+          4.847
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 17,
+      "vias": 9,
+      "hash": "41d9abf94f11557b675b3fbc499f546dffbe2f15fb4c24dee5a07055bee742a3"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-47",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 47,
+      "net": "NET_0041",
+      "layer": 17,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 29,
+        "spanMm": [
+          43.077,
+          36.823
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 13,
+      "vias": 11,
+      "hash": "ca6c1189599260a1c1480fc23379a892ccd20dc4d95857fb9040e469b4d1c49f"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-48",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 48,
+      "net": "NET_0019",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          1.238,
+          1.167
+        ]
+      },
+      "hint": "power",
+      "basis": "pin-map",
+      "rule": "DP159-VDD",
+      "grade": "Q1",
+      "pins": 11,
+      "vias": 14,
+      "hash": "310dfddfa6906b3c4b1a16016c036e4bf4b9a1e2c9d85aa5fce85b907ee921f1"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-49",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 49,
+      "net": "NET_0019",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.369,
+          1.158
+        ]
+      },
+      "hint": "power",
+      "basis": "pin-map",
+      "rule": "DP159-VDD",
+      "grade": "Q1",
+      "pins": 11,
+      "vias": 14,
+      "hash": "0cbb8fedf9c368f6a1c7223c32af03973c0486934ecea9dd7ca719762f478e3f"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-50",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 50,
+      "net": "NET_0019",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 10,
+        "spanMm": [
+          1.155,
+          1.285
+        ]
+      },
+      "hint": "power",
+      "basis": "pin-map",
+      "rule": "DP159-VDD",
+      "grade": "Q1",
+      "pins": 11,
+      "vias": 14,
+      "hash": "773009634bce66cf42d5b8f4d7775fa4c1cb9f901c6c3d38f38fef09c0dd86ce"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-51",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 51,
+      "net": "NET_0019",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 19,
+        "spanMm": [
+          4.335,
+          1.385
+        ]
+      },
+      "hint": "power",
+      "basis": "pin-map",
+      "rule": "DP159-VDD",
+      "grade": "Q1",
+      "pins": 11,
+      "vias": 14,
+      "hash": "07cc80757350506037b52611403b0ac796fdac0b0d0f5e3aef217cbd210ce95c"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-52",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 52,
+      "net": "NET_0065",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.342,
+          1.811
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 6,
+      "vias": 11,
+      "hash": "906fd94813eb8d745dda24a02b8f93c39df0e3efce0bf66834f868d644e0c94e"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-53",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 53,
+      "net": "NET_0018",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 12,
+        "spanMm": [
+          2.428,
+          2.389
+        ]
+      },
+      "hint": "power",
+      "basis": "pin-map",
+      "rule": "DP159-VCC",
+      "grade": "Q1",
+      "pins": 6,
+      "vias": 4,
+      "hash": "f430af849ea8e34ffd755ae98a86f63afcf90981d2fb97de1b6a681ca747d50a"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-54",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 54,
+      "net": "NET_0019",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.725,
+          1.073
+        ]
+      },
+      "hint": "power",
+      "basis": "pin-map",
+      "rule": "DP159-VDD",
+      "grade": "Q1",
+      "pins": 11,
+      "vias": 14,
+      "hash": "789edeafa7307cc4d5df254ce5ed10a3fd34ccdcd91ef8a955e8d700db7c36fe"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-55",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 55,
+      "net": "NET_0019",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.003,
+          1.885
+        ]
+      },
+      "hint": "power",
+      "basis": "pin-map",
+      "rule": "DP159-VDD",
+      "grade": "Q1",
+      "pins": 11,
+      "vias": 14,
+      "hash": "2276f087d6b1d34fbe9c4285aab5f2d145e6a16f87be4131cb5e61c89aa17266"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-56",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 56,
+      "net": "NET_0018",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          1.133,
+          1.23
+        ]
+      },
+      "hint": "power",
+      "basis": "pin-map",
+      "rule": "DP159-VCC",
+      "grade": "Q1",
+      "pins": 6,
+      "vias": 4,
+      "hash": "776a548a339abf56dde64005446040ddcba345a568e9d7dd8b80def6a7b5d3cb"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-57",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 57,
+      "net": "NET_0019",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          1.285,
+          1.541
+        ]
+      },
+      "hint": "power",
+      "basis": "pin-map",
+      "rule": "DP159-VDD",
+      "grade": "Q1",
+      "pins": 11,
+      "vias": 14,
+      "hash": "31ad536c7c80a873049565721f502de672c29d08b6ceff0a6c6fa9d4afb1eb0c"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-58",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 58,
+      "net": "NET_0090",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 12,
+        "spanMm": [
+          1.453,
+          1.061
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 4,
+      "vias": 3,
+      "hash": "707ede3fe103dd4873a70c9d9227a3ee8dea27cf8599bf56c9c96066a4e45cd4"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-59",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 59,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          3.58,
+          1.606
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "6fcad86729625d4191ea8818e28ee6fe82f300b7e6a3dfe68486b50d1805b341"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-60",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 60,
+      "net": "NET_0059",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          1.128,
+          1.099
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 20,
+      "vias": 26,
+      "hash": "a60decfbf3266b0199a86f60d10815fb512049da44a5dd7a0cdefd05796a5210"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-61",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 61,
+      "net": "NET_0090",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 15,
+        "spanMm": [
+          3.601,
+          2.154
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 4,
+      "vias": 3,
+      "hash": "280129ee7f74e0ac58e7867ae4b7411fd42cd65153c0ed919e86a9879594007b"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-62",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 62,
+      "net": "NET_0096",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 15,
+        "spanMm": [
+          5.217,
+          7.045
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 3,
+      "vias": 0,
+      "hash": "84ccb245888c82b2365f7c3f232609ef2a4c545b58f7ee8a5223afc519831a4f"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-63",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 63,
+      "net": "NET_0010",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 19,
+        "spanMm": [
+          12.883,
+          5.424
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 7,
+      "vias": 0,
+      "hash": "b491807b112bdf7329e53a052d913f7e3744a95debf08b48f532d7185df0c338"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-64",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 64,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 15,
+        "spanMm": [
+          5.749,
+          5.396
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "ed182033658cd8492961ca81d35443bc1fe648685d6187d32eb0905f6d3f6206"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-65",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 65,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 14,
+        "spanMm": [
+          1.218,
+          3.834
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "b80b32fcef0140aa2f8d427806e8cbaeeea0bbdf8d35d412ecc6af706f92f643"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-66",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 66,
+      "net": "NET_0011",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 8,
+        "spanMm": [
+          1.081,
+          2.03
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "094b098a66ad5bdcbcda0c3d9753cd866aad00163c4dda8425e6fc266d85cfd8"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-67",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 67,
+      "net": "NET_0017",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.212,
+          5.192
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 6,
+      "vias": 2,
+      "hash": "0173e9cf435c3dec33dc9391d444393e8a29f945e6919e113e5fe4b27d8a4dc2"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-68",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 68,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          1.619,
+          1.619
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "9727f8f84526a6f0a352fbed08b12672f8efd67c10677e002c874387c8466890"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-69",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 69,
+      "net": "GND",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 8,
+        "spanMm": [
+          103.273,
+          85.954
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 673,
+      "vias": 1011,
+      "hash": "ee73801a6aea7d458dcfd497bbd49b3965ebad0d4d6d5bd3ff6aa6aed52a080f"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-70",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 70,
+      "net": "GND",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 8,
+        "spanMm": [
+          103.273,
+          85.954
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 673,
+      "vias": 1011,
+      "hash": "79ac171b9ef6268662ac0e5e5396e9a6230c566fb48fb6b473012b2172873beb"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-71",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 71,
+      "net": "GND",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 8,
+        "spanMm": [
+          103.273,
+          85.954
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 673,
+      "vias": 1011,
+      "hash": "851296d95495c0a02f1c1d4ce34a834362ee150c331077cebf9420334c84057c"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-72",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 72,
+      "net": "GND",
+      "layer": 17,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 8,
+        "spanMm": [
+          103.273,
+          85.954
+        ]
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 673,
+      "vias": 1011,
+      "hash": "f6cad7b5cd253edd4575e5ff721f569ec7910b384aa70bc0f407cc48e9ef641c"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-73",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 73,
+      "net": "NET_0059",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.139,
+          3.178
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 20,
+      "vias": 26,
+      "hash": "e32a60ccfac69a0c9da1e69a0920e5fef0218896e28a020d3380d12018d6b0c7"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-74",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 74,
+      "net": "NET_0009",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          4.252,
+          1.291
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 15,
+      "vias": 4,
+      "hash": "201fdcff88861fcf0f4f55e0e5ebc439017e52a680e1bd28f4c5324ebc048df4"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-75",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 75,
+      "net": "NET_0130",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 12,
+        "spanMm": [
+          6.288,
+          1.927
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 2,
+      "vias": 0,
+      "hash": "46a19cafe9c36ec028d342c3d5a7f89fb73e96482de3bf1912d1b477c3759135"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-76",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 76,
+      "net": "NET_0034",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 17,
+        "spanMm": [
+          7.517,
+          5.084
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 3,
+      "vias": 0,
+      "hash": "0534cfe7b8a292162b862e3138f76fa63a648165c5d2d28be06ff288d6e74cfb"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-77",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 77,
+      "net": "NET_0002",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          2.393,
+          4.28
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "1fdfa93064027209b6b17523e9b52336d11c5d54bdd41c8b2ff4abe82758a2ac"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-78",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 78,
+      "net": "NET_0019",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 19,
+        "spanMm": [
+          6.382,
+          8.446
+        ]
+      },
+      "hint": "power",
+      "basis": "pin-map",
+      "rule": "DP159-VDD",
+      "grade": "Q1",
+      "pins": 11,
+      "vias": 14,
+      "hash": "f42b2b4c6a921b8c0ad77608e6b7fb484ea0c3ea31879682a41e784f72b86201"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-79",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 79,
+      "net": "NET_0004",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          2.568,
+          1.453
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 4,
+      "vias": 4,
+      "hash": "e033758212040303017f3b14f106fa91eaf216d8c1f74b8bf58b0155d2b9d226"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-80",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 80,
+      "net": "NET_0002",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 12,
+        "spanMm": [
+          1.273,
+          3.132
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "b9f989183953951c27d35c7bfe13e864a6a8a5674b83986849abd1c4e62f6f98"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-81",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 81,
+      "net": "NET_0003",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          2.32,
+          1.771
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 84,
+      "vias": 53,
+      "hash": "025072a406c8f1cda3e1c3719b3d17dc93f8efc71d8a2e93764f39ab1d6d32ab"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-82",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 82,
+      "net": "NET_0005",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 38,
+        "spanMm": [
+          4.63,
+          2.266
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 3,
+      "hash": "b0aa414a9696675b149f17254cc9520522b580cca4c566cfdd158749ba802441"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-83",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 83,
+      "net": "NET_0004",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          8.659,
+          4.462
+        ]
+      },
+      "hint": "unknown",
+      "basis": "review",
+      "rule": "topology",
+      "grade": "Q1",
+      "pins": 4,
+      "vias": 4,
+      "hash": "9b13d44cb316b22c5a2cceae1be016529eff6473ad4a4d2bf459bec93f2c6230"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-84",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 84,
+      "net": "NET_0074",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 24,
+        "spanMm": [
+          9.015,
+          6.723
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 7,
+      "vias": 5,
+      "hash": "25fc76aabdceff513646615c94961aa61ef5f7cb49af39860f5ead52bcb32fe4"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-85",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 85,
+      "net": "NET_0052",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 24,
+        "spanMm": [
+          9.015,
+          6.723
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 7,
+      "vias": 5,
+      "hash": "426859886c677fced4ab4dee725276938ba6b24ac4c2bab25b8289be4f9c0c20"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-86",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 86,
+      "net": "VREFCA_D0",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          1.447,
+          1.367
+        ]
+      },
+      "hint": "sensitive",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 5,
+      "vias": 1,
+      "hash": "aa5f9677349d6758f6beeb8f51a05fc7a76d7709219e3e9b379a3330788f5307"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-87",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 87,
+      "net": "NET_0008",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 10,
+        "spanMm": [
+          1.664,
+          2.059
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 117,
+      "vias": 57,
+      "hash": "5553abd62d440541459834776615f2d72659b03d9eaf781f4f554b705dd71dc1"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-88",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 88,
+      "net": "NET_0008",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 12,
+        "spanMm": [
+          1.843,
+          2.04
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 117,
+      "vias": 57,
+      "hash": "95cdc07cc332bc6d2610d24d133ba3342453bde4d648fa569e2a090ed9e5c6b2"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-89",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 89,
+      "net": "NET_0008",
+      "layer": 18,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 25,
+        "spanMm": [
+          30.413,
+          37.789
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 117,
+      "vias": 57,
+      "hash": "d745089779d95f22158328961799003a54f568facd63acadb493fac715c68540"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-90",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 90,
+      "net": "NET_0008",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.151,
+          0.805
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 117,
+      "vias": 57,
+      "hash": "84a88485eda0495191a57d764ab8bf4fad43a9e74a4e6077d101e2ea7fdd27b9"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-91",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 91,
+      "net": "NET_0008",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          1.259,
+          1.213
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 117,
+      "vias": 57,
+      "hash": "59220772fc98dc5c8cec4af2e3839a129115a28f8427b44a4126a3b0704340fa"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-92",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 92,
+      "net": "NET_0008",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          0.859,
+          1.568
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 117,
+      "vias": 57,
+      "hash": "49c9b237548daf2051c8dbc6b6bf16721d03f4c8f5f83a29a82a614aeeafae9c"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-93",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 93,
+      "net": "NET_0002",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 19,
+        "spanMm": [
+          2.376,
+          2.185
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "bb4809228708ac31e9a3704bdf7b5c4c84fec0af98e9ea5b6dadf62bc7db4744"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-94",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 94,
+      "net": "NET_0002",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          1.618,
+          1.284
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "e11b21469ec412cfb93afbc00adace50c3b19af0802c43cae0113d3383b1a6fb"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-95",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 95,
+      "net": "NET_0003",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 84,
+        "spanMm": [
+          8.736,
+          7.059
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 84,
+      "vias": 53,
+      "hash": "14921f7e230b2ea292978e40fd64e7457ea0e20c13d64b85d31e4f6ac5e195ba"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-96",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 96,
+      "net": "NET_0003",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 27,
+        "spanMm": [
+          3.396,
+          2.983
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 84,
+      "vias": 53,
+      "hash": "b1da30e16b21ae9a3b84f43a0be4cb307481dee22761fa756c740b716e6de317"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-97",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 97,
+      "net": "NET_0002",
+      "layer": 18,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          3.274,
+          3.292
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "8d2613491a34b9d868ffa37aa6ad7ec36e9ab808099c2b7e77853daa6f0dea29"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-98",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 98,
+      "net": "NET_0002",
+      "layer": 18,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 40,
+        "spanMm": [
+          44.434,
+          23.976
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "8d6d663d16a68cfd3a216353e0251f56624a9b5e11ce5bfb0f11fcc7605dd57d"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-99",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 99,
+      "net": "NET_0002",
+      "layer": 18,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 19,
+        "spanMm": [
+          8.864,
+          8.079
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "f487bae4a908ea9db9837db81b7c5739e3e96001e02f7b731a8c2deda02d0259"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-100",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 100,
+      "net": "NET_0002",
+      "layer": 18,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 24,
+        "spanMm": [
+          33.013,
+          27.604
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "dd74eaaef8cbe0be5ffc052553c453a632c3f3d0881f1bcff3d84403504399a3"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-101",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 101,
+      "net": "NET_0003",
+      "layer": 18,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 27,
+        "spanMm": [
+          27.11,
+          24.271
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 84,
+      "vias": 53,
+      "hash": "15aad084f69c4a859f8c60832a35bd9c2af5953391edff7067bee7f5a12fce8c"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-102",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 102,
+      "net": "NET_0003",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 25,
+        "spanMm": [
+          6.557,
+          10.298
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 84,
+      "vias": 53,
+      "hash": "ed6dcd44b373339013fd010f9339a5f0ac0624d48fa1641deca696fb0606a27d"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-103",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 103,
+      "net": "NET_0011",
+      "layer": 18,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          102.092,
+          86.386
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "c4fb6e400528fdb02384bff59e125ded6be11415e8bc4764ae64d93ca96cc80c"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-104",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 104,
+      "net": "NET_0011",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.489,
+          2.308
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "c829c5622094a2a68a7001a4203fd191f1af99139b34ce2865f4c1a53fa2cf1e"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-105",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 105,
+      "net": "NET_0002",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 20,
+        "spanMm": [
+          7.216,
+          4.279
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "524aacda4ec7d1a2d2d32bdd06be924797be751bc60db96657fff3d1cc1d821f"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-106",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 106,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 12,
+        "spanMm": [
+          2.021,
+          3.277
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "08d63026d289a13e3078aa1d64868cbd1fb327023d7be62f87b8aa1352b55044"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-107",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 107,
+      "net": "NET_0002",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 53,
+        "spanMm": [
+          19.163,
+          26.808
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "0777e53c0bd7366284d3d745a292e3f653544a8430985bd9f77b91d61e78231e"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-108",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 108,
+      "net": "NET_0003",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          7.007,
+          5.079
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 84,
+      "vias": 53,
+      "hash": "7f6bca2c2422dcb732853ea375f9f86db58652dc3a4cb14228c4cca7815c9656"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-109",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 109,
+      "net": "NET_0050",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 14,
+        "spanMm": [
+          9.313,
+          7.091
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 32,
+      "vias": 34,
+      "hash": "c73c53898b5fca295d4973019111b49d511635d1e1440129f8462a03e0436b77"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-110",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 110,
+      "net": "NET_0050",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 14,
+        "spanMm": [
+          9.313,
+          6.884
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 32,
+      "vias": 34,
+      "hash": "02194a242de857b4a9971898e259c5dfee9446eb1d7e4c12df0ba0f843ddb9de"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-111",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 111,
+      "net": "NET_0050",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          5.062,
+          7.767
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 32,
+      "vias": 34,
+      "hash": "d24e4b0746a3201d528a4938e10c87ab1181def62ead9dd9cbe44fa99b9d1d3c"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-112",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 112,
+      "net": "NET_0050",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          5.062,
+          7.767
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 32,
+      "vias": 34,
+      "hash": "0e0e9f8762c55e1261299bc68ab43533c2aa419c6a1af9570bb4c89402462f51"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-113",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 113,
+      "net": "NET_0050",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 15,
+        "spanMm": [
+          9.45,
+          27.445
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 32,
+      "vias": 34,
+      "hash": "b365ca01dd10a37d8e1e86c27ccd1e09e03419bb2978e6897e57b97eaee89803"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-114",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 114,
+      "net": "NET_0011",
+      "layer": 17,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          3.085,
+          1.941
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "56b52833ab6423c7cb7992607c5124d369480463035d3fc0b76f728b87b59f10"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-115",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 115,
+      "net": "NET_0058",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 24,
+      "vias": 30,
+      "hash": "e7b1fe81cc0b023d11d7f775b0074d1d60a2c7227960022ceeb9a409998d418c"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-116",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 116,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.819,
+          1.952
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "09d9b2d348de537d1e9a23bf12c9428115b3a8b62a2d7aabbba4b2a268fcdbb7"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-117",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 117,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          4.218,
+          1.079
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "87070b15f76ffc6703169bc7038bb5f89811818ee2320e9b0a392a998fd72411"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-118",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 118,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 15,
+        "spanMm": [
+          2.469,
+          2.219
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "0c3bddc8403e5efc2e69fd9b028b24ea86e58a37ead2e3290a00ec5c22122535"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-119",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 119,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 12,
+        "spanMm": [
+          1.167,
+          3.914
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "3e6f59d59fe0e5128eec77d68687f429fe653b1dd8cca68a7ccf2cc223ec2301"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-120",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 120,
+      "net": "GND",
+      "layer": 18,
+      "layers": 6,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "reference",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 673,
+      "vias": 1011,
+      "hash": "46858db2cef1ac285576f0d1f9de6eb6576fecaa96c0dc6ef9f75739327790e0"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-121",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 121,
+      "net": "NET_0057",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 7,
+      "hash": "dba61d535d3939b6c0a0cefab4db87f38fb14407c0788e50cbde4fa6c4012838"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-122",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 122,
+      "net": "NET_0041",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 12,
+        "spanMm": [
+          3.632,
+          1.481
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 13,
+      "vias": 11,
+      "hash": "764163d8d506fdf9a228b84307ba8698c3ee714e8538b0d82037b3a9e931d7de"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-123",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 123,
+      "net": "NET_0041",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 10,
+        "spanMm": [
+          3.386,
+          2.01
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 13,
+      "vias": 11,
+      "hash": "92f05c6340cb273778fdee57a59277ba14e5ca5dcd201f55d6f4fe28447b4496"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-124",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 124,
+      "net": "NET_0011",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.503,
+          1.529
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "2f4773bb174eb9d4e3cc918859a54f827e3628f26b1108bc3b5759dec91f32bc"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-125",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 125,
+      "net": "NET_0011",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 8,
+        "spanMm": [
+          2.008,
+          1.77
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 103,
+      "hash": "c8f4bbd41b5c6b39074c8df7b84fd1f2be7ff2c7c17381294ea957fa1d447e62"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-126",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 126,
+      "net": "NET_0052",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 8,
+        "spanMm": [
+          1.985,
+          1.087
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 7,
+      "vias": 5,
+      "hash": "c8a16e9f14dba43c1a1aca391d7872b21a572257849d077eb53123482171e21d"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-127",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 127,
+      "net": "NET_0057",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 10,
+        "spanMm": [
+          2.075,
+          3.823
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 7,
+      "hash": "cbe4d5895defcfe9bc7aa4ee2c2e3a89ebfbe0f1cc03db9b5e26391187319eca"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-128",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 128,
+      "net": "NET_0057",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          1.221,
+          0.85
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 7,
+      "hash": "0f4d8fd449e667585dd18574e7209241249dc0dba94a4bc2e3e2dc18a9ca1ed6"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-129",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 129,
+      "net": "NET_0059",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 15,
+        "spanMm": [
+          3.777,
+          2.208
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 20,
+      "vias": 26,
+      "hash": "7edad278ffb6910b3bba5a1d9c5829b107c556d732ce8d514d8b2f57bec032b4"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-130",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 130,
+      "net": "NET_0002",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 9,
+        "spanMm": [
+          1.499,
+          2.22
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "0018e6bc7a672d5b0697885dc6f92975a9d58dc57e6f263ad8d064cc7ac5ba62"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-131",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 131,
+      "net": "NET_0002",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 22,
+        "spanMm": [
+          7.351,
+          11.432
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "3ebb45b0f98da70b0803169d3350cc3ca8ba2cfe3c21bca7b738804d92b7814c"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-132",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 132,
+      "net": "NET_0006",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 25,
+        "spanMm": [
+          14.929,
+          3.849
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 8,
+      "vias": 6,
+      "hash": "9f447869fcc2f5425fa57c1b03cf2a9b442750f40a73538ff708846027363b46"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-133",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 133,
+      "net": "NET_0059",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 11,
+        "spanMm": [
+          2.213,
+          3.158
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 20,
+      "vias": 26,
+      "hash": "a81037c9880604a27fc620fd513c4c19a4ef3bacc40912d2ba526d954dec0614"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-134",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 134,
+      "net": "NET_0066",
+      "layer": 2,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 24,
+        "spanMm": [
+          9.211,
+          2.309
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 6,
+      "vias": 6,
+      "hash": "7c17b023020a40651290c45b65b24d8be33d6763b82457cb11d22e6d36c1409e"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-135",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 135,
+      "net": "NET_0002",
+      "layer": 16,
+      "layers": 6,
+      "outline": {
+        "shape": "complex"
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 88,
+      "vias": 68,
+      "hash": "e1fd0bbad4a06ec4b3dd9585275fb0e67292a54ef360beb67651eb96845a456b"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-136",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 136,
+      "net": "NET_0003",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 10,
+        "spanMm": [
+          2.565,
+          5.763
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 84,
+      "vias": 53,
+      "hash": "c662fd9b014a0c1a987711efce4f20d704ce5e183522c7c928a8a57c5ca5bc11"
+    },
+    {
+      "id": "2aa5639c2d-e143d674-137",
+      "module": "FPGA 工业通信模块 · 多层走线与分区铺铜",
+      "source": "2aa5639c2d-e143d674",
+      "definition": 137,
+      "net": "NET_0058",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 13,
+        "spanMm": [
+          7.361,
+          1.114
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 24,
+      "vias": 30,
+      "hash": "fd8a8eeaf925fa2cba8711924dee58467b4d335c9dcb4f5a0f91a840bd7d0d38"
+    },
+    {
+      "id": "3a708a7c74-e5f25712-1",
+      "module": "FPGA 工业通信模块 · 局部布线（374 个网络）",
+      "source": "3a708a7c74-e5f25712",
+      "definition": 1,
+      "net": "NET_0011",
+      "layer": 1,
+      "layers": 6,
+      "outline": {
+        "shape": "polygon",
+        "vertices": 17,
+        "spanMm": [
+          3.054,
+          6.206
+        ]
+      },
+      "hint": "power",
+      "basis": "name-only",
+      "rule": "technical-token",
+      "grade": "Q1",
+      "pins": 113,
+      "vias": 43,
+      "hash": "c17b3f957c6fcdcc4a969fd9a8dc8b6950f8ac2691cb313a7203eb047bfdbc95"
+    }
+  ]
+}

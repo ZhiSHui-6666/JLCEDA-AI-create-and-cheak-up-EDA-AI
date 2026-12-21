@@ -1,0 +1,8 @@
+{
+  "net":"DATA","start":[30,60,1],"end":[270,60,1],
+  "layers":[1,16,2],"bounds":[0,0,300,120],"grids":[20,10,5],
+  "width":5,"clearance":4,"maxStates":12000,"maxMs":3000,"maxVias":2,
+  "via":{"diameter":16,"hole":8,"cost":35},
+  "viaKeepouts":[[20,50,40,70],[260,50,280,70]],
+  "reservations":[{"layer":2,"box":[120,0,180,120],"nets":["CLOCK"]}]
+}

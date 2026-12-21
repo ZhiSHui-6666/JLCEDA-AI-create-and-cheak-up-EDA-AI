@@ -170,6 +170,25 @@ test('整页实线写入模拟，主链四个单独带名组无多余旗标，�
   assert.ok(geo.flags.length&&geo.flags.every(f=>isRail(f.net)));
   assert.equal(r.flow.blocks[0].connected,4);
 });
+test('单组返修先核锁定，模拟原位修改后保持其余对象',async()=>{
+  const {cli,geo}=mock();
+  assert.ok((await route({...options,cli})).ok);
+  const old=geo.wires.find(w=>w.net),replaceId=old.id,exec=cli.exec;
+  const frozen=structuredClone(geo.wires.filter(w=>w!==old));
+  old.locked=true;
+  assert.equal((await route({...options,cli,replaceId})).ok,false);
+  old.locked=false;
+  let modified=0;
+  cli.exec=async(code,t,args)=>{
+    if(code.includes('sch_PrimitiveWire.modify')){
+      assert.equal(args.id,old.id);old.line=args.line;modified++;return args.id;
+    }
+    return exec(code,t,args);
+  };
+  const r=await route({...options,cli,replaceId});
+  assert.ok(r.ok,JSON.stringify(r));assert.equal(modified,1);
+  assert.deepEqual(geo.wires.filter(w=>w!==old),frozen);
+});
 function sample(){
   const part={ref:'U1',id:'unit',at:[150,150],angle:0,pins:[[-20,0]],labels:[],body:[-10,-10,10,10]};
   const b={name:'信号模块',box:[40,40,330,310],parts:[part]};
@@ -194,7 +213,7 @@ test('自动门禁核对真实选型、网表和 DRC 分组，警告保留原级
         fields:Object.fromEntries(['Company','Drawed','Reviewed','Part Number','Version','Page Size'].map(k=>[k,{value:'demo'}]))},
         pages:[{id:target.documentId,name:'模块'}]};
       if(code.includes('sch_Drc'))return {groups};
-      if(code.includes('getSvgFile'))return '<polyline points="100 -150 130 -150" data-group-id="wire" c_partid="wire"/>';
+      if(code.includes('getSvgFile'))return '<svg viewBox="0 -400 500 400"><rect id="table-demo-a-fill-rect" x="360" y="-80" width="70" height="80"/><rect id="table-demo-b-fill-rect" x="430" y="-80" width="70" height="80"/><polyline points="100 -150 130 -150" data-group-id="wire" c_partid="wire"/></svg>';
       if(code.includes('sch_ManufactureData'))return nets;
       if(code.includes('sch_SourcePin')){
         const r=structuredClone(s);r.parts[0].pins[0].body={minX:140,minY:140,maxX:160,maxY:160};return r;
@@ -202,6 +221,9 @@ test('自动门禁核对真实选型、网表和 DRC 分组，警告保留原级
       return {parts:1,pins:1,floating:[]};
     }};
   const gate=()=>checkSchematic(cli,nets,1,d,{U1:demoSelection});
+  const hidden=await gate();
+  assert.equal(hidden.verdict,'FAIL');assert.equal(hidden.display.issues.length,2);
+  s.parts[0].labels=['U1','demo'].map((text,i)=>({text,x:155,y:185+i*22,size:10,align:5,angle:0}));
   const good=await gate();assert.equal(good.verdict,'SCHEMATIC-AUTO-PASS',JSON.stringify(good.blockers));
   assert.equal(good.layout.svg.ok,true);
   const read=cli.exec;

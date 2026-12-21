@@ -1,6 +1,22 @@
 # 原理图与 PCB 模块导航
 
-公开包有[原理图演示](demo/schematics.html)和[PCB 演示](demo/catalog.html)。用 `node tools/sch-layout.mjs search 信号指示 --demo` 查看。无本机库时默认加载合成示例，结果标明 synthetic。下列真实案例命令须先使用相应的自有资料建库。
+用 `node tools/knowledge.mjs search DDR3 --grade Q1 --bga --limit 3 --public` 找有走线的球阵候选。用 `node tools/knowledge.mjs profile '双片 DDR3 存储模块 · 焊盘扇出' --public` 读取分层统计与证据等级。Q0 只作拓扑参考。Q1 包括局部练习，无需把它当成已验收产品。查看[分类与提取方法](../../docs/release-3.0.md#先判用途再脱敏)。
+
+**铺铜规划** 先用 `node tools/pcb-copper.mjs cases PMIC --limit 3` 取当前模块，`rules --role power` 查看用途，`why NECK` 查反例。见[使用说明](../../docs/pcb-copper.md)。内置[187 条公开定义](copper/cases.json)、[决策规则](copper/rules.json)和[反例](copper/counterexamples.json)。网名编号不代表实际用途。没有命中时按手册和工程条件继续。
+
+可直接离线检索。按[设计流程](../../docs/release-3.0.md#开始设计)核实当前模块和证据。新增资料经授权后建库。
+
+带公开案例的发布包提供 `public/catalog.html` 和 `public/schematics.html`。普通设计依次使用本机库、公开脱敏库、合成演示。加 `--public` 可单独查公开库。保留[原理图演示](demo/schematics.html)和[PCB 演示](demo/catalog.html)供 `--demo` 验证。
+
+先运行 `node tools/knowledge.mjs summary`。如返回 `synthetic: true`，核对是否指定了演示参数及已安装的数据集。不要据此要求重建、撤回布线或读取其他目录。授权使用公开案例时可执行以下命令。
+
+```powershell
+node tools/knowledge.mjs search DDR3 --routed --public --limit 3
+node tools/knowledge.mjs net '四片 DDR3 存储模块 · 菊花链布线' DRAM_SDQS0 --public --limit 4
+node tools/sch-layout.mjs search DDR3 --public --limit 3
+```
+
+公开库按模块重编标识。未知网名、脚号及位号用局部编号表示，跨模块不按编号配对。仅保留部分器件系列、数值与封装，未保留的字段为空。几何和连通关系供学习，不直接用于物料选型、复制旧坐标或证明布线质量。原始文件、文档正文、自由批注和本机记忆不随库发布。`docs` 和 `page` 的资料页仅在有相应资料的本机库中可用。
 
 ## 原理图版式
 
@@ -56,7 +72,7 @@ node tools/knowledge.mjs page aef02f446667 21
 
 ## 建库和复核
 
-1. 把授权资料放到根目录 `PCB设计基础/`，保留展开的独立文件。运行 `python -X utf8 tools/learn.py` 或 `npm run learn`。推荐 Python 3.10 以上，首次提取 PDF 需当前解释器有 `pypdf`。其他格式及已缓存 PDF 仅用标准库。可传资料根目录替换默认来源，每次按整目录重建活动索引。
+1. 把授权资料放到根目录 `PCB设计基础/`，保留展开的独立文件。运行 `python -X utf8 tools/learn.py` 或 `npm run learn`。推荐 Python 3.10 以上，首次提取 PDF 需当前解释器有 `pypdf`。其他格式及已缓存 PDF 仅用标准库。仅限本仓库固定资料目录，每次按整目录重建活动索引。
 2. 若学习当前已打开的板，先按[执行步骤](../skills/eda-execution/SKILL.md)核对目标。用 `node tools/pcb-snapshot.mjs "PCB设计基础/案例名.pcb-snapshot.json"` 保存到新文件，再重建。快照和导出工程都按独立输入计数。
 3. `local/index.json` 用 SHA-256、文档身份和检索编号溯源。仅按功能模块、版式或版本命名，不保留原板名、来源路径或原页名字段。维护[原理图分类](schematic-modules.json)、[资料命名](reference-names.json)和[PCB 分类](modules.json)后重建。原理图按检索编号归类，新增资料先查待分类模块，核对器件、网络和功能后再登记。V3 合并日志时优先较大 ticket，同票优先较小 client，过滤删除记录。板端脚网不能替代原理图网表。
 4. 退出码 2 时查 `summary` 的 incomplete。先确认原件可读及所需依赖。只索引活动清单，历史缓存可留作本机证据。资料目录、生成文件和本地经验均由 Git 忽略，勿提交项目或个人资料。

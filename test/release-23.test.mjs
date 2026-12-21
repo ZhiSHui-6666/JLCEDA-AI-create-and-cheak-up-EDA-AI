@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync,writeFileSync,readFileSync,existsSync,rmSync} from 'node:fs';
-import {tmpdir} from 'node:os';
+import {mkdirSync,mkdtempSync,writeFileSync,readFileSync,existsSync,rmSync} from 'node:fs';
+
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {sample} from '../examples/pcb-assembly.mjs';
@@ -11,6 +11,11 @@ import {route} from '../tools/pcb-plan.mjs';
 import {checkBoard} from '../tools/pcb-gate.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
+const folder=()=>{
+  const base=join(root,'_artifacts/demo');
+  mkdirSync(base,{recursive:true});
+  return mkdtempSync(join(base,'test-progress-'));
+};
 const read=f=>JSON.parse(readFileSync(join(root,'examples',f+'.json'),'utf8'));
 const good=sample(),bad=sample(true),decision=read('pcb-stack');
 const codes=q=>q.issues.map(i=>i.code);
@@ -27,6 +32,31 @@ test('制造图、模型和线孔三项同时复核，正确图可通过，冲�
   assert.equal(fail.viaCounts.paste,1);
   assert.ok(fail.assembly.maskPairs.some(p=>p.ink.ref==='T1'&&p.pad==='T2.1'));
 });
+test('局部门禁和确认工具采用相同的授权，正式门禁仍显示缺测和丝印问题',async()=>{
+  const b=sample(false,{selfSilk:true,misalign:true});
+  const s=read('pcb-stack'),q=reviewQuality(b,s,true);
+  assert.equal(q.requests.length,1);
+  assert.equal(q.status,'INCOMPLETE');
+  const dir=folder();
+  try{
+    const file=join(dir,'board.json'),progress=join(dir,'queue.progress.json'),stack=join(dir,'stack.json');
+    writeFileSync(file,JSON.stringify(b));
+    const confirm=()=>spawnSync(process.execPath,
+      ['tools/pcb-progress.mjs',progress,file,'confirm','demo','OUT','--stack',stack],{cwd:root,encoding:'utf8'});
+    writeFileSync(stack,JSON.stringify(s));
+    assert.equal(confirm().status,2);
+    s.routePermits=[{...q.requests[0],source:'synthetic',userInstruction:'本轮配准缺测可暂记'}];
+    writeFileSync(stack,JSON.stringify(s));
+    const run=confirm();
+    assert.equal(run.status,0,run.stdout+run.stderr);
+    assert.equal(JSON.parse(readFileSync(progress,'utf8')).deferred.length,2);
+    const partial=await checkBoard(fake(b),{decision:s,partial:true});
+    assert.equal(partial.verdict,'PCB-PARTIAL-CHECK-PASS',JSON.stringify(partial.missing));
+    const final=await checkBoard(fake(b),{decision:s});
+    assert.equal(final.verdict,'FAIL');
+    assert.ok(final.missing.some(m=>m.includes('配准')));
+  }finally{rmSync(dir,{recursive:true,force:true})}
+});
 test('禁止位号与同一封装的丝印外框重合',()=>{
   const r=reviewQuality(sample(false,{selfSilk:true}),decision,true);
   assert.deepEqual(codes(r),['SILK_COLLISION']);
@@ -36,7 +66,9 @@ test('独立钢网开口与孔相交时即使没有邻近焊盘也阻断，钻�
   const b=sample(false,{pasteHole:true}),r=reviewQuality(b);
   assert.deepEqual(codes(r),['VIA_PASTE']);
   assert.deepEqual(r.missing,[]);
-  assert.equal(r.viaCounts.clear,0);
+  assert.equal(r.viaCounts.clear,1);
+  assert.deepEqual(r.vias.filter(v=>!v.paste).map(v=>v.id),['return']);
+  assert.equal(r.vias.find(v=>v.id==='v1').paste,true);
   assert.equal(r.viaCounts.paste,1);
   assert.equal(r.vias[0].paste,true);
   b.Via[0].HoleDiameter=10;
@@ -68,7 +100,8 @@ test('工艺例外绑定当前文档、焊盘、网名与实际孔，无法豁�
   const e={viaId:'v1',padId:'T1p',projectId:'demo',documentId:'demo-page',net:'OUT',
     xMil:100,yMil:100,holeMil:12,diameterMil:24,approved:true,process:'sample',evidence:'sample'};
   const review=(ex,b=bad)=>reviewQuality(b,{quality:{viaExceptions:[ex]}});
-  assert.ok(!codes(review(e)).includes('VIA_INSIDE'));
+  // 2.4 no longer treats a project-supplied boolean as independent approval.
+  assert.ok(codes(review(e)).includes('VIA_INSIDE'));
   for(const change of [{net:'IN'},{xMil:200},{diameterMil:25},{documentId:'another'},{approved:false},{process:''},{evidence:''}])
     assert.ok(codes(review({...e,...change})).includes('VIA_INSIDE'));
   const b=structuredClone(bad);b.Pad[0].Net='IN';
@@ -139,7 +172,7 @@ test('整板与局部门禁真的读取制造图和模型，零 DRC 和零飞线
   }
 });
 test('布局确认锁定项目预算，替换、删除决策会阻断，键顺序和缩进不影响进度',()=>{
-  const dir=mkdtempSync(join(root,'.test-progress-'));
+  const dir=folder();
   try{
     const file=join(dir,'board.json'),progress=join(dir,'queue.progress.json'),stack=join(dir,'stack.json');
     const run=(action,doc)=>spawnSync(process.execPath,
@@ -164,7 +197,7 @@ test('布局确认锁定项目预算，替换、删除决策会阻断，键顺�
   }finally{rmSync(dir,{recursive:true,force:true})}
 });
 test('命令行失败和缺测退出码独立，冲突快照不能确认进度',()=>{
-  const dir=mkdtempSync(join(tmpdir(),'eda23-'));
+  const dir=folder();
   try{
     const run=(...args)=>spawnSync(process.execPath,args,{cwd:root,encoding:'utf8'});
     const file=join(dir,'board.json'),progress=join(dir,'queue.progress.json');

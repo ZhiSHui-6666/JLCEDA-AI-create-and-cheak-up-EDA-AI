@@ -1,15 +1,26 @@
 {
   "name": "cli-eda",
-  "version": "2.3.0",
+  "version": "4.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "node --test test/launcher.test.mjs test/pcb-v02.test.mjs test/regressions.test.mjs test/sch-v03.test.mjs test/sch-zones.test.mjs test/sch-flow.test.mjs test/release-22.test.mjs test/release-23.test.mjs",
+    "test": "node --test test/launcher.test.mjs test/pcb-v02.test.mjs test/regressions.test.mjs test/sch-v03.test.mjs test/sch-zones.test.mjs test/sch-flow.test.mjs test/release-22.test.mjs test/release-23.test.mjs test/release-24.test.mjs test/release-25.test.mjs test/release-26.test.mjs test/release-27.test.mjs test/draw-here.test.mjs test/release-28.test.mjs test/release-29.test.mjs test/release-30.test.mjs test/policy.test.mjs test/autonomy.test.mjs test/regression-40.test.mjs test/performance.test.mjs test/router-41.test.mjs",
     "test:python": "python -B -X utf8 -m unittest discover -s test -p \"test_*.py\"",
     "learn": "python -X utf8 tools/learn.py",
+    "copper": "node tools/pcb-copper.mjs",
     "cases": "node tools/knowledge.mjs",
     "schematic": "node tools/sch-layout.mjs",
-    "pack:github": "python -B -X utf8 tools/package_github.py"
+    "pack:github": "python -B -X utf8 tools/package_github.py",
+    "policy:check": "node tools/policy.mjs check",
+    "policy:conflicts": "node tools/policy.mjs conflicts",
+    "test:autonomy": "node --test test/autonomy.test.mjs test/policy.test.mjs",
+    "test:regression": "node --test test/regression-40.test.mjs test/draw-here.test.mjs test/release-26.test.mjs test/release-27.test.mjs test/release-30.test.mjs test/router-41.test.mjs",
+    "test:performance": "node --test test/performance.test.mjs",
+    "release:check": "npm run policy:check && npm run policy:conflicts && npm test && npm run test:python",
+    "test:engine": "node --test test/router-41.test.mjs",
+    "engine": "node tools/route-engine.mjs"
   }
 }

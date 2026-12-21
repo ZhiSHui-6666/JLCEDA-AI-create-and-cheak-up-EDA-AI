@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
+
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { auditSheet, outline } from '../lib/sch-visual.mjs';
@@ -113,7 +113,7 @@ test('现场门禁执行方案比对，未附方案返回缺测',async()=>{
         fields:Object.fromEntries(['Company','Drawed','Reviewed','Part Number','Version','Page Size'].map(k=>[k,{value:'demo'}]))},
         pages:[{id:target.documentId,name:'试验'}]};
       if(code.includes('sch_Drc'))return {groups:[]};
-      if(code.includes('sch_SourcePin'))return {...structuredClone(s),parts:s.parts.map(p=>({...p,labels:[],
+      if(code.includes('sch_SourcePin'))return {...structuredClone(s),parts:s.parts.map(p=>({...p,labels:[{text:p.ref,x:p.at[0],y:430,size:10,align:5,angle:0}],
         pins:p.pins.map(q=>({...q,body:{minX:p.at[0]-10,minY:390,maxX:p.at[0]+10,maxY:410}}))}))};
       return {parts:2,pins:4,floating:[]};
     }};
@@ -130,7 +130,9 @@ test('现场门禁执行方案比对，未附方案返回缺测',async()=>{
 test('公开演示在无本机案例时也能试排，命令行核验、修复与复检可独立执行',()=>{
   const file=fileURLToPath(new URL('../tools/sch-layout.mjs',import.meta.url));
   const sample=fileURLToPath(new URL('../examples/sch-quickstart.json',import.meta.url));
-  const folder=mkdtempSync(join(tmpdir(),'eda-public-test-'));
+  const base=fileURLToPath(new URL('../_artifacts/demo/',import.meta.url));
+  mkdirSync(base,{recursive:true});
+  const folder=mkdtempSync(join(base,'eda-public-test-'));
   const name=k=>join(folder,k+'.json');
   const run=(status,...args)=>{
     const p=spawnSync(process.execPath,[file,...args],{encoding:'utf8',cwd:folder});
@@ -140,6 +142,7 @@ test('公开演示在无本机案例时也能试排，命令行核验、修复�
     assert.ok(run(0,'plan',sample,'--demo','--out',name('plan')).ok);
     const plan=JSON.parse(readFileSync(name('plan'),'utf8')).plan;
     const readback=live(plan);readback.height=720;
+    readback.parts.find(p=>p.ref==='R1').selection={properties:{Value:'10kΩ'}};
     writeFileSync(name('good'),JSON.stringify(readback));
     assert.equal(run(0,'check',name('good'),'--layout',name('plan')).verdict,'GEOMETRY-PASS');
     run(2,'check',name('good'));

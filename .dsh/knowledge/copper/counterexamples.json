@@ -1,0 +1,86 @@
+[
+  {
+    "code": "PLAN_MISSING",
+    "stage": "plan",
+    "failure": "仅登记层数，未决定回流和局部铜用途",
+    "fix": "补齐实际层与网络，明确铺铜或走线及依据。"
+  },
+  {
+    "code": "PRIORITY",
+    "stage": "plan",
+    "failure": "同层异网预留区重叠且没有明确先后",
+    "fix": "分开边界或给出不同优先级，复核重算后的避让。"
+  },
+  {
+    "code": "RESERVED",
+    "stage": "placement",
+    "failure": "异网走线、过孔或焊盘侵入专用通道",
+    "fix": "先挪局部障碍或重新规划通道，保留其余走线。"
+  },
+  {
+    "code": "THERMAL_NET",
+    "stage": "placement",
+    "failure": "把输出散热片当成 GND",
+    "fix": "核对引脚表，按焊盘实际网络修正局部铜。"
+  },
+  {
+    "code": "SENSITIVE",
+    "stage": "plan",
+    "failure": "将反馈、基准或采样节点当电源面",
+    "fix": "改独立引线或提交手册依据和敏感节点评审。"
+  },
+  {
+    "code": "SENSE_ANCHOR",
+    "stage": "placement",
+    "failure": "用同一个焊盘同时代表采样与载流锚点",
+    "fix": "核对独立采样脚、落点和路线。"
+  },
+  {
+    "code": "STITCH",
+    "stage": "placement",
+    "failure": "未核回流路径就持续增加过孔",
+    "fix": "核对限定区域及项目孔数预算，逐孔说明用途。"
+  },
+  {
+    "code": "EMPTY",
+    "stage": "final",
+    "failure": "只画边界未重算或填充被挤空",
+    "fix": "重算后重新采集同版填充和制造文件。"
+  },
+  {
+    "code": "DISCONNECTED",
+    "stage": "final",
+    "failure": "铜区覆盖了焊盘外形，实际锚点被隔开",
+    "fix": "逐个核实避空、热焊盘、网络与铜区连接。"
+  },
+  {
+    "code": "ISLAND",
+    "stage": "final",
+    "failure": "存在不接任何已知锚点的实心区",
+    "fix": "核对无锚区，清除孤岛或提交可核验的连接。"
+  },
+  {
+    "code": "NECK",
+    "stage": "final",
+    "failure": "面积够大但供电走廊中段收窄",
+    "fix": "按载流要求拓宽局部颈部或改走廊，复核温升。"
+  },
+  {
+    "code": "REFERENCE_SPLIT",
+    "stage": "final",
+    "failure": "地面仍相连但高速线正下方有槽",
+    "fix": "按实际路径移动信号线或调整对应平面。"
+  },
+  {
+    "code": "SW_AREA",
+    "stage": "final",
+    "failure": "开关节点灌铜超出项目限值",
+    "fix": "缩小相关铜区并复核开关回路和散热。"
+  },
+  {
+    "code": "STALE",
+    "stage": "final",
+    "failure": "用重算前的 Gerber 给新快照验收",
+    "fix": "重算、保存重开并采集同一版 --assembly。"
+  }
+]

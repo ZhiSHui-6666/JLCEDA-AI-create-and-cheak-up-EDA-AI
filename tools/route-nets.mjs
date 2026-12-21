@@ -10,6 +10,7 @@
  *
  * 本地信号用一个带名导线组。分支显式拆段，电源与地才可使用逐脚旗标。
  */
+import {visibleText,activeGeometry} from '../lib/sch-capture.mjs';
 import { connect, runMain } from '../lib/eda.mjs';
 import { CREATE_BATCH_SIZE, FLAG_GAP } from '../lib/rules.mjs';
 import { frameIssues, touches, segments, outline, overlap, textBox, inside } from '../lib/sch-visual.mjs';
@@ -19,7 +20,7 @@ import { isRail, auditFlow, paths } from '../lib/sch-flow.mjs';
 import { canvasWires,uniqueBranches } from '../lib/sch-wire-check.mjs';
 import { hits } from '../lib/sch-geometry.mjs';
 import { expectedLayout } from '../lib/sch-layout.mjs';
-import { readFileSync } from 'node:fs';
+import {readFileSync} from '../lib/workspace.mjs';
 import { compareNetlist, readIntent, readNetlist } from './sch-net-verify.mjs';
 
 const LEAD = 20;       // 引脚引出长度
@@ -249,14 +250,15 @@ function buildCandidate(net, pins, c, mode, spineC, riserSide, lead) {
 
 const readObjects = `
 const wires = (await eda.sch_PrimitiveWire.getAll()).map(item => ({
-  id: item.getState_PrimitiveId(), line: item.getState_Line(), net: item.getState_Net(),
+  id: item.getState_PrimitiveId(), line: item.getState_Line(), net: item.getState_Net(), locked:item.getState_PrimitiveLock?.(),
 }));
 const flags = (await eda.sch_PrimitiveComponent.getAll(undefined, false))
   .filter(item => String(item.getState_ComponentType()) === "netflag")
   .map(item => ({ id: item.getState_PrimitiveId(), net: item.getState_Net(), x: item.getState_X(), y: item.getState_Y() }));
 return { wires, flags };`;
 
-const READ_GEOMETRY = `
+export const READ_GEOMETRY = `
+const visibleText=(${visibleText.toString()}),activeGeometry=(${activeGeometry.toString()});
 const target = __CLI__.args;
 const page = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
 if (!page || page.uuid !== target.documentId) throw new Error("活动原理图页已变化");
@@ -267,7 +269,7 @@ if (!Array.isArray(pages) || pages.length !== 1 || pages[0].uuid !== page.uuid) 
 const width = Number(page.titleBlockData?.Width?.value);
 const height = Number(page.titleBlockData?.Height?.value);
 if (!(width > 24 && height > 35)) throw new Error("无法读取图幅");
-const parts = [];
+const parts = [], instances = new Map();
 for (const item of await eda.sch_PrimitiveComponent.getAll(undefined, false)) {
   if (String(item.getState_ComponentType()) !== "part") continue;
   const result = await eda.sch_SourcePin.getGeometry({
@@ -276,10 +278,12 @@ for (const item of await eda.sch_PrimitiveComponent.getAll(undefined, false)) {
   });
   const des = item.getState_Designator();
   if (!result?.ok || !Array.isArray(result.value) || !result.value.length) throw new Error("缺少器件几何: " + des);
-  const pins = result.value.map(pin => ({
+  instances.set(item.getState_PrimitiveId(),item);
+  const geometry=await activeGeometry(item,result.value);
+  const pins = geometry.map(pin => ({
     n: pin.pinNumber, x: pin.x, y: pin.y, s: pin.side,
   }));
-  const boxes = result.value.map(pin => pin.bodyBBox).filter(Boolean);
+  const boxes = geometry.map(pin => pin.bodyBBox).filter(Boolean);
   if (!boxes.length) throw new Error("缺少器件本体范围: " + des);
   const bb = { x1: Math.min(...boxes.map(b => b.minX)), y1: Math.min(...boxes.map(b => b.minY)),
     x2: Math.max(...boxes.map(b => b.maxX)), y2: Math.max(...boxes.map(b => b.maxY)) };
@@ -288,8 +292,8 @@ for (const item of await eda.sch_PrimitiveComponent.getAll(undefined, false)) {
 const annotations=[];
 for(const a of await eda.sch_PrimitiveAttribute.getAll()){
   if(!parts.some(p=>p.id===a.getState_ParentPrimitiveId())||(!a.getState_ValueVisible()&&!a.getState_KeyVisible())) continue;
-  const text=[a.getState_KeyVisible()&&a.getState_Key(),a.getState_ValueVisible()&&a.getState_Value()].filter(Boolean).join(' ');
-  if(!text||text.startsWith('={'))throw Error('器件可见属性缺测');
+  const text=visibleText(a,instances.get(a.getState_ParentPrimitiveId()));
+  if(!text||text.startsWith('={')||a.getState_X()==null||a.getState_Y()==null)throw Error('器件可见属性缺测');
   annotations.push({text,x:a.getState_X(),y:a.getState_Y(),size:a.getState_FontSize()||12,angle:a.getState_Rotation()||0,align:a.getState_AlignMode()||5});
 }
 return { parts, width, height, annotations,
@@ -331,6 +335,7 @@ export async function main(opts = {}) {
     if(zones.length!==plan.blocks.length||plan.blocks.some(b=>!zones.some(q=>sameFrame(q,b.box))))
       log.push('现场分区与版式不符');
     for(const b of plan.blocks)for(const p of b.parts){
+      if(geo.parts.filter(q=>q.des===p.ref).length!==1){log.push('位号匹配不唯一，请按子部件在编辑器定点处理 '+p.ref);continue}
       const current=geo.parts.find(q=>q.des===p.ref);
       if(!current?.bb||(p.id&&p.id!==current.id)||!inside([current.bb.x1,current.bb.y1,current.bb.x2,current.bb.y2],inset(contentBox(b.box,limits.title),r.part))||
           current.pins.some(q=>!inside([q.x,q.y,q.x,q.y],inset(contentBox(b.box,limits.title),r.part))))
@@ -395,7 +400,7 @@ export async function main(opts = {}) {
       ctx.flags.push(g.flag);
     }
   };
-  const groups = [];
+  let groups = [];
   for (const net of netOrder) {
     const pins = byNet.get(net);
     // 信号严格按目标分区合组，仅电源和地允许进一步分簇
@@ -469,8 +474,26 @@ export async function main(opts = {}) {
 
   // 全局体检
   const audit = [...log];
+  const old=opts.replaceId?geo.wires.find(w=>w.id===opts.replaceId):undefined;
+  const frozen=geo.wires.filter(w=>w!==old);
+  if(opts.replaceId){
+    if(old?.locked!==false||plan?.lockedWires?.includes(old?.id))audit.push('线组已锁定');
+    if(!plan||!old?.net||isRail(old.net,plan)||opts.wipe||
+        frozen.some(w=>w.net===old.net)||geo.flags.some(f=>f.net===old.net))
+      audit.push('仅支持唯一带名信号线组的原位修改，需要 --layout 与有效 --replace-id');
+    groups=groups.filter(g=>g.net===old?.net&&!g.flag);
+    if(groups.length!==1)audit.push('目标信号跨组或无解，保持现场');
+    for(const g of groups)for(const w of frozen)for(const path of paths(w.line))
+      for(const s of segments(path))if(g.segs.some(t=>touches(t,s)&&(
+          overlapCollinear(t,s)||pointOnSegStrict(t[0],t[1],s)||pointOnSegStrict(t[2],t[3],s)||
+          pointOnSegStrict(s[0],s[1],t)||pointOnSegStrict(s[2],s[3],t))))audit.push('候选与冻结线重合或形成接点 '+w.id);
+  }
   const model={wires:groups.map((g,i)=>({id:String(i),line:g.line??g.pts,net:g.flag?'':g.net})),
     flags:groups.filter(g=>g.flag).map(g=>({...g.flag,net:g.net}))};
+  if(opts.replaceId){
+    model.wires.push(...canvasWires(frozen));
+    model.flags.push(...geo.flags);
+  }
   const flow=flowOf(model);
   for(const item of [...flow.issues,...flow.missing])audit.push(JSON.stringify(item));
   const review=frameIssues(frames,model.wires.flatMap(w=>paths(w.line).map(line=>({...w,line}))),model.flags,r);
@@ -516,7 +539,8 @@ export async function main(opts = {}) {
   const issues = [...new Set(audit)];
   const existing = { wires: geo.wires.length, flags: geo.flags.length };
   if (!groups.length) issues.push('没有可执行的导线组');
-  if (!opts.wipe && (existing.wires || existing.flags)) issues.push('当前页已有导线或旗标，整页重布须显式使用 --wipe');
+  if (opts.wipe&&opts.dryRun===false)issues.push("禁止整页清线");
+  if (!opts.wipe && !opts.replaceId && (existing.wires || existing.flags)) issues.push('当前页已有导线或旗标，使用局部替换，禁止整页清线');
   if (opts.dryRun !== false) return { ok: issues.length === 0, mode: 'plan', target, existing, groups, flow, issues };
   if (issues.length) return { ok: false, mode: 'plan-rejected', target, issues };
 
@@ -540,28 +564,29 @@ export async function main(opts = {}) {
     if (JSON.stringify(before) !== JSON.stringify({ wires: geo.wires, flags: geo.flags })) {
       throw new Error('规划后原理图导线或旗标已变化，请重新规划');
     }
-    if (opts.wipe) {
-      for (const [kind, objects] of [
-        ['sch_SourcePrimitiveWire', geo.wires], ['sch_SourcePrimitiveComponent', geo.flags],
-      ]) {
-        for (const object of objects) {
-          started = true;
-          await source('eda.' + kind + '.remove', { primitiveId: object.id });
-        }
-      }
-      const cleared = await snapshot();
-      if (cleared.wires.length || cleared.flags.length) throw new Error('清场读回仍有导线或旗标');
-      log.push('Step 1 ✓ 清场读回: 导线 0 / 旗标 0');
-    }
+    const assertFrozen=objects=>{
+      if(!old)return;
+      const canonical=rows=>JSON.stringify([...rows].sort((a,b)=>String(a.id).localeCompare(String(b.id))));
+      if(canonical(objects.wires.filter(w=>w.id!==old.id))!==canonical(frozen)||
+        canonical(objects.flags)!==canonical(geo.flags)||!objects.wires.some(w=>w.id===old.id&&w.net===old.net))
+        throw Error('非目标线或旗标变化，停止并回读');
+    };
     for (let offset = 0; offset < groups.length;) {
       const batch = groups.slice(offset, offset + (offset === 0 ? 1 : CREATE_BATCH_SIZE));
       for (const g of batch) {
         started = true;
+        if(old){
+          await cli.requireDocument('schematic',target);
+          const actual=await cli.exec('const a=__CLI__.args;const d=await eda.dmt_SelectControl.getCurrentDocumentInfo();if(d.uuid!==a.doc)throw Error("页面变化");const w=await eda.sch_PrimitiveWire.modify(a.id,{line:a.line});return w?.getState_PrimitiveId();',
+            60000,{doc:target.documentId,id:old.id,line:g.line});
+          if(actual!==old.id)throw Error('局部修改未确认，先回读');
+          g.wireId=old.id;continue;
+        }
         const wire = await source('eda.sch_SourcePrimitiveWire.add', g.flag?{line:g.line}:{line:g.line,net:g.net});
         if (!wire?.primitiveId) throw new Error('导线未返回 ID: ' + g.net);
         g.wireId = wire.primitiveId;
       }
-      const wired = await snapshot();
+      const wired = await snapshot();assertFrozen(wired);
       for (const g of batch) {
         const line = wired.wires.find(item => item.id === g.wireId)?.line;
         const points = (line ?? []).flat(Infinity);
@@ -590,7 +615,7 @@ export async function main(opts = {}) {
       log.push('Step ' + (log.length + 1) + ' ✓ 已读回导线组和旗标 ' + offset + '/' + groups.length);
     }
     const readFlow=async()=>{
-      const objects=await snapshot();
+      const objects=await snapshot();assertFrozen(objects);
       return flowOf({...objects,wires:canvasWires(objects.wires)});
     };
     const readback=await readFlow();
@@ -622,6 +647,12 @@ return await eda.sch_Document.save();`, 60000, { documentId: target.documentId }
 
 runMain(import.meta.url, async () => {
   const args = process.argv.slice(2);
+  const posId=args.indexOf('--replace-id');
+  let replaceId;
+  if(posId>=0){
+    if(!args[posId+1]||args[posId+1].startsWith('--'))throw Error('--replace-id 缺少导线 ID');
+    replaceId=args.splice(posId,2)[1];
+  }
   const pos=args.indexOf('--layout');
   let layout;
   if(pos>=0){
@@ -629,13 +660,14 @@ runMain(import.meta.url, async () => {
     layout=JSON.parse(readFileSync(args[pos+1],'utf8').replace(/^\uFEFF/,''));
     args.splice(pos,2);
   }
+  if(args.includes('--apply')&&args.includes('--wipe'))throw Error('2.7 通用入口禁止整页清线。用局部替换清单，保留未涉及的线和旗标。');
   const input = args.filter(arg => !arg.startsWith('--'));
   if (input.length !== 1 || (args.includes('--apply') && args.includes('--dry-run')) ||
       (args.includes('--per-pin') && args.includes('--chain')) || args.some(arg => arg.startsWith('--') &&
       !['--apply', '--dry-run', '--wipe', '--per-pin', '--chain'].includes(arg))) {
-    throw new Error('用法: node tools/route-nets.mjs <intent.json> --layout <方案.json> [--dry-run | --apply] [--wipe] [--per-pin | --chain]');
+    throw new Error('用法: node tools/route-nets.mjs <intent.json> --layout <方案.json> [--dry-run | --apply] [--replace-id 导线ID] [--per-pin | --chain]');
   }
-  const report = await main({ intentPath: input[0], layout, dryRun: !args.includes('--apply'),
+  const report = await main({ intentPath: input[0], layout, replaceId, dryRun: !args.includes('--apply'),
     wipe: args.includes('--wipe'), topology: args.includes('--per-pin') ? 'perpin' : undefined, chain: args.includes('--chain') });
   console.log(JSON.stringify(report, null, 2));
   return report.ok ? 0 : 1;

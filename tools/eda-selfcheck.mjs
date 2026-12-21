@@ -8,18 +8,18 @@
  * 退出码：0 = 无 error 级问题；1 = 有 error；2 = 连接不可用
  */
 import process from 'node:process';
-import {readFileSync} from 'node:fs';
+import {readFileSync} from '../lib/workspace.mjs';
 import {decideStack} from '../lib/pcb-stack.mjs';
 import { classifySch } from './drc-severity.mjs';
 import { inspectLayers,readLayerFacts } from '../lib/pcb-layers.mjs';
-import { ratlines, drcSummary } from '../lib/pcb-checks.mjs';
+import { ratlines, drcReport, drcSummary } from '../lib/pcb-checks.mjs';
 
 import { connect, runMain } from '../lib/eda.mjs';
 const wantStatus = process.argv.includes('--status');
 const wantJson = process.argv.includes('--json');
 const c = { reset: '\x1b[0m', bold: '\x1b[1m', red: '\x1b[31m', green: '\x1b[32m', yellow: '\x1b[33m' };
 
-const PAYLOAD = `
+const header = `
 const out = { project: null, doc: null, stats: {}, checks: [], issues: [] };
 const add = (sev, code, msg) => out.issues.push({ sev, code, msg });
 const run = async (name, fn) => {
@@ -45,6 +45,8 @@ const isSch = docType === EDMT_EditorDocumentType.SCHEMATIC_PAGE;
 const isPcb = docType === EDMT_EditorDocumentType.PCB;
 if (!isSch && !isPcb) add('error', 'DOC_TYPE', '当前文档不是原理图页(1)也不是PCB(3)，无法自查（当前=' + docType + '）');
 
+`;
+const schematicChecks=`
 if (isSch) {
   const compCount = await run('枚举原理图器件', async () => {
     const list = (await eda.sch_PrimitiveComponent.getAll()) || [];
@@ -90,6 +92,8 @@ if (isSch) {
   });
 }
 
+`;
+const boardChecks=`
 if (isPcb) {
   const compCount = await run('枚举PCB器件', async () => {
     const list = (await eda.pcb_PrimitiveComponent.getAll()) || [];
@@ -122,12 +126,16 @@ if (isPcb) {
     return rats.total;
   });
   await run('PCB DRC', async () => {
-    const counts = (${drcSummary.toString()})(await eda.pcb_Drc.checkDetailed({includeGroups:true}));
+    const counts = (${drcReport.toString()})(await eda.pcb_Drc.checkDetailed({includeGroups:true}),${drcSummary.toString()});
+    out.stats.pcbDrc=counts;
+    for(const msg of counts.missing)add('error','PCB_DRC_INCOMPLETE',msg);
     for(const item of counts.det) add('error','PCB_DRC',item);
-    return counts.det.join(', ') || '0';
+    return counts.missing.length?'缺测 '+counts.totalCount:counts.det.join(', ') || '0';
   });
 }
 
+`;
+const summary=`
 out.summary = {
   errors: out.issues.filter((i) => i.sev === 'error').length,
   warns: out.issues.filter((i) => i.sev === 'warn').length,
@@ -193,7 +201,7 @@ export async function main() {
     return 0;
   }
   if (target.kind === 'schematic') await cli.waitConsistent();
-  const raw = await cli.exec(PAYLOAD);
+  const raw = await cli.exec(header+(target.kind==='pcb'?boardChecks:schematicChecks)+summary);
   const report = typeof raw === 'string' ? JSON.parse(raw) : raw;
   if(target.kind==='pcb'){
     const board=await cli.exec('return await ('+readLayerFacts.toString()+')(eda);');

@@ -1,46 +1,80 @@
-# CLI EDA 2.3 · 嘉立创 EDA 专业版绘图技能
+# CLI EDA 4.1 · 嘉立创 EDA 专业版绘图技能
 
 **#嘉立创EDA AI生态热身赛**
 
-通过嘉立创 EDA 专业版自带的 CLI 和本机 MCP HTTP 服务，辅助设计原理图、检查网表、规划 PCB 布局和复核布线。仓库包含 24 个技能、18 个电路拓扑示例、配套脚本与离线测试。Node.js 工具无需安装 npm 依赖。
+通过嘉立创 EDA 专业版自带的 CLI 和本机 MCP HTTP 服务，辅助设计原理图、检查网表、规划 PCB 布局和复核布线。仓库包含 29 个技能、18 个电路拓扑示例、配套脚本与离线测试。Node.js 工具无需安装 npm 依赖。
 
-版本 **2.3.0**。适用于 Windows、Node.js 20 及以上版本。离线示例无需登录、连接编辑器或安装 npm 包。PCB 装配检查、测试、建库与打包另需 Python 3.10 及以上版本。
+版本 **4.1.0**。适用于 Windows、Node.js 20 及以上版本。离线示例无需登录、连接编辑器或安装 npm 包。PCB 装配检查、测试、建库与打包另需 Python 3.10 及以上版本。
+
+**4.1 运行入口**　[设计原则](CONSTITUTION.md) · [局部恢复](docs/release-4.1.md#局部恢复) · [维护和回归](UPGRADE.md) · [更新日志（2.3.0 至 4.1.0）](CHANGELOG.md)
+
+丝印暂留待办，完整验收仍检查。差分对支持有依据的引出段，受阻时保留独立组的试算结果。仅明确授权的测试板可暂记特定模型配准失败。运行 `npm run release:check` 可复核策略和行为。验证使用合成板，实际板上的时间、Token 和完成度需另行实测。
+
+## 快速开始
+
+**已有原理图可以直接在同一工程画 PCB。** 打开原理图页，让助手按 [同工程画板](docs/release-4.1.md#同工程画板) 或 [可复制提示词](docs/current-pcb-prompt.md) 执行。已有关联 PCB 时沿用，缺少时在原 Board 创建。直接编辑当前页用 `node tools/workspace.mjs bind`。
+
+随包包含 [29 个 PCB 案例](.dsh/knowledge/public/catalog.html) 和 [103 页原理图](.dsh/knowledge/public/schematics.html)。解压后即可在浏览器打开两个 HTML 目录，也可直接运行 `node tools/knowledge.mjs search DDR3 --routed --limit 3`。
 
 ## 先跑通一个离线示例
 
-公开仓库附带自编的[原理图版式演示](.dsh/knowledge/demo/schematics.html)和[PCB 检索演示](.dsh/knowledge/demo/catalog.html)。下载后在浏览器里打开 HTML 即可交互查看。以下命令在仓库根目录运行，生成的 JSON 和 SVG 使用新文件名。
+公开仓库附带自编的[原理图版式演示](.dsh/knowledge/demo/schematics.html)和[PCB 检索演示](.dsh/knowledge/demo/catalog.html)。下载后在浏览器里打开 HTML 即可交互查看。以下演示在仓库根目录运行。重复试排时使用新的输出文件名。
 
 ```powershell
 node tools/sch-layout.mjs search 信号指示 --demo
-node tools/sch-layout.mjs plan examples/sch-quickstart.json --demo --out _artifacts/plan.json --svg _artifacts/preview.svg
-node tools/sch-layout.mjs check _artifacts/plan.json
+node tools/sch-layout.mjs plan examples/sch-quickstart.json --demo --out _artifacts/demo/plan.json --svg _artifacts/demo/preview.svg
+node tools/sch-layout.mjs check _artifacts/demo/plan.json
 node tools/knowledge.mjs summary --demo
 ```
 
-## 版本更新
+## 4.1 重点功能
 
-主线从 0.1.0（一代）起步，依次发布 [2.0.0](docs/release-2.0.md)、[2.1.0](docs/release-2.1.md)、[2.2.0](docs/release-2.2.md)、[2.3.0](docs/release-2.3.md)。
+**[本地布线引擎](docs/route-engine.md)** 供 DSH V4.1 Flash 和其他可运行本地命令的模型使用。输入板快照和分层决策，返回 JSON、候选队列与失败原因。支持全局通道分配、选择性扇出、差分和字节组、同优先级局部重排与可复用试算。无需训练模型或调用在线服务。
 
-| 版本 | 主要更新 |
-|---|---|
-| [2.3.0](docs/release-2.3.md) | 新增 [PCB 装配与布线检查](docs/pcb-quality.md)：模型干涉、丝印冲突、阻焊开窗与焊盘压孔；原理图主链与支路、选型按位号核对；先核实 PCB 层数与布线范围，整板自动布线默认禁止。 |
-| [2.2.0](docs/release-2.2.md) | 原理图导出同版 SVG 做线组检查（网名压线、重描、绕行）；PCB 用层与内层回流复核；门禁与进度队列统一带 `--stack`。 |
-| [2.1.0](docs/release-2.1.md) | 模块内实体连线与主链、支路；器件标准化（供应商编号冲突阻断）；PCB 层数决策；技能增至 24 个。 |
-| [2.0.0](docs/release-2.0.md) | 原理图版式方案成为布局、布线和现场检查的共同依据；分区与间距约束；局部修复 `repair --only`；技能 23 个、拓扑 18 个。 |
-| 0.1.0（一代） | 初版：10 个技能、15 个拓扑示例、59 个文件；原理图与 PCB 基础门禁、整页布线、器件搜索。 |
+```powershell
+node tools/route-engine.mjs solve examples/pcb-joint.json --stack examples/pcb-joint-stack.json --state _artifacts/demo/engine41.route-state.json
+node tools/route-engine.mjs cases PAIR_ENTRY
+npm run test:engine
+```
 
-### 与一代 0.1.0 相比多了什么
+合成案例应返回 READY-FOR-REVIEW 和 8 条离线候选。真实板仍按同版账本验收与单支路回读。
 
-- **技能 10 → 24 个**：新增 `schematic-placement`、`schematic-routing`、`schematic-repair`、`schematic-scoring`、`schematic-visual-check`、`schematic-layout-patterns`、`schematic-memory`、`pcb-placement`、`pcb-routing`、`pcb-pouring`、`pcb-repair`、`pcb-layout-patterns`、`easyeda-learn`、`eda-execution`。
-- **工具脚本 10 → 22 个**：新增 `sch-layout.mjs`（试排/检查/修复/信号链）、`pcb-plan.mjs`（层数决策）、`pcb-snapshot.mjs`、`pcb-quality.mjs`、`pcb-progress.mjs`、`pcb-audit.mjs`、`pcb-focus.mjs`、`knowledge.mjs`、`memory.mjs`、`learn.py`、`build_demo.py`、`package_github.py`。
-- **库 5 → 23 个文件**：版式几何、走线与线组检查、网表拓扑、装配与布线质量、层数决策等（`lib/sch-*.mjs`、`lib/pcb-*.mjs` 及 Python 辅助脚本）。
-- **文档 2 → 10 篇**：新增 `docs/pcb-quality.md`、`docs/pcb-tools.md`、`docs/schematic-flow.md`、`docs/schematic-layout.md` 和 2.0～2.3 发布说明。
-- **示例 2 → 13 个、测试 2 → 10 个**：离线版式、信号链、层数、装配样例与回归测试。
-- **拓扑示例 15 → 18 个**：新增 `buck-sy8088aac`、`buck-tps5430-q1`、`ldo-me6217c33m5g`。
-- **知识库与记忆库**：`.dsh/knowledge/`（模块目录、索引与离线演示 HTML）、`.dsh/memory/`（按阶段检索的经验）。
-- **发布文件 59 → 148 个**。
+**[双片存储与差分演练](docs/pcb-joint.md)** 在布局确认前同时验证时钟对、地址主干和选通线。按脚检查负载、实际用层和差分间距。BGA 根据可用出口选择直引或换层，保护外圈走线空间。正式提交每次仅一条支路。
 
-## 2.3 重点功能
+- 布局确认前用 solve，共用临时几何。确认后 survey 和 next，核对新快照再取下一条。普通双层保留原有简明流程。
+- 按阶段工作量分配搜索额度，为其他关键组保留资源。stats 提供分组消耗和提交耗时，report 从实际飞线重算剩余网络。
+- 现场写入和同批读取合并，保留逐批校验、DRC、独立保存和末次回读。没有对实际工程耗时或时序作保证。
+
+多层和球阵板在布局确认前先按层估算拥塞、分配网络组、验证出口并试算关键飞线。布局与正式布线共用缓存，分阶段记录搜索量。详见[分层与试算](docs/pcb-routing-plan.md)和[同工程提示词](docs/current-pcb-prompt.md)。
+
+- 公开库保留 29 个 PCB 案例，其中 14 个 Q0、15 个 Q1，尚无独立完工或实测依据。Q1 可能只有扇出。
+- 铺铜用途先分析后脱敏。187 条定义中 16 条匹配引脚表，156 条仅有网名线索，15 条需继续复核。
+- `node tools/knowledge.mjs search DDR3 --public --grade Q1 --bga --limit 3` 按等级和封装查案例，`profile` 查看各层用线统计。
+
+### 铺铜与局部布线
+
+**布局前先定铜区，布线时保留通道，重算后检查实际连接。** [铺铜决策与检查](docs/pcb-copper.md)包含 8 个脱敏模块的 187 条定义、6 类决策和 14 类可复现反例。成品轮廓仅供参考。以下命令可在解压后直接使用。
+
+```powershell
+node tools/pcb-copper.mjs cases PMIC --limit 3
+node tools/pcb-copper.mjs rules --role power
+node tools/pcb-copper.mjs why REFERENCE_SPLIT
+node tools/pcb-copper.mjs check examples/pcb-copper.json --stack examples/pcb-copper-stack.json --stage placement
+```
+
+[4.1 操作与迁移说明](docs/release-4.1.md)面向 DSH V4.1 Flash。整合同工程画板、公开脱敏案例和工程归属核对，延续器件标注检查、原页保护、分层核验与单支路提交。原理图按实际模板识别标题栏，比较分区覆盖率。以下四层示例先试算，随后用相同分支检查缓存。顶层直达受阻，候选经过已分配的内层。示例缺少装配验收证据，只能离线演练。
+
+```powershell
+node tools/pcb-preflight.mjs
+node tools/pcb-work.mjs probe examples/pcb-local.json --stack examples/pcb-routing-stack.json --input examples/pcb-routing-probe.json --state _artifacts/demo/demo.route-state.json
+node tools/pcb-work.mjs ready examples/pcb-local.json --stack examples/pcb-routing-stack.json --state _artifacts/demo/demo.route-state.json
+node tools/pcb-work.mjs survey examples/pcb-local.json --stack examples/pcb-routing-stack.json --state _artifacts/demo/demo.route-state.json
+node tools/pcb-work.mjs branch examples/pcb-local.json --stack examples/pcb-routing-stack.json --input examples/pcb-routing-probe.json --state _artifacts/demo/demo.route-state.json
+node tools/pcb-work.mjs stats --state _artifacts/demo/demo.route-state.json
+```
+
+- TPS5430-Q1 旁路距离由实际铜边计算，INA333 增益支路和电源局部网络核查换层预算。试排比较每个允许朝向。工艺例外需独立确认。
+- 局部 A* 先筛无效端点，多个候选共用搜索上限。已铺铜时可据实心填充筛选主地目标。
 
 - [装配与布线复核](docs/pcb-quality.md)检查实体模型、丝印冲突、阻焊开窗及焊盘压孔。模块范围、朝向、关键脚距和布线预算可按项目设定。布局确认及正式布线前先取带 `--assembly` 的快照。
 
@@ -49,8 +83,8 @@ node tools/knowledge.mjs summary --demo
 - [PCB 层数与布线范围](docs/pcb-tools.md#先确定层数与布线范围)先核实用户要求和原板叠层。新板无指定层数时先评估双层。建板后核对计划层数、编辑器读数、启用层、物理叠层、规则和实际用层。整板自动布线默认禁止。
 
 ```powershell
-node tools/sch-layout.mjs plan examples/sch-signal.json --intent examples/sch-signal-intent.json --out _artifacts/signal.json --svg _artifacts/signal.svg
-node tools/sch-layout.mjs check _artifacts/signal.json --intent examples/sch-signal-intent.json
+node tools/sch-layout.mjs plan examples/sch-signal.json --intent examples/sch-signal-intent.json --out _artifacts/demo/signal.json --svg _artifacts/demo/signal.svg
+node tools/sch-layout.mjs check _artifacts/demo/signal.json --intent examples/sch-signal-intent.json
 node tools/pcb-plan.mjs stack examples/pcb-stack.json
 ```
 
@@ -68,7 +102,11 @@ node tools/pcb-plan.mjs stack examples/pcb-stack.json --snapshot examples/pcb-la
 
 ## PCB 与经验库
 
-- [PCB 模块库](.dsh/knowledge/INDEX.md) 按功能模块组织，支持按型号和网络查布局、分层走线、版本对照与资料页。将资料放到 `PCB设计基础/` 后运行 `python -X utf8 tools/learn.py`。首次处理 PDF 需 Python 的 `pypdf`。本机目录生成在 `.dsh/knowledge/local/catalog.html`。
+带公开案例的发布包可以直接查询真实模块。先执行 `node tools/knowledge.mjs summary --public` 和 `node tools/knowledge.mjs search DDR3 --routed --public --limit 3`。原理图用 `node tools/sch-layout.mjs search DDR3 --public --limit 3`。默认优先选择本机库，没有本机库时加载公开库。使用 `--demo` 可查合成演示。公开数据没有原始工程、课件正文和自由批注，未识别的自定义名称使用编号。
+
+维护者经授权后可运行 `python -B -X utf8 tools/export_public_library.py --check` 做离线脱敏检查。确认授权和内容后，改用 `--install` 更新公开案例及清单，再使用 `npm run pack:github` 打包。工具不会向外发送文件。新来源需另外确认发布权限。
+
+- [PCB 模块库](.dsh/knowledge/INDEX.md) 按功能模块组织，支持按型号和网络查布局、分层走线、版本对照与资料页。仅在专门授权的建库任务中，将资料放到 `PCB设计基础/` 后运行 `python -X utf8 tools/learn.py`。首次处理 PDF 需 Python 的 `pypdf`。本机目录生成在 `.dsh/knowledge/local/catalog.html`。
 - [记忆与偏好](.dsh/memory/INDEX.md) 按阶段检索经验，隔离未验证内容。项目进度按工程及文档单独记录。
 - [PCB 专项工具](docs/pcb-tools.md) 提供局部快照查询、矩形试排、外层 A* 寻路预览、布线与铺铜复核。优先每次只取一个功能区或网络。
 
@@ -82,14 +120,16 @@ node tools/pcb-plan.mjs stack examples/pcb-stack.json --snapshot examples/pcb-la
    ```powershell
    node tools/sessions.mjs
    $env:LCEDA_SESSION_ID = Read-Host '目标会话 ID'
-   node tools/eda-selfcheck.mjs --status
+   node tools/workspace.mjs identify
    ```
 
-5. 在能够读取这些环境变量的助手终端中，先尝试只读任务，例如「按 easyeda-design 检查当前文档身份，列出原理图元件与网络数量」。要看实时绘制，请选择可见的 EDA 窗口。首次写入建议使用工程副本。
+5. 按[当前步骤](docs/release-4.1.md)核对并选择工作页。普通编辑或进入目标 PCB 后执行 `node tools/eda-selfcheck.mjs --status` 复核。用户在编辑器切页，助手只核对现场，不自动回退。
 
 如果默认端口 3030 被占用，可关闭旧版服务窗口，或在仓库根目录的 `config.local.json` 中设置其他空闲端口，例如 `{"port": 3031}`。启动失败时窗口会停留并显示原因。详见 [连接排障](docs/cli.md) 和 [配置模板](config.example.json)。请勿提交令牌、日志、客户图纸和本机设置。
 
 ## 常用命令
+
+文件参数为简写，实际调用请补齐 `Projects/<本轮名称>/` 前缀。
 
 | 用途 | 命令 |
 |---|---|
@@ -99,16 +139,16 @@ node tools/pcb-plan.mjs stack examples/pcb-stack.json --snapshot examples/pcb-la
 | 单独比对网表 | `node tools/sch-net-verify.mjs <引脚意图.json>` |
 | 导出原理图 SVG | `node tools/sch-export.mjs` |
 | 原理图整页布线方案 | `node tools/route-nets.mjs <引脚意图.json> --layout <方案.json>` |
-| 已有导线页面的重布方案 | `node tools/route-nets.mjs <引脚意图.json> --layout <方案.json> --wipe` |
+| 单页工程的单组原位修复预览 | `node tools/route-nets.mjs <引脚意图.json> --layout <方案.json> --replace-id <线组ID>` |
 | PCB 采集含装配证据的本地快照 | `node tools/pcb-snapshot.mjs 现场.json --assembly --stack 层数决策.json` |
-| PCB 布局确认前检查 | `node tools/pcb-quality.mjs 现场.json --partial --stack 层数决策.json --out 布局诊断.json` |
-| PCB 完整连接与几何自动检查 | `node tools/pcb-gate.mjs --stack <层数决策.json>` |
-| PCB 布线中几何检查 | `node tools/pcb-gate.mjs --partial --stack <层数决策.json>` |
-| PCB 按网络和层验证线宽 | `node tools/pcb-gate.mjs --stack <层数决策.json> --widths <线宽规则.json>` |
+| PCB 布局确认前检查 | `node tools/pcb-quality.mjs 现场.json --partial --stack 层数决策.json --state 项目.route-state.json --out 布局诊断.json`，未启用分层的普通双层板省略 --state |
+| PCB 完整连接与几何自动检查 | `node tools/pcb-gate.mjs --stack <层数决策.json> --state <项目.route-state.json>` |
+| PCB 布线中几何检查 | `node tools/pcb-gate.mjs --partial --stack <层数决策.json> --state <项目.route-state.json>` |
+| PCB 按网络和层验证线宽 | `node tools/pcb-gate.mjs --stack <层数决策.json> --state <项目.route-state.json>`，线宽填入 stack.widths |
 | 通用自查 | `node tools/eda-selfcheck.mjs` |
 | 离线回归 | `node --test` |
 
-原理图整页布线目前用于单原理图页工程，默认只生成方案。核过预览与目标页后，可加 `--apply` 写入。已有导线和旗标的页面同时使用 `--wipe --apply` 时会先清除这些对象。写入中断后先回读，输出的 `partialChanges` 表明页面可能已有部分改动。布线完成会保存和逐脚复核，另按流程完成重开后读回与视觉检查。
+原理图整页布线目前用于单原理图页工程，默认只生成方案。核过预览与目标页后，可加 `--apply` 写入。已有图只在原页修复，禁止清页。多页按原页面和线组 ID 定点处理。写入中断后先回读，输出的 `partialChanges` 表明页面可能已有部分改动。布线完成会保存和逐脚复核，另按流程完成重开后读回与视觉检查。
 
 自动门禁的退出码为 0 通过所列自动项，1 有失败项，2 缺测或执行失败。打样须另外完成 [十二类 PCB 审查](.dsh/skills/check-pcb/SKILL.md)，发布流程见 [发布技能](.dsh/skills/release/SKILL.md)。
 
@@ -116,10 +156,7 @@ node tools/pcb-plan.mjs stack examples/pcb-stack.json --snapshot examples/pcb-la
 
 ## 测试和源码发布
 
-运行 `npm test` 和 `npm run test:python`。涉及本机实例的测试仅在本机库存在时运行。运行 `npm run pack:github` 可从[公开文件清单](tools/github-files.json)重建发布包。详见[版本说明和发布检查](docs/release-2.3.md)。
-
-## 实例以及后续升级方向
-当前这个版本已经通过Dshv4.1flash1214这个模型的实例，绘制二层板用时约2小时30分钟-3小时，消耗额度大约10RMB-14RMB,四层板待测。该版本是针对dsh这个模型的优化板本，后续依旧会对这个版本进行决策层面以及布局布线层面的优化。同时这个版本后续将会出支线版本，该版本是没有元器件和原理图库的，可以通过自建原理图库和元器件库达到想要的PCB绘制效果，如6层板及以上的板，不想要低层板的一些规则限制，可以使用这个无约束版本自行定制。
+在仓库根目录中运行 `npm test` 和 `npm run test:python`。涉及本机实例的测试仅在本机库存在时运行。运行 `npm run pack:github` 可从[公开文件清单](tools/github-files.json)重建发布包。详见[版本说明和发布检查](docs/release-4.1.md)。
 
 ## 许可
 

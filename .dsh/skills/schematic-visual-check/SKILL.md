@@ -5,7 +5,9 @@ description: 原理图布局验收、文字叠印、导线穿框和图面缺测�
 
 # 版式检查
 
-1. 写入前运行 `node tools/sch-layout.mjs check 方案.json --intent 引脚意图.json`。发现压框、叠字或侵入禁区，按[局部修复](../schematic-repair/SKILL.md)处理。
+核对 display、选型及同版 SVG。逐页检查完整型号或对应标题、位号、实值和频率。子部件脚号与坐标不能唯一匹配时列为缺测，保留原图。
+
+1. 写入前运行 `node tools/sch-layout.mjs check 方案.json --intent 引脚意图.json --parts 选型.json`。发现压框、叠字或侵入禁区，按[局部修复](../schematic-repair/SKILL.md)处理。
 2. 按[CLI 约定](../../../docs/cli.md)核身份和一致性。使用新文件名运行 `node tools/sch-layout.mjs capture --out 现场.json` 和 `node tools/sch-layout.mjs check 现场.json --layout 方案.json --out 诊断.json`。按位号、网名和线段坐标定位。未指定方案、缺失文字坐标、旋转框或本体时列出缺测。
    - FAIL 时按[修复](../schematic-repair/SKILL.md)调整，再采集新快照，重复核对直到通过或停止改善。无改善、身份变化、锁定冲突或缺测时暂停对应写入，记录具体原因。
    - 走线后和重开后均追加 `--intent 引脚意图.json --parts 选型.json`。查 outside、flow.issues 和 selection.issues。图框外残留版本号、孤立网标、同区断链和料号冲突都需处理。

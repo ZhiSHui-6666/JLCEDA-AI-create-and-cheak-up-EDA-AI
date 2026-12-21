@@ -1,0 +1,61 @@
+{
+  "layers": 4,
+  "layerRoles": {
+    "15": "reference",
+    "16": "signal"
+  },
+  "returnPath": {
+    "mode": "plane",
+    "net": "GND",
+    "layer": 15,
+    "evidence": "示例相邻参考面"
+  },
+  "copperTraces": [
+    {
+      "net": "VREF",
+      "evidence": "合成示例，基准独立走线"
+    }
+  ],
+  "copperPlan": [
+    {
+      "net": "GND",
+      "layer": 15,
+      "role": "reference",
+      "anchors": [
+        "return"
+      ],
+      "evidence": "示例叠层，顶层数据线参考内一层",
+      "protect": [
+        "DDR_DQ0"
+      ]
+    },
+    {
+      "net": "VTT",
+      "layer": 1,
+      "role": "power",
+      "anchors": [
+        "reg",
+        "term"
+      ],
+      "zoneMil": [
+        25,
+        100,
+        365,
+        300
+      ],
+      "exclusiveMil": [
+        55,
+        170,
+        345,
+        230
+      ],
+      "priority": 1,
+      "minMm2": 12,
+      "minNeckMm": 0.6,
+      "evidence": "演示局部供电区，所有数值为合成数据",
+      "loadEvidence": "仅用于扫描回归，实际替换为负载、铜厚、温升和压降计算",
+      "sense": "sense",
+      "senseEvidence": "合成示例，独立引线到输出电容，需另核路径"
+    }
+  ]
+}

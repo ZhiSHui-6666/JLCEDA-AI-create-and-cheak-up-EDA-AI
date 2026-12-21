@@ -1,0 +1,7 @@
+{
+  "MODEL_ALIGNMENT": {
+    "stage": "routing",
+    "purpose": "test",
+    "scope": "assembly"
+  }
+}

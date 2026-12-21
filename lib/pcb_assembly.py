@@ -1,5 +1,6 @@
 """Offline EasyEDA Pro assembly checks. Read geometry as data, never extract ZIP members."""
 import base64
+import hashlib
 import collections
 import io
 import itertools
@@ -377,7 +378,11 @@ def inspect(request):
     for item in data.get('errors',[]):out['missing'].append('采集缺测 '+str(item)[:180])
     if any(c['Layer']!=1 for c in C.values()):
         out['missing'].append('当前自动装配分析支持顶面贴装，底面器件需单独审查')
-    out.update(attempt('模型',lambda:inspect_mesh(member(data['obj'],'.obj'),C,request['gapMm'])) or {})
+    def models():
+        lines=member(data['obj'],'.obj')
+        out['modelDigest']=hashlib.sha256('\n'.join(lines).encode('utf8')).hexdigest()
+        return inspect_mesh(lines,C,request['gapMm'])
+    out.update(attempt('模型',models) or {})
     out['native']=attempt('封装孔',lambda:list(native_vias(b,data,C))) or []
     attempt('钻孔',lambda:inspect_drills(b,data))
     pads=attempt('阻焊',lambda:inspect_masks(b,data,C,out))

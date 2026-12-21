@@ -1,0 +1,114 @@
+[
+  {
+    "id": "IDENTITY",
+    "priority": "P0",
+    "scope": "target",
+    "recovery": "identity",
+    "reason": "归属不明确时禁止向现场写入"
+  },
+  {
+    "id": "DESTRUCTIVE",
+    "priority": "P0",
+    "scope": "target",
+    "recovery": "scope",
+    "reason": "未授权清空或覆盖会丢失已有设计"
+  },
+  {
+    "id": "SHORT",
+    "priority": "P0",
+    "scope": "object",
+    "recovery": "physical",
+    "reason": "避免短路、错网和真实电气违规"
+  },
+  {
+    "id": "BOARD_EDGE",
+    "priority": "P0",
+    "scope": "object",
+    "recovery": "physical",
+    "reason": "板外器件和板内开孔会导致制造错误"
+  },
+  {
+    "id": "VIA_INSIDE",
+    "priority": "P0",
+    "scope": "object",
+    "recovery": "physical",
+    "reason": "防止非工艺允许的焊盘压孔"
+  },
+  {
+    "id": "BODY_CLASH",
+    "priority": "P1",
+    "scope": "object",
+    "recovery": "physical",
+    "reason": "实证器件干涉需要局部返工"
+  },
+  {
+    "id": "BODY_GAP",
+    "priority": "P1",
+    "scope": "object",
+    "recovery": "physical",
+    "reason": "实际间距低于装配要求"
+  },
+  {
+    "id": "SEARCH_LIMIT",
+    "priority": "P1",
+    "scope": "net",
+    "recovery": "search",
+    "reason": "单支路失败不能占用其他网络预算"
+  },
+  {
+    "id": "PAIR_GAP",
+    "priority": "P1",
+    "scope": "group",
+    "recovery": "search",
+    "reason": "差分路径需同时符合间距约束"
+  },
+  {
+    "id": "TOOL_TIMEOUT",
+    "priority": "P1",
+    "scope": "operation",
+    "recovery": "timeout",
+    "reason": "结果未知时防止重复写入"
+  },
+  {
+    "id": "SCH_LOCAL",
+    "priority": "P1",
+    "scope": "page",
+    "recovery": "page",
+    "reason": "已存在的页面须保留并局部修正"
+  },
+  {
+    "id": "UNKNOWN",
+    "priority": "P1",
+    "scope": "operation",
+    "recovery": "missing",
+    "reason": "未识别的违规或缺测不能自动通过"
+  },
+  {
+    "id": "SILK_OPENING",
+    "priority": "P2",
+    "scope": "object",
+    "recovery": "silk",
+    "reason": "丝印压开窗在交付前消除"
+  },
+  {
+    "id": "SILK_COLLISION",
+    "priority": "P2",
+    "scope": "object",
+    "recovery": "silk",
+    "reason": "位号互压在交付前消除"
+  },
+  {
+    "id": "MODEL_ALIGNMENT",
+    "priority": "P1",
+    "scope": "assembly",
+    "recovery": "model",
+    "reason": "仅允许测试板明确接受具体模型配准缺测"
+  },
+  {
+    "id": "ALIGNMENT",
+    "priority": "P3",
+    "scope": "object",
+    "recovery": "review",
+    "reason": "整齐程度属于优化项"
+  }
+]

@@ -16,5 +16,9 @@
     }],
     "nets":{"OUT":{"maxVias":0,"maxLengthMm":5,"evidence":"合成短接线示例"}},
     "viaExceptions":[]
-  }
+  },
+  "copperPlan": [
+    {"role":"reference","net":"GND","layer":1,"anchors":["return"],"evidence":"合成样例顶层回流铜带"},
+    {"role":"reference","net":"GND","layer":2,"anchors":["return"],"evidence":"合成样例底层回流铜带"}
+  ]
 }

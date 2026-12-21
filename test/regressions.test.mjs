@@ -81,11 +81,14 @@ test("缺少引脚几何时在任何写入前失败", async () => {
 });
 
 test("应用成功须完成样本、后续批次、保存与逐脚读回", async () => {
-  const cli = editor();
-  const result = await route({ cli, intentPath, topology: "perpin", wipe: true, dryRun: false });
+  const populated = editor();
+  const unsafe = await route({ cli:populated, intentPath, topology:"perpin", wipe:true, dryRun:false });
+  assert.equal(unsafe.mode,"plan-rejected");assert.deepEqual(populated.calls,[]);
+  const cli = editor({populated:false});
+  const result = await route({ cli, intentPath, topology: "perpin", dryRun: false });
   assert.equal(result.ok, true, JSON.stringify(result));
   assert.equal(result.saved, true);
-  assert.deepEqual(cli.calls, ["remove", "remove", "wire", "flag", "wire", "wire", "wire", "flag", "flag", "flag", "save"]);
+  assert.deepEqual(cli.calls, ["wire", "flag", "wire", "wire", "wire", "flag", "flag", "flag", "save"]);
 });
 
 test("持久化失败与网表不一致都不能报成功", async () => {

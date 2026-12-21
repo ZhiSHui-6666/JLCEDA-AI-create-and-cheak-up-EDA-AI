@@ -1,0 +1,153 @@
+{
+  "unit": "mil",
+  "target": {
+    "kind": "pcb",
+    "projectId": "sample",
+    "documentId": "local"
+  },
+  "copperCount": 4,
+  "layerList": [
+    {
+      "id": 1,
+      "type": "SIGNAL",
+      "layerStatus": 1
+    },
+    {
+      "id": 15,
+      "type": "PLANE",
+      "layerStatus": 1
+    },
+    {
+      "id": 16,
+      "type": "SIGNAL",
+      "layerStatus": 1
+    },
+    {
+      "id": 2,
+      "type": "SIGNAL",
+      "layerStatus": 1
+    }
+  ],
+  "stack": {
+    "unit": "mm",
+    "totalThickness": 1.6,
+    "layers": [
+      {
+        "kind": "copper",
+        "layerId": 1,
+        "thickness": 0.035
+      },
+      {
+        "kind": "dielectric",
+        "thickness": 0.18
+      },
+      {
+        "kind": "copper",
+        "layerId": 15,
+        "thickness": 0.018
+      },
+      {
+        "kind": "dielectric",
+        "thickness": 1.134
+      },
+      {
+        "kind": "copper",
+        "layerId": 16,
+        "thickness": 0.018
+      },
+      {
+        "kind": "dielectric",
+        "thickness": 0.18
+      },
+      {
+        "kind": "copper",
+        "layerId": 2,
+        "thickness": 0.035
+      }
+    ]
+  },
+  "rules": {
+    "name": "JLCPCB Capability(Four Layers Board)"
+  },
+  "Pad": [
+    {
+      "id": "source",
+      "Net": "DATA",
+      "X": 30,
+      "Y": 60,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        12,
+        12
+      ],
+      "Rotation": 0
+    },
+    {
+      "id": "end",
+      "Net": "DATA",
+      "X": 270,
+      "Y": 60,
+      "Layer": 1,
+      "Pad": [
+        "RECT",
+        12,
+        12
+      ],
+      "Rotation": 0
+    }
+  ],
+  "Via": [],
+  "Arc": [],
+  "Component": [],
+  "Fill": [],
+  "Pour": [],
+  "Poured": [],
+  "Polyline": [],
+  "Line": [
+    {
+      "id": "guard",
+      "Layer": 1,
+      "StartX": 150,
+      "StartY": 0,
+      "EndX": 150,
+      "EndY": 120,
+      "LineWidth": 8,
+      "Net": "SENSE",
+      "PrimitiveLock": true
+    }
+  ],
+  "rats": {
+    "total": 1,
+    "hasMore": false,
+    "items": [
+      {
+        "net": "DATA",
+        "start": {
+          "x": 30,
+          "y": 60
+        },
+        "end": {
+          "x": 270,
+          "y": 60
+        }
+      }
+    ]
+  },
+  "drc": {
+    "state": "failed",
+    "totalCount": 1,
+    "failedItems": 0,
+    "groups": [
+      {
+        "name": "Connection Error",
+        "count": 1
+      }
+    ],
+    "violations": [
+      {
+        "errorType": "No Connection"
+      }
+    ]
+  }
+}

@@ -1,15 +1,164 @@
 {
-  "unit":"10mil", "area":[0,0,840,520], "keepouts":[[570,0,840,100]],
-  "blocks":[{
-    "name":"前置放大与低通滤波模块", "box":[35,120,805,485],
-    "mainPath":["J1","U1","R1","J2"], "requiredNets":["FB","FILTER_OUT"],
-    "parts":[
-      {"ref":"J1","angle":0,"body":[-20,-25,20,25],"pins":[[30,10]],"pinNumbers":["1"],"labels":[{"text":"J1","box":[-10,32,10,45]}]},
-      {"ref":"U1","angle":0,"role":"core","body":[-34,-34,34,34],"pins":[[-45,0],[45,0],[-45,-20],[0,45],[0,-45]],"pinNumbers":["1","2","3","4","5"],"labels":[{"text":"U1","box":[12,40,36,54]}]},
-      {"ref":"R1","angle":0,"body":[-16,-6,16,6],"pins":[[-25,0],[25,0]],"pinNumbers":["1","2"],"labels":[{"text":"R1","box":[-10,13,10,26]}]},
-      {"ref":"J2","angle":0,"body":[-20,-25,20,25],"pins":[[-30,0]],"pinNumbers":["1"],"labels":[{"text":"J2","box":[-10,32,10,45]}]},
-      {"ref":"C1","angle":90,"near":"R1","side":"bottom","maxDistance":150,"body":[-8,-12,8,12],"pins":[[0,20],[0,-20]],"pinNumbers":["1","2"],"labels":[{"text":"C1","box":[14,-6,34,7]}]},
-      {"ref":"R2","angle":0,"near":"U1","side":"bottom","maxDistance":160,"body":[-16,-6,16,6],"pins":[[-25,0],[25,0]],"pinNumbers":["1","2"],"labels":[{"text":"R2","box":[-10,-26,10,-13]}]}
-    ]
-  }]
+  "unit": "10mil",
+  "area": [0,0,840,520],
+  "keepouts": [
+    [570,0,840,100]
+  ],
+  "blocks": [
+    {
+      "name": "前置放大与低通滤波模块",
+      "box": [35,120,805,485],
+      "mainPath": [
+        "J1",
+        "U1",
+        "R1",
+        "J2"
+      ],
+      "requiredNets": [
+        "FB",
+        "FILTER_OUT"
+      ],
+      "parts": [
+        {
+          "ref": "J1",
+          "angle": 0,
+          "body": [-20,-25,20,25],
+          "pins": [
+            [30,10]
+          ],
+          "pinNumbers": [
+            "1"
+          ],
+          "labels": [
+            {
+              "text": "J1",
+              "box": [-10,32,10,45]
+            }
+          ]
+        },
+        {
+          "ref": "U1",
+          "angle": 0,
+          "role": "core",
+          "body": [-34,-34,34,34],
+          "pins": [
+            [-45,0],
+            [45,0],
+            [-45,-20],
+            [0,45],
+            [0,-45]
+          ],
+          "pinNumbers": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "labels": [
+            {
+              "text": "U1",
+              "box": [12,40,36,54]
+            },
+            {
+              "text": "OPA333AIDBVR",
+              "box": [12,58,103,71]
+            }
+          ]
+        },
+        {
+          "ref": "R1",
+          "angle": 0,
+          "body": [-16,-6,16,6],
+          "pins": [
+            [-25,0],
+            [25,0]
+          ],
+          "pinNumbers": [
+            "1",
+            "2"
+          ],
+          "labels": [
+            {
+              "text": "R1",
+              "box": [-10,13,10,26]
+            },
+            {
+              "text": "10kΩ",
+              "box": [-10,29,28,42]
+            }
+          ]
+        },
+        {
+          "ref": "J2",
+          "angle": 0,
+          "body": [-20,-25,20,25],
+          "pins": [
+            [-30,0]
+          ],
+          "pinNumbers": [
+            "1"
+          ],
+          "labels": [
+            {
+              "text": "J2",
+              "box": [-10,32,10,45]
+            }
+          ]
+        },
+        {
+          "ref": "C1",
+          "angle": 90,
+          "near": "R1",
+          "side": "bottom",
+          "maxDistance": 150,
+          "body": [-8,-12,8,12],
+          "pins": [
+            [0,20],
+            [0,-20]
+          ],
+          "pinNumbers": [
+            "1",
+            "2"
+          ],
+          "labels": [
+            {
+              "text": "C1",
+              "box": [14,-6,34,7]
+            },
+            {
+              "text": "100nF",
+              "box": [14,10,53,23]
+            }
+          ]
+        },
+        {
+          "ref": "R2",
+          "angle": 0,
+          "near": "U1",
+          "side": "bottom",
+          "maxDistance": 160,
+          "body": [-16,-6,16,6],
+          "pins": [
+            [-25,0],
+            [25,0]
+          ],
+          "pinNumbers": [
+            "1",
+            "2"
+          ],
+          "labels": [
+            {
+              "text": "R2",
+              "box": [-10,-26,10,-13]
+            },
+            {
+              "text": "1kΩ",
+              "box": [-10,-42,24,-29]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

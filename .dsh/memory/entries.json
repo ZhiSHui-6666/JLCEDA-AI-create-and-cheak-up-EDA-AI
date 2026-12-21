@@ -1,5 +1,19 @@
 [
   {
+    "id":"PLACE-005","stage":"placement","evidence":"offline-verified",
+    "tags":["旁路","手册","朝向","反馈"],
+    "when":"关键脚距均为仅测量或模块预算为空",
+    "action":"先按实际型号和脚号核查 deviceChecks，比较最佳朝向。手册已有硬性距离时检查两端铜边并复核电容规格。",
+    "source":"test/release-24.test.mjs，型号匹配、铜边和布局约束"
+  },
+  {
+    "id":"ROUTE-005","stage":"routing","evidence":"offline-verified",
+    "tags":["反复无路","主地","孤岛","预算"],
+    "when":"同一支路连续无路或接地后仍有飞线",
+    "action":"从核实的主地锚点筛选同一填充内的过孔。用 batch 去重并限制搜索，三次同因失败先换通道或调整局部。",
+    "source":"test/release-24.test.mjs，铜区与分支预检"
+  },
+  {
     "id":"PLACE-004","stage":"placement","evidence":"offline-verified",
     "tags":["装配","模型","干涉","间距","紧凑度"],
     "when":"局部器件过近，周边却有明显空白",

@@ -1,0 +1,30 @@
+name: Check release
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm run release:check
+      - run: npm run pack:github
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cli-eda-github
+          path: |
+            dist/*-integrated-github.zip
+            dist/*.zip.sha256
+          if-no-files-found: error

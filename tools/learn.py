@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from lib.easyeda_archive import read_archive, metrics, LIMIT
 from lib.sch_archive import module_card
+from lib.case_profile import profile
 
 LIB = ROOT / '.dsh/knowledge'
 TOPICS = json.loads((LIB/'topics.json').read_text(encoding='utf8'))
@@ -115,7 +116,7 @@ def board_card(sha, uid, b, pages, folder):
     save(folder,case+'.json',{**b, 'title':title})
     return dict(id=case, family=family, title=title, chip=chip, variant=variant,
                 doc=uid, sha256=sha, content=fingerprint,
-                stats=stats, chips=chips, topics=related, cautions=cautions, sheets=pages,
+                stats=stats, profile=profile(b), chips=chips, topics=related, cautions=cautions, sheets=pages,
                 netNames=b['nets'], evidence='source-only')
 
 
@@ -155,7 +156,7 @@ def build(source, folder):
         raise ValueError('找不到资料目录')
     files = defaultdict(list)
     for f in sorted(source.rglob('*')):
-        if f.is_file() and not f.is_symlink() and f.resolve().is_relative_to(source):
+        if f.is_file() and not f.is_symlink() and f.resolve()==f.absolute() and f.stat().st_nlink==1:
             files[file_hash(f)].append(f)
     if not files:
         raise ValueError('目录为空，保留旧索引')
@@ -246,7 +247,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path,nargs='?',default=ROOT/'PCB设计基础')
     args = parser.parse_args()
-    index = build(args.source.resolve(), LIB/'local')
+    base=args.source.absolute()
+    if (base.resolve()!=base or base==Path(base.anchor) or base==ROOT or
+            (LIB/'local').resolve()!=LIB/'local' or base.is_relative_to(LIB)):
+        parser.error('请指定获准建库的资料文件夹，不能使用盘符根目录、工具目录或链接')
+    index = build(base, LIB/'local')
     print(json.dumps(index['summary'],ensure_ascii=False))
     for row in index['incomplete']:
         print(row,file=sys.stderr)

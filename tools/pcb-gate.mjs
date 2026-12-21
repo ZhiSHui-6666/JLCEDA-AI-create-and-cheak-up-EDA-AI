@@ -12,18 +12,23 @@
  *   5) 悬空残桩（端点四条件）
  *   6) 过孔/线/网络计数
  */
-import { readFileSync,writeFileSync } from 'node:fs';
+import {readFileSync, writeFileSync} from '../lib/workspace.mjs';
+import {copperReview} from '../lib/pcb-copper.mjs';
+import {planReview} from '../lib/copper-plan.mjs';
+import {highSpeed} from '../lib/pcb-repair.mjs';
 import { snapshot } from './pcb-snapshot.mjs';
 import { reviewQuality } from '../lib/pcb-quality.mjs';
 import { qualitySummary } from './pcb-quality.mjs';
 import { parseArgs } from 'node:util';
 import { readLayerFacts,inspectLayers } from '../lib/pcb-layers.mjs';
+import {routeEvidence,routeReadiness} from '../lib/pcb-session.mjs';
+import { isDeepStrictEqual } from 'node:util';
 import { decideStack } from '../lib/pcb-stack.mjs';
 import { connect, runMain } from '../lib/eda.mjs';
-import { ratlines, drcSummary } from '../lib/pcb-checks.mjs';
+import { ratlines, drcReport, drcSummary } from '../lib/pcb-checks.mjs';
 
 const CODE_DRC = `
-const drc = (${drcSummary.toString()})(await eda.pcb_Drc.checkDetailed({includeGroups:true}));
+const drc = (${drcReport.toString()})(await eda.pcb_Drc.checkDetailed({includeGroups:true}),${drcSummary.toString()});
 const rats = await (${ratlines.toString()})(eda.pcb_Document);
 return {...drc, ratlines:rats.total, remainingNets:[...new Set(rats.items.map(item=>item.net))]};
 `;
@@ -60,8 +65,7 @@ export function padContains(pad, x, y) {
   return Math.abs(localX) <= pad.w/2 + 1 && Math.abs(localY) <= pad.h/2 + 1;
 }
 
-const CODE_GEOM = `
-const straightPadPolygon = ${straightPadPolygon.toString()};
+async function measureGeometry(eda,EPCB_LayerId,straightPadPolygon,padContains){
 const lines = (await eda.pcb_PrimitiveLine.getAll()).map(l => ({
   id: String(l.getState_PrimitiveId()), net: l.getState_Net(), L: l.getState_Layer(),
   w: l.getState_LineWidth(), x1: l.getState_StartX(), y1: l.getState_StartY(),
@@ -89,7 +93,8 @@ for (const p of await eda.pcb_PrimitivePad.getAll()) {
   pads.push(pad);
 }
 const key = (x, y) => Math.round(x) + ',' + Math.round(y);
-const rightAngles = [];
+const rightAngles = [],angleDetails=[];
+
 const nodes = new Map();
 lines.forEach((l, i) => {
   for (const [x, y] of [[l.x1, l.y1], [l.x2, l.y2]]) {
@@ -110,7 +115,16 @@ for (const [k, idx] of nodes) {
   });
   for (let a = 0; a < dirs.length; a++) for (let b = a + 1; b < dirs.length; b++) {
     const dot = dirs[a][0]*dirs[b][0] + dirs[a][1]*dirs[b][1];
-    if (Math.abs(180 - Math.acos(Math.max(-1, Math.min(1, dot))) * 180 / Math.PI - 90) < 2) rightAngles.push(kk);
+    if (Math.abs(180 - Math.acos(Math.max(-1, Math.min(1, dot))) * 180 / Math.PI - 90) < 2) {
+      const l=lines[idx[a]],m=lines[idx[b]];
+      const endpoint=o=>key(o.x1,o.y1)===kk?[o.x1,o.y1]:[o.x2,o.y2];
+      const p=endpoint(l),q=endpoint(m);
+      const tee=dirs.some(([x,y],i)=>dirs.some(([u,v],j)=>j>i&&x*u+y*v<-.99999));
+      const type=Math.hypot(p[0]-q[0],p[1]-q[1])>.0001?'rounding':
+        vias.some(v=>v.getState_Net()===l.net&&Math.hypot(v.getState_X()-p[0],v.getState_Y()-p[1])<1.2)?'via':idx.length>2?(tee?'tee':'junction'):'bend';
+      angleDetails.push({net:l.net,layer:l.L,at:p,type,lines:[l.id,m.id]});
+      rightAngles.push(kk);
+    }
   }
 }
 const non45 = lines.filter(l => {
@@ -118,7 +132,7 @@ const non45 = lines.filter(l => {
   return Math.min(ang, Math.abs(ang - 45)) > 0.5 && ang > 0.5 && Math.abs(ang - 90) > 0.5;
 }).length;
 const widths = lines.map(l => ({ net: l.net, layer: l.L, width: l.w }));
-const padContains = ${padContains.toString()};
+
 const hitPad = (net, layer, x, y) => pads.some(p => {
   if (p.net !== net || (p.layer !== layer && p.layer !== EPCB_LayerId.MULTI)) return false;
   return padContains(p, x, y);
@@ -140,9 +154,19 @@ for (const s of lines) for (const [x, y] of [[s.x1, s.y1], [s.x2, s.y2]]) {
 const nets = new Set(lines.map(l => l.net).filter(Boolean));
 return {
   lines: lines.length, vias: vias.length, nets: nets.size,
-  rightAngles, non45, widths, stubs, pads: pads.length
+  rightAngles, angleDetails, non45, widths, stubs, pads: pads.length
 };
-`;
+}
+const CODE_GEOM = `return await (${measureGeometry.toString()})(eda,EPCB_LayerId,${straightPadPolygon.toString()},${padContains.toString()});`;
+export async function snapshotGeometry(board){
+  const eda={};
+  for(const k of ['Line','Via','Pad']){
+    if(!Array.isArray(board[k]))throw Error('快照缺少 '+k);
+    eda['pcb_Primitive'+k]={getAll:()=>board[k].map(row=>new Proxy({},{
+      get:(_,field)=>()=>field==='getState_PrimitiveId'?row.id:row[field.slice(9)]}))};
+  }
+  return measureGeometry(eda,{MULTI:12},straightPadPolygon,padContains);
+}
 
 const WIDTH_TOLERANCE_MIL = 0.01;
 
@@ -156,13 +180,15 @@ export function assessPcb(drc, geometry, { partial = false, widths = {} } = {}) 
         Object.keys(layers).length === 0 || Object.values(layers).some(value => !Number.isFinite(value) || value <= 0))) {
     throw new Error('线宽意图须为 { 网络名: { 层 ID: 线宽 mil } }');
   }
-  const blockers = [];
+  const blockers = [...(drc.missing??[])];
   if (!geometry.pads) blockers.push('未获取到 PCB 焊盘');
   if (drc.clearance) blockers.push('DRC 间距: ' + drc.clearance);
   if (drc.other) blockers.push('DRC 其他: ' + drc.other);
   if (!partial && drc.connection) blockers.push('DRC 连接错误: ' + drc.connection);
   if (!partial && drc.ratlines) blockers.push('剩余飞线: ' + drc.ratlines);
-  if (geometry.rightAngles.length) blockers.push('直角: ' + geometry.rightAngles.length);
+  const bends=geometry.angleDetails?.filter(a=>a.type==='bend').length??geometry.rightAngles.length;
+  if(bends)blockers.push('直角: '+bends);
+  if(geometry.rightAngles.length>bends)blockers.push('分支、过孔或取整近直角待复核: '+(geometry.rightAngles.length-bends));
   if (geometry.non45) blockers.push('非 45° 斜段: ' + geometry.non45);
   if (geometry.stubs.length) blockers.push('疑似悬空残桩: ' + geometry.stubs.length);
   const defaultWidths = new Map();
@@ -185,7 +211,7 @@ export function assessPcb(drc, geometry, { partial = false, widths = {} } = {}) 
     blockers: [...new Set(blockers)], mode: partial ? 'partial' : 'full', drc };
 }
 
-export async function checkBoard(cli,{decision,widths={},partial=false}={}){
+export async function checkBoard(cli,{decision,widths={},state,partial=false}={}){
   const target=await cli.requireDocument('pcb');
   const drc=await cli.exec(CODE_DRC);
   const geometry=await cli.exec(CODE_GEOM);
@@ -199,10 +225,38 @@ export async function checkBoard(cli,{decision,widths={},partial=false}={}){
   await cli.requireDocument('pcb',target);
   if(!board)throw Error('铜层、布线及规则回读缺测');
   board.target=target;
+  if(drc.missing?.length&&board.drc?.totalCount===drc.totalCount&&drc.ratlines===board.rats?.total){
+    const resolved=drcReport(board.drc,undefined,board);
+    if(resolved.grouping==='net'&&drc.connection===resolved.connection&&drc.groupCount===resolved.groupCount)
+      Object.assign(drc,resolved);
+  }
   const stack=decision?decideStack(decision,board,{partial,project:true}):inspectLayers(board,{}, {partial,project:true});
-  const report=assessPcb(drc,geometry,{partial,widths});
+  const report=assessPcb(drc,geometry,{partial,widths:Object.keys(widths).length?widths:(decision?.widths??{})});
+  if(Object.keys(widths).length&&!isDeepStrictEqual(widths,decision?.widths))
+    report.blockers.push('--widths 须与同版 stack.widths 完全一致');
   const quality=reviewQuality(board,decision??{},partial);
-  const missing=[...stack.missing,...quality.missing];
+  const missing=[...(drc.missing??[]),...stack.missing,...quality.missing];
+  if(decision&&board.stack?.layers&&board.Pad&&board.Via){
+    report.routing=routeReadiness(state,board,decision,{ongoing:true});
+    report.blockers.push(...report.routing.issues);
+    missing.push(...report.routing.missing);
+  }
+  if(partial&&decision){
+    report.copper=planReview(board,decision);
+    report.blockers.push(...report.copper.issues);
+    missing.push(...report.copper.missing);
+  }
+  if(!partial&&decision&&board.stack?.layers&&board.Via&&board.Pad){
+    const copper=copperReview(board,decision),speed=highSpeed(board,decision.highSpeed);
+    report.copper=copper;report.speed=speed;
+    report.blockers.push(...copper.issues,...speed.issues);
+    missing.push(...copper.missing,...speed.missing);
+    if(board.drc?.totalCount!==drc.totalCount)missing.push('回读期间 DRC 计数变化');
+  }
+  if(decision?.scope==='new'&&board.copperCount>2&&board.Line?.length){
+    const reason=routeEvidence(state,board,decision);
+    if(reason)missing.push(reason);
+  }
   if(board.assemblyError)missing.push(board.assemblyError);
   for(const [code,n] of Object.entries(qualitySummary(quality).counts))
     report.blockers.push(code+' × '+n);
@@ -213,14 +267,14 @@ export async function checkBoard(cli,{decision,widths={},partial=false}={}){
   else if(missing.length)report.verdict='INCOMPLETE';
   const {widths:measured,...summary}=geometry;
   return {...report,target,sessionId:cli.session.sessionId,server:cli.server,stack,missing,quality,geometry:summary,
-    pending:[...(partial?['仅局部检查，逐网核对剩余连接与飞线']:[]),...stack.warnings,
+    pending:[...quality.pending,...(report.copper?.warnings??[]),...(partial?['仅局部检查，逐网核对剩余连接与飞线']:[]),...stack.warnings,
       '复核铜区与回流连续性，完成 PCB 人工检查及打样审查']};
 }
 
 runMain(import.meta.url,async()=>{
-  const {values:v}=parseArgs({options:{partial:{type:'boolean'},stack:{type:'string'},widths:{type:'string'},json:{type:'boolean'},out:{type:'string'}}});
+  const {values:v}=parseArgs({options:{partial:{type:'boolean'},stack:{type:'string'},state:{type:'string'},widths:{type:'string'},json:{type:'boolean'},out:{type:'string'}}});
   const read=file=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''));
-  const report=await checkBoard(await connect(),{decision:v.stack?read(v.stack):null,
+  const report=await checkBoard(await connect(),{decision:v.stack?read(v.stack):null,state:v.state?read(v.state):null,
     widths:v.widths?read(v.widths):{},partial:v.partial});
   if(v.out)writeFileSync(v.out,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(v.out?{verdict:report.verdict,target:report.target,out:v.out,blockers:report.blockers,

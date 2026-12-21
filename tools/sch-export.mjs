@@ -1,14 +1,17 @@
+import {outputPath,workspace} from '../lib/workspace.mjs';
 import { mkdir, writeFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
+import { dirname } from "node:path";
+import {exportPage} from '../lib/sch-page.mjs';
 import { connect, runMain } from "../lib/eda.mjs";
 
 runMain(import.meta.url, async () => {
   const png = process.argv.includes("--png");
-  const output = resolve(process.argv.slice(2).find(arg => arg !== "--png") ?? (png ? "output/schematic.png" : "output/schematic.svg"));
+  const output=outputPath(process.argv.slice(2).find(arg=>arg!=='--png')??
+    'Projects/'+(workspace.status()?.name??'design')+'/output/schematic.'+(png?'png':'svg'));
   const cli = await connect();
   const target = await cli.requireDocument("schematic");
   await cli.waitConsistent();
-  const content = await cli.exec(`
+  const content = !png?await exportPage(cli,target):await cli.exec(`
 const file = __CLI__.args.png
   ? await eda.sch_ManufactureData.getPngFile("schematic")
   : await eda.sch_ManufactureData.getSvgFile("schematic");

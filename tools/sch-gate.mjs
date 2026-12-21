@@ -6,15 +6,17 @@
  */
 import { connect, runMain } from '../lib/eda.mjs';
 import { capture } from '../lib/sch-capture.mjs';
+import {exportPage,verifyPage} from '../lib/sch-page.mjs';
 import { auditSheet } from '../lib/sch-visual.mjs';
 import { checkSvg } from '../lib/sch-wire-check.mjs';
 import { auditFlow } from '../lib/sch-flow.mjs';
 import { checkSelection } from '../lib/sch-selection.mjs';
 import { expectedLayout } from '../lib/sch-layout.mjs';
-import { readFileSync } from 'node:fs';
+import {readFileSync} from '../lib/workspace.mjs';
 import { classifySch } from './drc-severity.mjs';
 import { readIntent, readNetlist, compareNetlist } from './sch-net-verify.mjs';
 
+import {sheetDisplay} from '../lib/sch-display.mjs';
 const CODE_DRC = `
 const r = await eda.sch_Drc.check(true, false, true);
 if (!Array.isArray(r)) throw new Error('原理图 DRC 明细缺失');
@@ -90,18 +92,21 @@ export async function checkSchematic(cli, intent, expectedPages, plan, parts) {
   const layout = auditSheet(sheet,reference);
   const flow=auditFlow(sheet,reference,intent);
   const selection=checkSelection(sheet.parts,parts);
-  const incomplete=[...layout.missing,...flow.missing,...selection.missing];
-  if(sheet.wires.length){
+  const display=sheetDisplay(sheet,parts,reference);
+  const incomplete=[...display.missing,...layout.missing,...flow.missing,...selection.missing];
+  {
     try{
       await cli.requireDocument('schematic', target);
-      const svg=await cli.exec('const f=await eda.sch_ManufactureData.getSvgFile("schematic");return await f.text();',60000);
+      const svg=await exportPage(cli,target);
       layout.svg=checkSvg(sheet.wires,svg);
+      layout.page=verifyPage(sheet,reference,svg);
       if(!layout.svg.ok)incomplete.push('G14 导出 SVG 与回读线段分组、坐标或次数不符，核对同版图纸和坐标变换');
     }catch(error){
       incomplete.push('G14 同版 SVG 缺测 '+error.message);
     }
   }
   const blockers = [];
+  if(display.issues.length)blockers.push("G12 必要标注隐藏、位号或显示值不符 "+display.issues.length);
   if(flow.issues.length)blockers.push('G14 模块局部连线或网标异常: '+flow.issues.length);
   if(selection.issues.length)blockers.push('G15 选型与现场属性冲突: '+selection.issues.length);
   const fields = ['Company', 'Drawed', 'Reviewed', 'Part Number', 'Version', 'Page Size'];
@@ -146,7 +151,7 @@ export async function checkSchematic(cli, intent, expectedPages, plan, parts) {
   if (netlist && !netlist.ok) blockers.push('逐脚网表与意图不一致');
   await cli.requireDocument('schematic', target);
   return { verdict: blockers.length ? 'FAIL' : incomplete.length ? 'INCOMPLETE' : 'SCHEMATIC-AUTO-PASS',
-    target,sessionId:sheet.sessionId,server:sheet.server,blockers,missing:incomplete,flow,selection,
+    target,sessionId:sheet.sessionId,server:sheet.server,blockers,missing:incomplete,flow,selection,display,
     drc, pins, layout, meta, netlist, pending: [
       ...layout.wireDrawing.detours.map(w=>'复核长绕线 '+w.net),
       ...layout.wireDrawing.pinContacts.map(p=>'复核引脚文字与走线 '+p.text+' '+p.at),

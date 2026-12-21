@@ -1,0 +1,249 @@
+{
+  "scope": "existing",
+  "existingLayers": 4,
+  "layers": 4,
+  "method": "local",
+  "evidence": "合成示例，基于四个已启用铜层",
+  "layerRoles": {
+    "15": "reference",
+    "16": "signal"
+  },
+  "returnPath": {
+    "mode": "plane",
+    "layer": 15,
+    "net": "GND",
+    "evidence": "示例需要内层地，尚未填充"
+  },
+  "physicalSpec": {
+    "totalMm": 1.6,
+    "toleranceMm": 0.02,
+    "foilToleranceUm": 1,
+    "dielectricToleranceMm": 0.01,
+    "order": [
+      1,
+      15,
+      16,
+      2
+    ],
+    "copperUm": [
+      35,
+      18,
+      18,
+      35
+    ],
+    "dielectricMm": [
+      0.18,
+      1.134,
+      0.18
+    ],
+    "evidence": "合成教学数据，生产须填板厂叠层与公差"
+  },
+  "copperPlan": [
+    {
+      "role": "reference",
+      "net": "GND",
+      "layer": 15,
+      "anchorIntent": "合成样例，终检需替换为实际贯通孔",
+      "evidence": "仅测试相邻参考面"
+    }
+  ],
+  "copperTraces": [],
+  "routingPlan": {
+    "evidence": "合成数据，生产替换为项目规则与叠层依据",
+    "widthMil": 5,
+    "clearanceMil": 4,
+    "bounds": [
+      0,
+      0,
+      300,
+      200
+    ],
+    "via": {
+      "diameter": 16,
+      "hole": 8,
+      "cost": 35
+    },
+    "viaKeepouts": [
+      [
+        34,
+        26,
+        46,
+        38
+      ],
+      [
+        34,
+        46,
+        46,
+        58
+      ],
+      [
+        34,
+        89,
+        46,
+        101
+      ],
+      [
+        34,
+        134,
+        46,
+        146
+      ],
+      [
+        34,
+        154,
+        46,
+        166
+      ],
+      [
+        144,
+        26,
+        156,
+        38
+      ],
+      [
+        144,
+        46,
+        156,
+        58
+      ],
+      [
+        144,
+        89,
+        156,
+        101
+      ],
+      [
+        144,
+        134,
+        156,
+        146
+      ],
+      [
+        144,
+        154,
+        156,
+        166
+      ],
+      [
+        254,
+        26,
+        266,
+        38
+      ],
+      [
+        254,
+        46,
+        266,
+        58
+      ],
+      [
+        254,
+        89,
+        266,
+        101
+      ]
+    ],
+    "maskEvidence": "合成开窗包络",
+    "references": {
+      "1": 15,
+      "16": 15
+    },
+    "groups": [
+      {
+        "id": "clock",
+        "nets": [
+          "CK_P",
+          "CK_N"
+        ],
+        "layers": [
+          1,
+          16
+        ],
+        "maxVias": 4,
+        "critical": true
+      },
+      {
+        "id": "ca",
+        "nets": [
+          "A7"
+        ],
+        "layers": [
+          1,
+          16
+        ],
+        "maxVias": 4,
+        "critical": true
+      },
+      {
+        "id": "data",
+        "nets": [
+          "DQS0_P",
+          "DQS0_N"
+        ],
+        "layers": [
+          1,
+          16
+        ],
+        "maxVias": 4,
+        "critical": true
+      }
+    ],
+    "trunks": [
+      {
+        "net": "A7",
+        "source": "U1.3",
+        "targets": [
+          "U2.3",
+          "U3.3"
+        ],
+        "topology": "chain",
+        "maxPathMm": 7
+      }
+    ]
+  },
+  "highSpeed": {
+    "pairs": [
+      {
+        "p": "CK_P",
+        "n": "CK_N",
+        "source": [
+          "U1.1",
+          "U1.2"
+        ],
+        "targets": [
+          [
+            "U2.1",
+            "U2.2"
+          ],
+          [
+            "U3.1",
+            "U3.2"
+          ]
+        ],
+        "topology": "chain",
+        "minGapMil": 8,
+        "maxGapMil": 22,
+        "maxDeltaMm": 0.15,
+        "maxViaOffsetMil": 26
+      },
+      {
+        "p": "DQS0_P",
+        "n": "DQS0_N",
+        "source": [
+          "U1.4",
+          "U1.5"
+        ],
+        "targets": [
+          [
+            "U2.4",
+            "U2.5"
+          ]
+        ],
+        "minGapMil": 8,
+        "maxGapMil": 22,
+        "maxDeltaMm": 0.15,
+        "maxViaOffsetMil": 26
+      }
+    ]
+  }
+}

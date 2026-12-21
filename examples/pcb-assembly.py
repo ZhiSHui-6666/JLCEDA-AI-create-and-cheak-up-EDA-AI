@@ -14,10 +14,10 @@ def archive(files):
     return base64.b64encode(stream.getvalue()).decode('ascii')
 
 
-def meshes(fault):
+def meshes(fault,misalign=False):
     out = []
     for index, (x, y, z, w, h, t) in enumerate([
-        (2.54, 2.54, 0, 1.9 if fault else .65, .65, .9),
+        (3.15 if misalign else 2.54, 2.54, 0, 1.9 if fault else .65, .65, .9),
         (5.588, 2.54, 0, 1.5 if fault else .65, .53, .7),
         (4, 3, -1.6, 4, 3, 1.6)
     ]):
@@ -55,7 +55,7 @@ def sample(fault=False, self_silk=False, paste_hole=False):
         b['layerList'].append(dict(id=index,type='SIGNAL',layerStatus=1))
         b['Pour'].append(dict(id=ref,Net='GND',Layer=index))
         b['Poured'].append(dict(id=ref,Layer=index,PourPrimitiveId=ref,
-                                PourFills=[dict(fill=True,path=[0,0,'L',1,0,1,1])]))
+                                PourFills=[dict(fill=True,path=[3,16,'L',29,16,29,21,3,21,3,16])]))
         letter_x = 220 if index==1 and fault else x
         letter_y = 100 if index==1 and fault else 150
         if self_silk and index==1:
@@ -80,7 +80,16 @@ def sample(fault=False, self_silk=False, paste_hole=False):
         b['Via'].append(dict(id='v1',Net='OUT',X=x,Y=100,HoleDiameter=12,Diameter=24))
         files['test_Via.DRL']=('M48\nMETRIC,LZ,0000.00000\nT01C0.30480\n%\nG90\nT01\n'
                                f'X{x*.0254:.5f}Y2.54\nM30\n')
-    data['obj']=archive({'test.obj':meshes(fault)})
+    # The same plated return via links the two real copper strips. OUT is separate.
+    b['Via'].append(dict(id='return', Net='GND', ViaType=0, X=160, Y=185, HoleDiameter=12, Diameter=24))
+    drill = files.get('test_Via.DRL','M48\nMETRIC,LZ,0000.00000\nT01C0.30480\n%\nG90\nT01\nM30\n')
+    files['test_Via.DRL'] = drill.replace('M30','X4.06400Y4.69900\nM30')
+    strip = ('G36*\nG01X76200Y406400D02*\nG01X736600Y406400D01*\n'
+             'G01X736600Y533400D01*\nG01X76200Y533400D01*\nG01X76200Y406400D01*\nG37*\n')
+    trace = '%ADD11C,0.2032*%\nG54D11*\nG01X254000Y254000D02*\nG01X558800Y254000D01*\n'
+    files['test.GTL'] = prefix+'%ADD10R,0.82X0.82*%\nG54D10*\n'+flash+trace+strip+'M02*'
+    files['test.GBL'] = prefix+strip+'M02*'
+    data['obj']=archive({'test.obj':meshes(fault,'--misalign' in sys.argv)})
     data['gerber']=archive(files)
     return dict(board=b,data=data)
 

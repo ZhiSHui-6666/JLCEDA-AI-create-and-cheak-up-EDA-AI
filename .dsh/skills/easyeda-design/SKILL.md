@@ -3,13 +3,11 @@ name: easyeda-design
 description: 嘉立创 EDA 官方 CLI 设计总入口。按任务选择工程学习、经验检索、原理图和 PCB 专项，维护证据和阶段验收。
 ---
 
-# EasyEDA 设计流程 · 2.3
+# EasyEDA 设计流程 · 4.1
 
-PCB 任务先看 [pcb-drawing](../pcb-drawing/SKILL.md)。新板无指定层数先试双层，落板后逐项核实实际叠层。默认禁止整板自动布线，包括导入整板结果。布局确认前先看[装配与布线检查](../../../docs/pcb-quality.md)，按模块检查三维干涉、丝印和可布空间。布局确认后仍需逐网规划，禁止普通贴片焊盘内下孔。
+按[设计原则](../../../CONSTITUTION.md)处理授权和局部失败。已有原理图转 PCB 直接走[同工程入口](../../../docs/release-4.1.md#同工程画板)。续画只读当前阶段、已确认范围和最新项目状态。只查用户指定资料和模块库。无须定位历史工程。
 
-原理图任务先进入 [schematic-drawing](../schematic-drawing/SKILL.md)。在 DSH V4.1 Flash 中每轮只处理一个功能块，先读命令摘要。冻结逐脚意图和选型记录，按主链与支路试排。检查同组重描、网名压线与导出图差异，禁止同区信号逐脚挂网标，器件标准化冲突须解决后再交付。已有方案先回读并局部修复，避免整页反复重画。
-
-只学习本地实例或检索资料时直接进入 [easyeda-learn](../easyeda-learn/SKILL.md)。设计任务先查[案例](../../knowledge/INDEX.md)与[记忆](../../memory/INDEX.md)，再按当前阶段只读一个专项。先记录检索的 dataset、synthetic 和 matches。演示库零命中只能说明该演示未收录。资料库缺失时按项目手册和已有拓扑继续，记录缺少的参考。
+多层、球阵和高速 PCB 走[本地引擎](../../../docs/route-engine.md)，复用同版账本。一个局部受阻时，先看 [恢复方法](../../../docs/release-4.1.md#局部恢复)，优先执行不依赖它的工作。已明确授权的同范围操作无需反复请示。输出只列进展、待办、缺测和需要用户决定的事项。
 
 1. 确定供电、接口、机械、装配和器件条件，记录用户确认的约束。用户未给出具体电源需求时，按输入和负载优先选用匹配的[默认电源模块](library/modules/README.md#默认电源模块)。
 2. 通过官方 CLI 会话确认工程和活动文档。抓取元件、引脚、网络与几何原始状态。
@@ -29,6 +27,10 @@ PCB 任务先看 [pcb-drawing](../pcb-drawing/SKILL.md)。新板无指定层数�
 | 原理图评分与视觉检查 | [schematic-scoring](../schematic-scoring/SKILL.md)、[schematic-visual-check](../schematic-visual-check/SKILL.md) |
 | 原理图局部修改与偏好 | [schematic-repair](../schematic-repair/SKILL.md)、[schematic-memory](../schematic-memory/SKILL.md) |
 | 原理图专项审查 | [check-schematic](../check-schematic/SKILL.md) |
+| 标题栏与版面面积 | [schematic-page](../schematic-page/SKILL.md) |
+| 多层通道与高速组 | [pcb-route-planning](../pcb-route-planning/SKILL.md)、[pcb-high-speed](../pcb-high-speed/SKILL.md) |
+| 局部返工与范围冻结 | [design-change-control](../design-change-control/SKILL.md) |
+| 电源、散热与采样 | [pcb-thermal](../pcb-thermal/SKILL.md) |
 | PCB 布局、布线、铺铜 | [pcb-drawing](../pcb-drawing/SKILL.md) |
 | PCB 局部布局和布线参考 | [pcb-layout-patterns](../pcb-layout-patterns/SKILL.md) |
 | PCB 试排与确认 | [pcb-placement](../pcb-placement/SKILL.md) |
@@ -38,4 +40,4 @@ PCB 任务先看 [pcb-drawing](../pcb-drawing/SKILL.md)。新板无指定层数�
 | 生产文件与物料交付 | [release](../release/SKILL.md) |
 | CLI、MCP、API 签名 | [easyeda-api](../easyeda-api/SKILL.md) |
 
-布局确认后进入布线。原理图审查通过并取得确认后进 PCB。生产包以 `fab-ready`、版本锁定和独立复核为入口。
+按本轮确认范围推进 PCB。生产包以 `fab-ready`、版本锁定和独立复核为入口。

@@ -5,9 +5,13 @@ description: PCB 排查不必要的绕线、重复线、闭环、残桩、换层
 
 # 局部修复
 
+先定位旧走线、禁孔或不合理器件包络封住的出口。按受影响分支比较，保留其他网络。三次同因失败或预算耗尽时，优先改变真实出口、换层或调整局部通道，继续其他独立任务。禁止清板、清空账本或反复执行同一路径。
+
+先按[局部变更](../design-change-control/SKILL.md)保存基线，限定图元和网络，对比候选与回读。禁止先清线再试。
+
 先查[装配诊断](../../../docs/pcb-quality.md)。BODY_CLASH 先释放器件空间，再修开窗和丝印。VIA_INSIDE、VIA_CUT、VIA_MASK 先查是否能同层接通，保留有依据的散热孔。按受影响的位号、焊盘和网络冻结范围，禁止批量删孔和整板重布。改动后重新核实模型、钢网、回流、网表与 DRC。
 
-先查 `node tools/memory.mjs search --stage routing --tags 重线,线宽`。用 [pcb-snapshot](../eda-execution/SKILL.md) 记录修改前的网络、线孔、锁定状态和真实 DRC。执行 `node tools/pcb-audit.mjs <快照.json> --net <网名>`。
+先查 `node tools/memory.mjs search --stage routing --tags 重线,线宽`。用 [pcb-snapshot](../eda-execution/SKILL.md) 记录修改前的网络、线孔、锁定状态和真实 DRC。执行 `node tools/pcb-audit.mjs <快照.json> --net <网名> --stack 层数决策.json`。
 
 | 候选现象 | 处置 |
 |---|---|

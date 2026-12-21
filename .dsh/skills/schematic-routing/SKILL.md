@@ -3,14 +3,16 @@ name: schematic-routing
 description: 嘉立创原理图模块内实体连线、跨区网标、主链与反馈支路规划。用于消除同名短桩、逐脚旗标、信号孤岛和无可行走线的问题。
 ---
 
-# 模块内连线 · 2.2
+# 模块内连线 · 4.1
+
+先解决模块内物理连通，保护位号与参数。单页用 --replace-id 前核线组锁态。多页按原页 UUID 和线 ID 定点修复，禁止删页重跑。
 
 每轮只处理一个功能块。先读这个块的逐脚意图、锁定项和实测引脚。先画通主链，再接支路，最后处理电源、地和跨区接口。
 
 1. 在 [试排输入](../../../examples/sch-signal.json) 对照 [逐脚意图](../../../examples/sch-signal-intent.json)，写出本区 mainPath。反馈、增益和滤波等关键节点填入本区 requiredNets，查明每条单脚警告是否为预期端口。每两个相邻器件应共享意图里的信号。旁路、反馈及保护件按 near、side 靠近实际锚点。给需画出连续路径的电源干线填顶层 signalNets。
 2. 同区同一信号有两个以上引脚时，直线优先，折线或树形分支次之。主干只画一次，支路从交点出发，禁止沿原路折返重描。分支在交点拆段，全部写进同一个带名导线组。信号名至多显示一次。文字放在同段旁侧空白处，避开线、节点和引脚，拥挤时先让出文字通道。禁止同名短线替代实体线，禁止为普通信号使用电源旗标或逐脚模式。跨区时每区只留一个接口名，区内仍连完整。同区多个电源支路优先就近共用短主干，避免电源线绕区包围器件。电源和地可以用端点符号，旗标命名时导线不重复命名。
-3. 运行 `node tools/sch-layout.mjs plan 输入.json --intent 引脚意图.json --out 方案.json --svg 预览.svg`。从输入到输出沿线读一遍。查看同区反馈是否闭合、滤波支路是否接在正确节点。失败时只调相关位号、朝向或走线空间，保留无关块。禁止用拆网、改名或放宽规则通过检查。
-4. 单页工程放置回读后运行 `node tools/route-nets.mjs 引脚意图.json --layout 方案.json`。核对目标、issues、flow 和每组引脚。整页计划通过且获准写入后才加 `--apply`。已有线网的局部改动按[局部返修](../schematic-repair/SKILL.md)逐组处理，禁止整页清场。接口约定见[模块与选型检查](../../../docs/schematic-flow.md)。
+3. 运行 `node tools/sch-layout.mjs plan 输入.json --template 模板.svg --intent 引脚意图.json --parts 选型.json --out 方案.json --svg 预览.svg`。从输入到输出沿线读一遍。查看同区反馈是否闭合、滤波支路是否接在正确节点。失败时只调相关位号、朝向或走线空间，保留无关块。禁止用拆网、改名或放宽规则通过检查。
+4. 单页工程放置回读后运行 `node tools/route-nets.mjs 引脚意图.json --layout 方案.json`。核对目标、issues、flow 和每组引脚。整页计划通过且获准写入后才加 `--apply`。已有线网先用 `--replace-id` 预演可原位修改的单组，再按[局部返修](../schematic-repair/SKILL.md)逐组处理，禁止整页清场。接口约定见[模块与选型检查](../../../docs/schematic-flow.md)。
 5. 保存重开后重新采集。检查 `check 现场.json --svg 现场.svg --layout 方案.json --intent 引脚意图.json --parts 选型.json`，再按[出图步骤](../schematic-drawing/SKILL.md)跑现场门禁和导出图复核。把每区实体连通数、局部信号总数、重复网标和剩余问题记入 STATUS。
 
 ## 常见模块

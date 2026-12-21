@@ -1,4 +1,6 @@
-# 原理图版式工具 · 2.2
+# 原理图版式工具 · 2.7
+
+[2.7 执行顺序](release-2.7.md)统一阶段入口和回读证据。以下说明按当前阶段查阅。
 
 首次试排建议同时传 `--intent`。主链对齐、支路、网标、试走及选型记录见[模块内连线与器件一致性](schematic-flow.md)。
 
@@ -35,12 +37,12 @@ search 按模块、页内主器件或所属功能模块检索。同模块相同�
 | 字段 | 含义 |
 |---|---|
 | unit、area | 填 10mil 和图纸外框或目标区域，工具再向内预留边距 |
-| keepouts | 标题栏、说明文字或已有区块的矩形禁区，按实际图幅调整。省略时采用右下 30% 宽、25% 高的估算框，指定列表时须包含真实标题栏 |
+| keepouts | 标题栏、说明文字或已有区块的矩形禁区，按实际图幅调整。现场用 [plan --template](release-2.5.md) 合并实测标题栏。无模板且无禁区时的右下 30% 宽、25% 高估算只限离线预览 |
 | grid、gap、title | 默认 5、10、35，分别用于原点吸附、包络净距及框内顶部留白，按项目调整 |
 | blocks | 按阅读顺序给出 name 和 parts。可以全都给 box 固定分区，或全都省略让工具按列数试排 |
 | layout、from | 可选。分区用唯一版式名或编号，器件用来源键。只借用相对位置，保留目标器件角度与镜像 |
 | ref、angle、mirror | 目标页唯一位号键、已选朝向角度和可选镜像。尺寸必须对应此姿态。多单元保留现场 ID 和原位号对应关系 |
-| body、pins、labels | 以目标器件原点为零点的本体框、引脚端点数组、可见标注列表。每项标注含 text 和局部 box，隐藏时 labels 可为空。为引线和旗标补留空间 |
+| body、pins、labels | 以目标器件原点为零点的本体框、引脚端点数组、可见标注列表。每项标注含 text 和局部 box，必要位号、实值、频率和型号须预留，冗余属性可省略。为引线和旗标补留空间 |
 | at、locked | 图纸绝对原点。锁定时必填位置。已有页面先保留用户已定位置。plan 会重算未锁定器件，局部修改用 repair |
 | role | 无 from 时可填 input、core、output、supply、feedback、aux，分别靠左、中、右、上、下、下方辅助区。特殊信号流优先用样本或固定位置 |
 | links | 期望短接的位号对，用于几何排序。电气连接仍按独立的逐脚意图文件决定 |
@@ -58,7 +60,7 @@ search 按模块、页内主器件或所属功能模块检索。同模块相同�
 | wire | 10 | 每一段导线和旗标原点到正文区边界 |
 | keepout | 20 | 分区框到标题栏及禁区 |
 
-分区标题应等于块名，整段文字位于标题带内。多单元符号用现场 id 消歧。现场框与方案按四边坐标匹配，允许 0.01 单位的读回误差。角色不同但位置互换的器件也会报错。旧版本的可用区和标题预留可能需要重新测量。没有锁定项且允许重排整页时，给 plan 加 `--reflow` 忽略旧框并重算。
+分区标题应等于块名，整段文字位于标题带内。多单元符号用现场 id 消歧。现场框与方案按四边坐标匹配，允许 0.01 单位的读回误差。角色不同但位置互换的器件也会报错。旧版本的可用区和标题预留可能需要重新测量。尚未落图的新稿无锁定项时，给 plan 加 `--reflow` 忽略旧框并重算。
 
 ## 试排、诊断和修复
 
@@ -67,7 +69,7 @@ search 按模块、页内主器件或所属功能模块检索。同模块相同�
 结果中的 plan 是可复用布局输入，scores 是历史候选，moves 是需核对的位置差异。图面变化后从最新实测值继续。局部修复只在现有框内移动白名单位号，保留其他位置和角度。冲突未减少就保留原方案。位号自身的叠字需要先修改标注位置。
 
 ```powershell
-node tools/sch-layout.mjs repair 方案.json --only C1,R2 --out 修复.json --svg 修复.svg
+node tools/sch-layout.mjs repair 方案.json --snapshot 现场.json --only C1,R2 --intent 意图.json --parts 选型.json --out 修复.json --svg 修复.svg
 node tools/sch-layout.mjs check 修复.json
 ```
 
@@ -78,7 +80,7 @@ node tools/sch-layout.mjs check 修复.json
 ```powershell
 node tools/sch-layout.mjs capture --out 现场.json --draft 试排草稿.json
 node tools/sch-layout.mjs check 现场.json --layout 方案.json --out 图面诊断.json
-node tools/sch-layout.mjs repair 方案.json --snapshot 现场.json --only auto --out 修复建议.json --svg 修复建议.svg
+node tools/sch-layout.mjs repair 方案.json --snapshot 现场.json --only auto --intent 意图.json --parts 选型.json --out 修复建议.json --svg 修复建议.svg
 ```
 
 现场修复以通过试排的原方案为基准。auto 从实测的器件冲突选取未锁定位号。仅授权局部更改时用明确位号。按 moves 复核前后位置，按 frames.restore 和 frames.unexpected 对照目标框及实测框。需改动的框、标题、导线和属性仍按现场身份处理，不自动清场。经授权应用后，用新快照重新执行 check，复查受影响的引脚和网表。冲突未减少时停止重复同一动作。未指定方案的现场检查会列出可测问题并返回缺测。保存并重开后用新回读结果做最后检查。

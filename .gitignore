@@ -31,3 +31,13 @@ __pycache__/
 *.pyc
 *.pcb-snapshot.json
 *.sch-snapshot.json
+*.route-state.json
+*.route-state.json.lock
+*.route-state.json.*.tmp
+.route-test-*/
+/.eda-scope.local.json*
+/work/
+*.jsonl
+/dsh-session*/
+.scope-test-*/
+.drawing-*/

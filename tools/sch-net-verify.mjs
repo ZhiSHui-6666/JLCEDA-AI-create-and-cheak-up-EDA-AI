@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import {netlistCode} from '../lib/live-scope.mjs';
+import {readFileSync} from '../lib/workspace.mjs';
 import { connect, runMain } from "../lib/eda.mjs";
 
 export function readIntent(path) {
@@ -12,22 +13,7 @@ export function readIntent(path) {
 }
 
 export async function readNetlist(cli) {
-  const actual = await cli.exec(`
-const file = await eda.sch_ManufactureData.getNetlistFile();
-if (!file) throw new Error("原理图网表未生成");
-const { components } = JSON.parse(await file.text());
-if (!components || typeof components !== "object") throw new Error("网表缺少 components");
-const out = Object.create(null);
-for (const component of Object.values(components)) {
-  const designator = component.props?.Designator;
-  if (!designator || !component.pinInfoMap) continue;
-  for (const [pin, info] of Object.entries(component.pinInfoMap)) {
-    const key = designator + "." + pin;
-    if (Object.hasOwn(out, key)) throw new Error("网表引脚重复: " + key);
-    out[key] = info?.net || null;
-  }
-}
-return out;`);
+  const actual = await cli.exec(netlistCode);
   if (!actual || !Object.keys(actual).length) throw new Error("原理图网表没有可比对的引脚");
   return actual;
 }

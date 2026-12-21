@@ -1,0 +1,168 @@
+# CLI EDA 3.0.0 · DSH V4.1 Flash
+
+**3.0 先读[联合布线与提交](pcb-joint.md)。** 差分与 DDR 多负载网络先核全体接收端。joint 使用临时几何规划，next 才能按已确认顺序提取单支路。不得在已规划的时钟和多负载主干之前抢占其通道。
+
+**首次进入 PCB 阶段先读[布局前规划](#布局前规划)。** 确定叠层和逐脚网络后先决定铜区与走线，再放置器件。多层或 BGA 板在确认布局前完成[分层和出口试算](#布局可布通性)。续画时核对已有实体、保留已确认区域，只补缺失的计划和证据。无需重建工程或删除旧线。
+
+## 开始设计
+
+先区分当前任务是离线参考、直接编辑活动页，还是沿用已有原理图做 PCB。一个仓库可以连续处理多个项目。
+
+| 任务 | 入口 |
+|---|---|
+| 查模块库、经验库、规划、离线检查 | 直接运行专项命令，不需要连接 EDA |
+| 直接编辑用户打开的原理图或 PCB | `node tools/workspace.mjs bind` |
+| 从已有原理图建立或接续 PCB | [同工程画板](#同工程画板) |
+| 恢复已有工程 | `node tools/workspace.mjs status` 查看上次记录，`identify` 核对实际活动文档 |
+
+只有一个目标会话时，工具可直接识别。多窗口用 `node tools/sessions.mjs` 查看会话 ID，在命令中传入 `--session SESSION`。不确定时由用户指定目标。示例中的大写 ID 换成当前实际值。用户在客户端选择工程和活动页，不通过脚本切页或改挂文档。
+
+### 同工程画板
+
+[通用提示词](current-pcb-prompt.md)适用于已有原理图，缺少 PCB 或已建 PCB 都能开始。
+
+1. 在原理图的任意有效页面上执行 `node tools/workspace.mjs from-schematic --create-if-missing`。若只需查找现有 PCB，去掉创建参数。命令记录当前会话、工程、原理图和 Board，等画布一致后导出整份原理图的逐脚网表。记下输出中的 `directory` 和 `out`。
+2. 工具核对 Board 与 PCB 目录。已有关联就沿用，确认缺少时只创建一个 PCB。新板必须回读实际归属。工程树不一致、归属不唯一或创建结果不明确时，保留现场并报告，不能反复新建。单纯需要新 PCB 不得移动、重画或删除原理图。
+3. 请用户点开返回的 PCB 页。执行 `node tools/workspace.mjs use-pcb` 和 `node tools/eda-selfcheck.mjs --status`。这一步对照同一个工程、Board、原理图及 PCB 的身份。若已经在正确目标页，直接复核。
+4. 回读现有器件、线孔和铜区。仅在确需同步且不会覆盖已有成果时调用 `eda.pcb_Document.importChanges(undefined, false)`。等待用户处理编辑器确认框。返回 true 只表明已发起。重新核对器件、封装、焊盘和逐脚连接，未刷新时先回读，不要重复导入。
+5. 使用用户的机械及电气约束，按[布局和叠层](#布局和叠层)开展工作。原理图转 PCB 时保持源图只读。用户另行要求修改原理图时，先明确变更范围，重新绑定原理图工作页，完成后重新核对网表和关联板。切页、建板和导入均不代表已经确认布局。
+
+### 项目目录与续作
+
+- 首次 `bind` 或 `from-schematic` 自动准备项目目录，可用 `--name 项目名` 指定已有目录或新目录。需要先整理离线资料时可选用 `node tools/workspace.mjs init --name 项目名`。项目文件、参考资料和快照可以按任务读取，无须清空目录。
+- 直接编辑时可附加 `--kind pcb`、`--project 工程UUID` 和 `--document 文档UUID` 复核已知身份。更换工程需先识别并显式传入目标工程 UUID。现场操作开始前和返回后均核对实际目标。错页、换窗或身份变化时先停写，不能通过重新选择目标来掩盖未核实的变更。
+- 恢复时查记载的 STATUS、决策快照、最新现场基线与布线账本。旧记录未提供可靠写入目标时重新核实活动文档，直接运行对应的设计入口。保留已完成的布局和布线，不重新设计已验收区域。
+- 如需在已绑定 PCB 时回读关联原理图，请用户打开同一 Board 的原理图页，核对页 UUID 后执行 `node tools/workspace.mjs netlist --document PAGE_UUID --out 新网表.json`。完成后用户点回目标 PCB，再核对现场。
+- 项目输出建议放在 `Projects/<名称>/`。文档示例路径可替换为工作区内对应资料路径。保留输入、版本与修改前快照，禁止覆盖工具源码、配置和原始资料。发现信息不足时记录缺测并继续可做的部分。
+
+### 案例、经验与发布
+
+`node tools/knowledge.mjs summary` 查看实际数据集。正常检索优先使用本机模块库，未安装本机库时自动加载公开脱敏模块库。加 `--public` 指定发布案例，加 `--demo` 查看合成示例。原理图 `sch-layout.mjs search` 与 `focus` 使用相同规则。重点核对模块、网络、封装和工艺条件，不将检索命中视为目标设计验收。
+
+本机经验可离线检索和复核。用户提供的工程、资料或记忆仅作参考。新资料在获准后建库。发布仅收录[清单](../tools/github-files.json)文件，使用 `npm run pack:github` 生成并验证压缩包，保留本机私库、工程、令牌与日志在本地。
+
+### 先判用途再脱敏
+
+从授权资料读取原始引脚与网络，先按器件、封装、脚表和周边连接匹配。匹配不足时用技术网名初筛，无法判断的留待核实。公开库只输出固定类别、公开案例编号、证据等级和数值统计。已确认 [TPS650864 引脚表](https://www.ti.com/lit/ds/symlink/tps650864.pdf#page=6)对应的六个开关网络定义，以及 [SN75DP159 引脚表](https://www.ti.com/lit/ds/symlink/sn75dp159.pdf#page=8)对应的十个供电定义。用途匹配不能说明面积或负载合格。
+
+```powershell
+node tools/knowledge.mjs summary --public
+node tools/knowledge.mjs search DDR3 --bga --grade Q1 --limit 3 --public
+node tools/knowledge.mjs profile '双片 DDR3 存储模块 · 焊盘扇出' --public
+node tools/pcb-copper.mjs cases --role switch --limit 2
+```
+
+| 等级 | 可用证据 | 使用条件 |
+|---|---|---|
+| Q0 | 未见带网走线 | 学习拓扑或试摆，不能学习实际走线路径 |
+| Q1 | 有带网走线 | 观察几何、层与出口，可能只有局部扇出 |
+| Q2 | 完工已核 | 须同版全板连通、网表与制造完整性证据 |
+| Q3 | 规则已核 | 在 Q2 上补齐对应工艺规则与 DRC 结果 |
+| Q4 | 样机已核 | 在 Q3 上补齐对应硬件版本与实测报告 |
+
+当前自动导入只签发 Q0、Q1。后三档留给有独立验收依据的后续案例，原板标签、覆盖率或自填通过不能提级。grade 针对案例证据，stage 区分摆位、有走线、有走线与铺铜定义。byLayer 给出实际层的方向、长度和用途统计。bgaPinCounts 是候选球阵脚数，gridInferred 表示按脚号推断的器件数。bgaNetViaEnds 统计相关网络上与线端同坐标的过孔点，不能当作已验证扇出。只读取当前模块的 profile，最多查看三个版本，跨版本按内容去重。
+
+## 原理图
+
+1. 读[出图](../.dsh/skills/schematic-drawing/SKILL.md)和[模板](../.dsh/skills/schematic-page/SKILL.md)。已打开目标原理图时，运行 `node tools/sch-page.mjs ensure --name P4`。STATUS 已登记时追加 `--uuid 原页UUID`，缺失或不一致时工具拒绝创建。返回 REUSE 就沿用该 UUID。只在新页确实缺失且属于任务范围时加 `--create`。之前已记录 UUID、突然缺页、同名、创建超时或 CHECK_NAME 时先核对清单并恢复原页，禁止重新创建。切页由用户操作。不得借临时图页、改名、复制、删文档或分批清图来重画。
+2. 在选择样本和第一次试排前留好标注。位号必显。阻值、容量、电感、晶振频率必须能从图面读取。IC 完整型号可放在同一分区的真实标题。不能仅靠 BOM、隐藏属性或普通说明代替。Name 绑定 Value 或 Manufacturer Part 时保留可见。库缺字段应核实并冻结真实属性。电容使用 C 类位号，已有位号调整先同步全页引用、网表、BOM 和 PCB。供应商编号等冗余字段按需要显示。
+3. 每个符号的 labels 填实际文字和外框。标题与显示值按真实字号量取。冲突先动标注锚点、旋转文字、错开支路，再局部调器件或扩展获准的分区。不得隐藏必要属性、缩小到不可读、整页清除。标题栏、标注、电气和可读性优先于覆盖率。示例数值只用于离线演练。
+4. 当前页选型与版式单独保存。多单元按画布实例的脚号、坐标匹配 Source 几何。无法唯一匹配时保持缺测，避免按整个封装误判。多页项目每页运行下列流程。最终 sch-gate 的 --intent 给同原理图完整逐脚意图，--parts 和 --layout 给当前页，--pages 只检查清单数。每页报告保留 UUID。逐页完成后复核全网表和最终 SVG。
+
+```powershell
+node tools/sch-export.mjs 模板.svg
+node tools/sch-layout.mjs plan 输入.json --template 模板.svg --intent 本页意图.json --parts 本页选型.json --out 方案.json --svg 预览.svg
+node tools/sch-layout.mjs capture --out 现场.json
+node tools/sch-layout.mjs parts 现场.json --parts 本页选型.json --layout 方案.json --partial
+node tools/sch-layout.mjs check 现场.json --layout 方案.json --intent 本页意图.json --parts 本页选型.json --svg 现场.svg
+node tools/sch-gate.mjs --layout 方案.json --intent 全图意图.json --parts 本页选型.json --pages 8
+```
+
+页数换成实际值。现场.svg 在保存、屏障、重开和同版采集后导出。每轮使用新的输出名。任何一页自动检查未通过，保留该页并查明原因，其他已通过页继续冻结。
+
+## 页面返工
+
+先读[原理图局部修复](../.dsh/skills/schematic-repair/SKILL.md)。冻结原页 UUID、框线、标题、其他器件和线组 ID。记录问题位号、目标、失败项和修复前后证据。仅标注问题先调文字。出现越框才检查标题栏和盒子模型。选型、浮脚、DRC、工具缺测各走自己的修复路径。单页工程可用 route-nets 的 --replace-id 预览单组，多页工程在原页按 ID 定点编辑。完成后用新快照复核。
+
+```powershell
+node tools/sch-layout.mjs repair 方案.json --snapshot 修改前.json --only C1,R2 --intent 本页意图.json --parts 本页选型.json --out 建议.json
+node tools/sch-page.mjs compare 修改前.json 修改后.json --only C1,R2 --wire 单个线组ID
+```
+
+只指定实际改动对象。比较用于移动已有器件、标注或修改单个同网线组。不得借它新增、替换元件或改变网表。SCOPE-ONLY 还要跑逐脚比对、门禁与图面复核。NO-CHANGE、同因无改善或回读缺测时停止同一写法，先做离线诊断，保留最近一次可用结果。--reflow 仅用于尚未落图的无锁新稿。用户明确要求重新设计时另存新方案并保留原件。
+
+## 布局前规划
+
+1. 先按[布局和叠层](#布局和叠层)确认实际板框、逐脚网络、板厂叠层和约束。导入和层数检查后、首次试排前读 [pcb-pouring](../.dsh/skills/pcb-pouring/SKILL.md)。将铜区决策写在同一份 `--stack`，禁止让多个副本分别控制布局与布线。
+2. 只查当前功能区。用 `cases` 看至多三个相关轮廓，需要时才用 `show` 看单条边界。查询无命中按器件手册、板厂能力与工程约束继续，记录缺少先例。禁止从网名猜额定电流，禁止因查不到案例清线或回退。
+3. `plan` 生成 DRAFT，保留已有字段，提示可用锚点和待决定网络。核对真实引脚用途，补齐 [铜区决策字段](pcb-copper.md#决策字段)。原草案的空值不能签核。下列命令在仓库根目录运行，文件名替换为项目内的实际路径。
+
+```powershell
+node tools/pcb-copper.mjs cases PMIC --limit 3
+node tools/pcb-copper.mjs rules --role power
+node tools/pcb-copper.mjs plan 导入.json --stack 叠层.json --out 铜区草案.json
+node tools/pcb-copper.mjs check 导入.json --stack 叠层.json --stage plan
+```
+
+4. 把核实的草案合回叠层决策后再执行最后一条。OK 后用 `node tools/pcb-plan.mjs place 输入.json --snapshot 导入.json --stack 叠层.json` 试排。先给关键开关回路、供电及热扩散、安静采样与连续参考面留空间，普通信号后排。对已有工程只复核受影响区域。草案、失败与缺测均允许离线分析，待解决项不得带入确认和写线。
+5. 试排后先按[可布通性](#布局可布通性)核对出口与分层，再执行 `pcb-quality.mjs --partial`，已包含 placement 检查。队列确认、survey 摘要、逐支路预检与局部门禁共用该决策。检查失败用 `node tools/pcb-copper.mjs why RESERVED` 按实际代码查一条修复路径。参数或布局有变化时更新快照和队列，保留原账本。
+
+## 布局和叠层
+
+- 读[布局](../.dsh/skills/pcb-placement/SKILL.md)。未指定的新板先评估双层，既有板用实测。铜层 ID 由设备回读，1、2 表示顶、底，不能把 ID 当作物理层序。双层可默认顶底 GND 覆铜。多层必须显式填 returnPath、逐内层 layerRoles 和 [physicalSpec 示例](../examples/pcb-local-stack.json)。多参考面另在 copperPlan 登记每层网络和锚点。
+- physicalSpec 从板厂叠层表取得。按顶到底排列 order、copperUm 和介质列表 dielectricMm。板厚 totalMm 与公差 toleranceMm、foilToleranceUm、dielectricToleranceMm 须与板厂定义一致，记录 evidence。核对是否含阻焊。不得把编辑器缺省值抄为目标。双层若有板厚或铜厚要求也填写该表。
+- 多层、密集器件和关键电源需 quality.modules.links。按[质量字段](pcb-quality.md)登记实测脚对。手册上限不可用 measureOnly 覆盖。layoutReview.powerEvidence 记录输入去耦、自举、SW、FB、基准和回流依据。BGA、CSP、LGA 及至少 64 焊盘的 U/IC 自动列为密集器件，其他需专项检查的位号填入 layoutReview.denseRefs 数组。layoutReview.escapeEvidence 记录密集器件的出口及回流孔。数据组另填 layoutReview.orientationEvidence、highSpeed.groups。网名特殊或主控不明确时用 layoutReview.dataNets 和 source 指定位号。比较 orientation 的距离、交叉数与其他约束，仅供几何取舍。
+- 先核对全部机械约束、装配、丝印和禁孔，缺测不能作为通过。以电源关键脚与主控出口为锚点，先比较主控朝向、存储器顺序、时钟和端接，再排普通外围。输入旁路、自举电容保持局部紧凑，SW 预留短路径，反馈远离开关节点，EN、指示和低速控制后排。普通器件的增距要求不能直接套用到关键回路。
+- 布局确认前冻结 stack.widths、时序、回流、铜区与依据。换料、布局、工艺或决策变动后重核受影响项并更新进度队列，保留历史。确认后首份 survey 读取通过质量检查的 --assembly 快照。
+
+## 布局可布通性
+
+普通双层板且无球阵、差分及多负载主干、未启用 routingPlan 时沿用简明流程。多层、球阵或差分板使用[分层规划工具](pcb-routing-plan.md)。在试摆快照上先 plan，再核实候选并合入同一份叠层决策。差分及多负载先用 joint，共用临时通道。每个其余关键组和有待布数据的字节组至少 probe 一条实际飞线。若只有普通信号待布，先试最拥塞的一条。保留同一账本，禁止用多个脚本重试。
+
+```powershell
+node tools/pcb-work.mjs plan 布局.json --stack 叠层.json --out 分层草案.json
+node tools/pcb-work.mjs escape 布局.json --stack 叠层.json --out 出口.json
+# 差分及多负载执行下一条，未涉及则省略。仅剩其他待试算组才执行 probe
+node tools/pcb-work.mjs joint 布局.json --stack 叠层.json --input 联合参数.json --state 项目.route-state.json --out 联合结果.json
+node tools/pcb-work.mjs probe 布局.json --stack 叠层.json --input 代表分支.json --state 项目.route-state.json
+node tools/pcb-work.mjs ready 布局.json --stack 叠层.json --state 项目.route-state.json --out 试算复核.json
+```
+
+第一条只生成草案，执行第二条前补齐组别、允许层、参考、孔和预算。若已有正式规划，直接复核。找不到简单出口时，差分及多负载用 joint 验证涉及的焊盘，普通网络用 probe。无解仅表示当前局部候选受阻，调整出口、通道或局部摆位，保留其他组。ready 通过后运行装配与铜区检查，展示整板和局部，等待用户确认。确认队列带同一 --state。只在确认后创建正式 survey。分层建议、扇出和试算都不会改板。
+
+## 布线
+
+重新读[通道](../.dsh/skills/pcb-route-planning/SKILL.md)、[布线](../.dsh/skills/pcb-routing/SKILL.md)和涉及的[高速组](../.dsh/skills/pcb-high-speed/SKILL.md)。双层优先同层直达。多层先分配可用信号层、参考和回流，先留 BGA 出口、字节组和差分通道，再在允许的集合中试算。不得固定顶层，也不为满足层数指标强制换层。板厂参数、开窗与禁孔由本工程提供。
+
+```powershell
+node tools/pcb-plan.mjs stack 叠层.json --snapshot 布局.json --partial
+node tools/pcb-quality.mjs 布局.json --stack 叠层.json --partial --state 项目.route-state.json
+node tools/pcb-work.mjs survey 布局.json --stack 叠层.json --state 项目.route-state.json --out 通道.json
+# 有联合队列选 next，其余网络才选 branch。下列两条每次只执行一条
+node tools/pcb-work.mjs next 布局.json --stack 叠层.json --state 项目.route-state.json --out 候选.json
+node tools/pcb-work.mjs branch 布局.json --stack 叠层.json --input 分支.json --state 项目.route-state.json --out 候选.json
+node tools/pcb-commit.mjs 布局.json --stack 叠层.json --state 项目.route-state.json --input 候选.json
+node tools/pcb-work.mjs stats --state 项目.route-state.json
+```
+
+1. 普通双层板在首次 survey 之前没有账本，可从上方质量命令去掉 --state。survey 无 --state 只诊断。正式试算与重试共用同一份账本。每轮只选一个分支。坐标和宽度单位为 mil。跨层须有 viaKeepouts、孔径、外径和回流方案。只允许使用经验证的信号层。旧 route、batch 仅作外层离线比较。
+2. SEARCH 且 attempts 大于零才算一次新试算。CACHE、BUDGET-STOP、复跑检查和改文档均不能报告为重试。记录 stats 增量、网名、触发原因和实际改变。顶层受阻先看附近的占道线、关键脚和禁布包络。按 untriedLayers 核对本轮尚未尝试的信号层、参考面与可用出口。局部失败不能推断整板不可布。三次同因失败或耗尽预算就改真实出口或局部布局。按[局部变更](../.dsh/skills/design-change-control/SKILL.md)比较前后快照，禁止清板、重置账本或改写脚本绕过。
+3. PREVIEW、PRECHECK-ONLY 都不写板。手工路径也要单支路检查。经确认且核对机械边界、阻抗、回流、禁孔、线宽、成组耦合和本次范围后，给 pcb-commit 追加 `--apply --out 新快照.json` 提交一条已核验分支。首件后每批不超过五件，逐批回读。失败先读部分变更。禁止直接脚本写线和下孔，桥接不接受内置自动布线或路由导入。工具不能隔离任意外部代码。
+4. 新快照重新 survey，沿用账本。布局和决策未变可复用装配基线。工具核实写入、保存和回读后才沿用先前的布局试算证据。外部变更铜图元后按当前飞线重核。布局试算不能代替新增走线和过孔的现场检查。运行 `node tools/pcb-gate.mjs --partial --stack 叠层.json --state 项目.route-state.json`，完成后保存重开，去掉 --partial 复核。部分检查不豁免间距和角度。区分 DRC 分组、违规明细、实际飞线和未通网络数。平面与孔冲突按层和通孔对象定位。
+5. [局部比较和高速字段](release-2.5.md)沿用。铜区按[本版复核](#铜区验收)。叠层缺测时 audit 仍报告可测的几何和间距，禁止进入试算和写板。逐层验证平面、载流铜、热节点及独立采样。检查同版 Gerber、装配、网表与规则后再进入[交付](../.dsh/skills/release/SKILL.md)。
+
+## 铜区验收
+
+先查每条剩余飞线的归属。按计划落实局部供电、散热及参考区，重算铜区，核实际优先级、热连接及避让。保存重开后采集同一版制造文件。任何涉及层、规则、板框、器件、线孔或铜区的改动都会使旧证据失效。
+
+```powershell
+node tools/pcb-snapshot.mjs 重算.json --assembly --stack 叠层.json
+node tools/pcb-copper.mjs check 重算.json --stack 叠层.json --stage final --out 铜区复核.json
+node tools/pcb-gate.mjs --stack 叠层.json --state 项目.route-state.json
+```
+
+`pcb-work.mjs audit`、完整 `pcb-quality` 与现场完整门禁已集成终检。同一快照直接看 gate 或 audit 中的 copper 即可，无须重复跑专项。单独 check 用于排障。单项 OK 仍需全板网表、DRC、打样与工艺审查。状态记录按网络、层、失败码、实测与目标、局部修正及 Gerber 摘要填写。查看[方法与边界](pcb-copper.md#制造证据)。
+
+## 升级与发布
+
+保留原工程、现有页和已有账本。沿用 2.9 叠层、铜区和 routingPlan，差分与多负载板补齐脚位、拓扑、间距和预算，重新采集布局、复核受影响组。增加资料后依次运行 `python -B -X utf8 tools/learn.py`、`python -B -X utf8 tools/export_public_library.py --install`、`node tools/build-copper.mjs --install`。检查脱敏结果再运行 `npm run pack:github`。公开包解压后直接检索，不需要本机库。

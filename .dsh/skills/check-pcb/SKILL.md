@@ -5,9 +5,19 @@ description: 对已有 PCB 逐项核查并给出是否可以打样的结论。
 
 # PCB 打样前审查
 
-按[执行步骤](../eda-execution/SKILL.md)取得新快照，运行 `node tools/pcb-audit.mjs <快照.json>` 补查重复段、回路、过孔和填充记录。候选项逐项解释，几何近似的局限见[工具说明](../../../docs/pcb-tools.md)。
+使用 pcb-work report 汇总最新完整飞线。逐负载核对 CK、DDR 数据支路、差分参考层、成对孔和字节跨度。对比已规划铜区和重算后的实际网络，保存成功不能代替整网连接。
 
-先运行 `node tools/pcb-gate.mjs --stack 层数决策.json --out 现场门禁.json` 和 `node tools/eda-selfcheck.mjs --stack 层数决策.json`，核对 stack.counts、active、physical、usage、reference 和 pending。零飞线与零 DRC 仍须核验用层与参考连续性。核对 [2.3 装配证据](../../../docs/pcb-quality.md)，模型表面、位号、丝印外框、阻焊开窗、钻孔及锡膏分别记录。封装自带孔核实工艺后才关闭。再对下面十二类记录适用性、测量和依据。
+核对[铜区终检](../../../docs/release-4.1.md#铜区验收)。确认有效锚点、无锚区、面积、保宽与参考投影，人工复核优先级、载流、散热、孔跨层、采样和工艺。旧快照或缺测不能签核。
+
+以现场闭环、分层回流、工艺和制造数据分别出结论。DRC 组数、明细、飞线分开列。核对 planeSpacing 的层与孔位，缺装配配准或脚对不放行。
+
+用 [离线复查字段](../../../docs/release-2.5.md)核对角点分层分类、明细与 DRC 分组差异、各接收端长度和分层铜区。离线结果不能代替现场门禁。
+
+按[执行步骤](../eda-execution/SKILL.md)取得新快照，运行 `node tools/pcb-audit.mjs <快照.json> --stack 层数决策.json` 补查重复段、回路、过孔和填充记录。候选项逐项解释，几何近似的局限见[工具说明](../../../docs/pcb-tools.md)。
+
+先运行 `node tools/pcb-gate.mjs --stack 层数决策.json --state 项目.route-state.json --out 现场门禁.json` 和 `node tools/eda-selfcheck.mjs --stack 层数决策.json`，核对 stack.counts、active、physical、usage、reference 和 pending。零飞线与零 DRC 仍须核验用层与参考连续性。核对 [装配证据](../../../docs/pcb-quality.md)，模型表面、位号、丝印外框、阻焊开窗、钻孔及锡膏分别记录。封装自带孔核实工艺后才关闭。再对下面十二类记录适用性、测量和依据。
+
+检查 deviceChecks、approvalPending 和 detours。从真实网名复述警告，不从印象猜归因。核对旁路器件两端和容量，分清手册要求与项目限值。查看 assembly.pasteVias，原封装孔也要复核锡膏。按[独立确认流程](../../../docs/release-2.4.md)核对记录，模型不得批准或设置审批环境。
 
 | 类别 | 审查内容 |
 |---|---|

@@ -1,29 +1,31 @@
 #!/usr/bin/env node
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import {readFileSync, writeFileSync, inputPath, outputPath} from '../lib/workspace.mjs';
+import {selectLibrary} from './module-library.mjs';
+import {existsSync, mkdirSync} from 'node:fs';
 import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
 import { connect, runMain } from '../lib/eda.mjs';
+import {withTitle,verifyPage} from '../lib/sch-page.mjs';
 import { capture } from '../lib/sch-capture.mjs';
 import { auditSheet, frameIssues } from '../lib/sch-visual.mjs';
 import {canvasWires,checkSvg} from '../lib/sch-wire-check.mjs';
 import { auditFlow } from '../lib/sch-flow.mjs';
+import {displayAudit,sheetDisplay} from '../lib/sch-display.mjs';
 import { checkSelection } from '../lib/sch-selection.mjs';
 import { readIntent } from './sch-net-verify.mjs';
 import { preflight, checkLayout, expectedLayout, fromSnapshot, planLayout, svgPreview } from '../lib/sch-layout.mjs';
 
-const privateRoot=new URL('../.dsh/knowledge/local/',import.meta.url);
-const demoRoot=new URL('../.dsh/knowledge/demo/',import.meta.url);
-const root=existsSync(new URL('index.json',privateRoot))?privateRoot:demoRoot;
+const root=selectLibrary().folder;
 const read=file=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''));
 const lower=s=>String(s).trim().toLowerCase();
 const write=(name,content)=>{
-  mkdirSync(dirname(name),{recursive:true});
+  mkdirSync(dirname(outputPath(name)),{recursive:true});
   writeFileSync(name,content,{flag:'wx'});
 };
 const save=(name,data)=>write(name,JSON.stringify(data,null,2)+'\n');
 function index(folder=root){
   const f=new URL('index.json',folder);
-  const rows=existsSync(f)&&read(f).schematics;
+  const rows=existsSync(inputPath(f))&&read(f).schematics;
   if(!rows)throw Error('请先运行 python -X utf8 tools/learn.py');
   return rows;
 }
@@ -89,9 +91,9 @@ export function draft(sheet){
 runMain(import.meta.url,async()=>{
   if(process.argv.includes('--help')||process.argv.length===2){
     console.log(`node tools/sch-layout.mjs
-  search <模块或型号> [--limit 3] [--demo]
+  search <模块或型号> [--limit 3] [--demo | --public]
   focus <版式全名或编号> [来源位号] [--limit 8]
-  plan <输入.json> --out <方案.json> [--intent <意图.json>] [--svg <预览.svg>] [--reflow]
+  plan <输入.json> [--template 当前页.svg] [--parts 选型.json] --out <方案.json> [--intent <意图.json>] [--svg <预览.svg>] [--reflow]
   check <方案或现场.json> [--layout <目标方案.json>] [--svg <现场导出.svg>] [--intent <意图.json>] [--parts <选型.json>] [--out <诊断.json>]
   parts <现场.json> --parts <选型.json> [--partial]
   score <方案.json> [--limit 3]
@@ -102,17 +104,17 @@ runMain(import.meta.url,async()=>{
   }
   const {positionals:[mode,arg,ref],values:v}=parseArgs({allowPositionals:true,options:{
     limit:{type:'string'},out:{type:'string'},svg:{type:'string'},only:{type:'string'},draft:{type:'string'},
-    intent:{type:'string'},parts:{type:'string'},partial:{type:'boolean'},
-    layout:{type:'string'},snapshot:{type:'string'},reflow:{type:'boolean'},demo:{type:'boolean'}}});
-  if(v.intent&&!['plan','check','repair','score'].includes(mode)||v.parts&&!['check','parts'].includes(mode)||
-    v.partial&&mode!=='parts'||v.reflow&&mode!=='plan'||v.layout&&mode!=='check'||v.snapshot&&mode!=='repair')
+    template:{type:'string'},intent:{type:'string'},parts:{type:'string'},partial:{type:'boolean'},
+    layout:{type:'string'},snapshot:{type:'string'},reflow:{type:'boolean'},demo:{type:'boolean'},public:{type:'boolean'}}});
+  if(v.intent&&!['plan','check','repair','score'].includes(mode)||v.parts&&!['plan','repair','score','check','parts'].includes(mode)||
+    v.partial&&mode!=='parts'||v.reflow&&mode!=='plan'||v.layout&&!['check','parts'].includes(mode)||v.snapshot&&mode!=='repair')
     throw Error('参数与操作不匹配，参见 --help');
   const limit=Number(v.limit??(mode==='search'?3:8));
   if(!Number.isInteger(limit)||limit<1||limit>50)throw Error('limit 范围 1..50');
   const print=x=>console.log(JSON.stringify(x,null,2));
-  const folder=v.demo?demoRoot:root;
+  const {folder,dataset,synthetic}=selectLibrary(v);
   if(mode==='search'){
-    print({dataset:folder===demoRoot?'公开合成示例':'本机模块库',synthetic:folder===demoRoot,
+    print({dataset,synthetic,
       ...searchLayouts(arg,limit,index(folder))});return 0;
   }
   if(mode==='focus'){print(focus(lookup(arg,folder),ref,limit));return 0}
@@ -130,6 +132,9 @@ runMain(import.meta.url,async()=>{
     const sheet=read(arg);
     if(!sheet.target||!sheet.parts?.length)throw Error('缺少采集目标或器件');
     const result=checkSelection(sheet.parts,read(v.parts),{partial:v.partial});
+    const display=sheetDisplay(sheet,read(v.parts),v.layout?expectedLayout(read(v.layout)):undefined);
+    result.issues.push(...display.issues);
+    result.missing.push(...display.missing);
     print({target:sheet.target,partial:!!v.partial,...result});
     return result.issues.length?1:result.missing.length?2:0;
   }
@@ -137,13 +142,20 @@ runMain(import.meta.url,async()=>{
   const input=read(arg);
   const intent=v.intent?readIntent(v.intent):undefined;
   let data=input.plan??input;
+  if(mode==='plan'&&v.template&&!v.parts)throw Error('现场试排须提供 --parts 预留位号和实值');
+  if(v.template){
+    if(mode!=='plan')throw Error('--template 限初次试排');
+    data=withTitle(data,readFileSync(v.template,'utf8'));
+  }
   if(!['check','score'].includes(mode)&&!v.out)throw Error('请用 --out 指定新的方案文件');
   if(mode==='check'&&input.target){
     const plan=v.layout?expectedLayout(read(v.layout)):undefined;
     if(!input.wireFormat)input.wires=canvasWires(input.wires);
     const report=auditSheet(input,plan);
     if(v.svg){
-      report.svg=checkSvg(input.wires,readFileSync(v.svg,'utf8'));
+      const svg=readFileSync(v.svg,'utf8');
+      report.svg=checkSvg(input.wires,svg);
+      try{report.page=verifyPage(input,plan,svg)}catch(e){report.missing.push(e.message)}
       if(!report.svg.ok)report.missing.push('SVG 与回读线段分组或坐标不符，重新采集并确认格式');
     }
     if(intent)report.flow=auditFlow(input,plan,intent);
@@ -153,19 +165,24 @@ runMain(import.meta.url,async()=>{
     const issues=[...report.zoneIssues,...keys.flatMap(k=>report[k].map(detail=>({code:k,detail})))];
     const drawing=report.wireDrawing;
     for(const k of ['overprints','retraced'])for(const detail of drawing[k])issues.push({code:k,detail});
-    for(const extra of [report.flow,report.selection])if(extra){
+    report.display=sheetDisplay(input,v.parts?read(v.parts):undefined,plan);
+    for(const extra of [report.flow,report.selection,report.display])if(extra){
       report.missing.push(...extra.missing);
       issues.push(...extra.issues.map(item=>({code:item.code??'选型属性不一致',...item})));
     }
     if(report.boxCount&&!report.titleCount)issues.push({code:'缺少分区标题'});
     const verdict=report.missing.length?'INCOMPLETE':issues.length?'FAIL':intent?'SIGNAL-GEOMETRY-PASS':'GEOMETRY-PASS';
     if(v.out)save(v.out,{...report,verdict,target:input.target,sessionId:input.sessionId,server:input.server,captured:input.captured,issues});
-    print({source:'capture',verdict,svg:report.svg,wireDrawing:{groups:drawing.groups,overprints:drawing.overprints.length,
+    print({source:'capture',verdict,page:report.page,svg:report.svg,wireDrawing:{groups:drawing.groups,overprints:drawing.overprints.length,
       retraced:drawing.retraced.length,detours:drawing.detours.length,pinContacts:drawing.pinContacts.length},count:issues.length,issues:issues.slice(0,limit),missing:report.missing.slice(0,limit),flow:report.flow?.blocks,warnings:report.flow?.warnings.slice(0,limit),estimated:report.estimatedNetLabels.length});
     return report.missing.length?2:issues.length?1:0;
   }
   if(mode==='check'&&v.svg)throw Error('check --svg 需要现场快照');
-  if(v.parts)throw Error('--parts 需要现场快照');
+  if(v.parts&&!v.snapshot){
+    const titles=new Map(data.blocks.flatMap(b=>b.parts.map(p=>[p.id??p.ref,b.name])));
+    const d=displayAudit(data.blocks.flatMap(b=>b.parts),read(v.parts),titles);
+    if(d.issues.length||d.missing.length){print({verdict:'DISPLAY-BLOCKED',...d});return d.issues.length?1:2}
+  }
   if(v.layout)throw Error('--layout 需搭配现场快照使用');
   if(data.origin?.missing?.length)throw Error('可见属性缺测，需补测后再试排');
   if(mode==='check'||mode==='score'){
@@ -186,9 +203,14 @@ runMain(import.meta.url,async()=>{
   let snapshot,frames;
   if(v.snapshot){
     snapshot=read(v.snapshot);
+    if(v.parts){
+      const d=sheetDisplay(snapshot,read(v.parts),data);
+      if(d.issues.length||d.missing.length){print({verdict:'DISPLAY-BLOCKED',...d});return d.issues.length?1:2}
+    }
     const actual=fromSnapshot(data,snapshot,frameIssues(snapshot.lines,[],[]).boxes);
     data=actual.measured;frames=actual.frames;
   }
+  if(v.reflow&&data.origin?.target)throw Error('已绘页面保留框和 UUID，使用 repair --only');
   if(v.reflow){
     if(data.blocks.some(b=>b.locked||b.parts.some(p=>p.locked)))throw Error('有锁定内容，不能整页重分区');
     for(const b of data.blocks)delete b.box;
@@ -209,7 +231,7 @@ runMain(import.meta.url,async()=>{
   if(data.origin?.wires)result.warnings.push('旧页已有导线，移动相关元件后需重新读取引脚并规划受影响连线');
   save(v.out,result);
   if(v.svg)write(v.svg,svgPreview(result.plan,result.routing));
-  print({ok:result.ok,mode:'offline',out:v.out,svg:v.svg,candidates:result.scores.length,cost:result.cost,
+  print({ok:result.ok,framePercent:result.metrics.framePercent,mode:'offline',out:v.out,svg:v.svg,candidates:result.scores.length,cost:result.cost,
     moves:result.moves.length,signalGroups:result.routing?.groups.length,modules:result.metrics.modules,frames:result.frames,requiresReadback:!!result.requiresReadback,
     remaining:result.issues.length,issues:result.issues.slice(0,limit),warnings:result.warnings.slice(0,limit)});
   return result.ok?0:1;
