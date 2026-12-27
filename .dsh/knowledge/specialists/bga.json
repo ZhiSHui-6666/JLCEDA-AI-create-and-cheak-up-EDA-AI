@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "domain": "bga",
+  "cases": [
+    {"id":"ddr-power-8-01","module":"ddr-power","layers":8,"tech":"hdi","grade":"Q1","stats":{"packages":3,"balls":680,"shortDirect":125,"ground":45,"supply":21}},
+    {"id":"ddr3-dual-10-02","module":"ddr3-dual","layers":10,"tech":"through","grade":"Q1","stats":{"packages":4,"balls":745,"shortDirect":4,"ground":2,"supply":1}},
+    {"id":"ddr3-dual-6-01","module":"ddr3-dual","layers":6,"tech":"through","grade":"Q1","stats":{"packages":3,"balls":448,"shortDirect":128,"ground":17,"supply":23}},
+    {"id":"ddr3-dual-8-01","module":"ddr3-dual","layers":8,"tech":"through","grade":"Q1","stats":{"packages":3,"balls":623,"shortDirect":420,"ground":105,"supply":80}},
+    {"id":"ddr3-single-8-01","module":"ddr3-single","layers":8,"tech":"through","grade":"Q1","stats":{"packages":3,"balls":732,"shortDirect":4,"ground":2,"supply":1}},
+    {"id":"lpddr-10-01","module":"lpddr","layers":10,"tech":"hdi","grade":"Q1","stats":{"packages":3,"balls":547,"shortDirect":4,"ground":2,"supply":2}},
+    {"id":"pcie-4-01","module":"pcie","layers":4,"tech":"through","grade":"Q1","stats":{"packages":1,"balls":191,"shortDirect":1,"ground":1,"supply":0}},
+    {"id":"rdimm-test-12-01","module":"rdimm-test","layers":12,"tech":"hdi","grade":"Q1","stats":{"packages":2,"balls":700,"shortDirect":107,"ground":20,"supply":18}},
+    {"id":"video-10-01","module":"video","layers":10,"tech":"through","grade":"Q1","stats":{"packages":2,"balls":550,"shortDirect":67,"ground":4,"supply":16}}
+  ]
+}

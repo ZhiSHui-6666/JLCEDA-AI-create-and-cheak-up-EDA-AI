@@ -1,10 +1,10 @@
 # PCB 局部工作流
 
-[4.1 执行顺序](release-4.1.md)统一阶段入口和回读证据。建板核层后、试排前执行[铺铜规划](pcb-copper.md)，布线保留专用区，终检核对制造文件。
+[4.3 执行顺序](release-4.4.md)统一阶段入口和回读证据。建板核层后、试排前执行[铺铜规划](pcb-copper.md)，布线保留专用区，终检核对制造文件。
 
 2.4 操作详见[器件约束与批量试算](release-2.4.md)。双层同网多个端点仅作离线比较时可使用 `node tools/pcb-plan.mjs batch examples/pcb-batch.json`。单端点 route 和 batch 均可提供 maxVias。现场换料、改脚或变更决策后需复核受影响的布局与队列。
 
-从仓库根目录运行 Node.js 20 以上。以下为示例路径，实际文件放在目标项目的 `_artifacts`。离线脚本不会向画板写入。快照、现场门禁、自查和显式提交连接当前 CLI。写板仅用 [pcb-commit 单分支步骤](release-4.1.md#布线)。真实操作遵守[会话和保存约定](cli.md)。
+从仓库根目录运行 Node.js 20 以上。以下为示例路径，实际文件放在目标项目的 `_artifacts`。离线脚本不会向画板写入。快照、现场门禁、自查和显式提交连接当前 CLI。写板仅用 [pcb-commit 单分支步骤](release-4.4.md#布线)。真实操作遵守[会话和保存约定](cli.md)。
 
 布局确认、局部布线和整板验收均执行[装配与布线检查](pcb-quality.md)。普通快照仅供定位。完整快照需要 Python 3.10 以上版本执行后续分析。
 
@@ -27,7 +27,7 @@ node tools/pcb-gate.mjs --stack 层数决策.json --state 项目.route-state.jso
 
 | 回读项 | 停止条件或后续操作 |
 |---|---|
-| counts | planned、editor、enabled、physical、rules 任意冲突即阻断。未知或读取失败标缺测。自定义规则名不能推断时，填匹配现场的 ruleName、ruleLayers 和 ruleEvidence。核对板厂规则原文，名称只能提供线索。 |
+| counts | planned、editor、enabled、physical、rules 任意冲突即阻断。未知或读取失败标缺测。自定义规则按[初始目标](release-4.4.md#目标层数与设置)登记同层板厂配置并回读内容。核对板厂规则原文，名称只能提供线索。 |
 | active、physical | 启用的信号层和内电层包含隐藏层，按 ID 与物理铜层比对。另查实际顺序、介质和板厚。多层焊盘不增加铜层数量。 |
 | used、usage | 实际图元只能用合法且启用的铜层，空闲层可以没有走线。多层板逐层填写 layerRoles，例如 `{"15":"reference","16":"signal"}`。内电层和指定参考面禁止布信号线。底层直线长度占比过低仅提示复核。 |
 | projection | 将内层直线假设投影到底层，计数异层异网严格交叉。未计端点、重合、圆弧或净距，结果仅供评估返工，禁止据此直接删除内层或平移走线。 |
@@ -58,7 +58,7 @@ node tools/pcb-audit.mjs before.json --net GND --stack 层数决策.json
 
 ## 规划预览
 
-4.1 多层和球阵布局确认前先按[分层规划](pcb-routing-plan.md)执行 plan、[本地引擎](route-engine.md) solve，最后执行 ready。确认后用 [pcb-work.mjs](release-4.1.md) 做 survey、branch、compare 和 audit。内层候选必须同时核对实际叠层与信号用途。下述旧工具保留给外层局部试算。
+4.3 多层和球阵布局确认前先按[分层规划](pcb-routing-plan.md)执行 plan、[本地引擎](route-engine.md) solve，最后执行 ready。确认后用 [pcb-work.mjs](release-4.4.md) 做 survey、branch、compare 和 audit。内层候选必须同时核对实际叠层与信号用途。下述旧工具保留给外层局部试算。
 
 ```powershell
 node tools/pcb-plan.mjs place examples/pcb-place.json
@@ -81,6 +81,6 @@ node tools/pcb-progress.mjs board.progress.json before.json block "待查局部�
 node tools/pcb-progress.mjs board.progress.json after.json done "本组回读和局部检查证据" PA9 --stack 层数决策.json --state 项目.route-state.json
 ```
 
-仅在真实确认后运行 confirm，按项目明确的优先级传入本轮网络清单。confirm 会重建待办，记录 --stack 决策摘要并保留历史。done 要求同一文档、布局签名和决策内容未变、飞线分页完整且当前网没有剩余飞线。旧队列缺少摘要、决策发生变化或状态为 stale 时，先复核变更，再按确认记录重建队列。实际完成项要另核。项目快照没有覆盖所有机械条件，恢复时仍查 STATUS、实际布线和规则。
+任务含布线且已过技术检查时记录原要求和实测依据并运行 confirm，用户明确要求先展示时等待其决定，按项目明确的优先级传入本轮网络清单。confirm 会重建待办，记录 --stack 决策摘要并保留历史。done 要求同一文档、布局签名和决策内容未变、飞线分页完整且当前网没有剩余飞线。旧队列缺少摘要、决策发生变化或状态为 stale 时，先复核变更，再按确认记录重建队列。实际完成项要另核。项目快照没有覆盖所有机械条件，恢复时仍查 STATUS、实际布线和规则。
 
 布线中用 `node tools/pcb-gate.mjs --partial --stack 层数决策.json --state 项目.route-state.json`。完整检查用 `node tools/pcb-gate.mjs --stack 层数决策.json --state 项目.route-state.json` 和 `node tools/eda-selfcheck.mjs --stack 层数决策.json`。工程线宽统一写入 stack.widths，另传 --widths 必须完全一致。详细 DRC 未完成或飞线缺测均不通过。局部几何通过不代表飞线清零。完成真实铜区检查、重算、保存、重开、网表回读和人工审查后，才能给相应阶段结论。

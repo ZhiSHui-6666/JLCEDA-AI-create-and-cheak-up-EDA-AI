@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-import {readFileSync, writeFileSync, outputPath} from '../lib/workspace.mjs';
+import {readFileSync, writeFileSync, workspace, prepareOutput} from '../lib/workspace.mjs';
 import {parseArgs} from 'node:util';
 import {isDeepStrictEqual as equal} from 'node:util';
 import {connect,runMain} from '../lib/eda.mjs';
-import {pageCode} from '../lib/controlled.mjs';
+import {managePages} from '../lib/pages.mjs';
+import {focusBound} from './workspace.mjs';
 
 export function checkPage(before,after,{only=[],wire}={}){
   const issues=[],changed=[];
@@ -46,20 +47,17 @@ export function checkPage(before,after,{only=[],wire}={}){
 }
 runMain(import.meta.url,async()=>{
   const {values:v,positionals:[mode,old,now]}=parseArgs({allowPositionals:true,options:{
-    name:{type:'string'},uuid:{type:'string'},create:{type:'boolean'},only:{type:'string'},wire:{type:'string'},out:{type:'string'}}});
+    names:{type:'string'},stay:{type:'boolean'},name:{type:'string'},uuid:{type:'string'},create:{type:'boolean'},only:{type:'string'},wire:{type:'string'},out:{type:'string'}}});
   const read=p=>JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,''));
-  if(v.out)outputPath(v.out);
+  if(v.out)prepareOutput(v.out,{exclusive:true});
   let r;
   if(mode==='compare'&&old&&now&&!v.create)
     r=checkPage(read(old),read(now),{only:v.only?.split(','),wire:v.wire});
-  else if(mode==='ensure'&&v.name?.trim()){
-    const cli=await connect(),target=await cli.requireDocument('schematic');
-    await cli.waitConsistent();
-    r=await cli.exec(pageCode,60000,{...target,name:v.name.trim(),uuid:v.uuid,create:!!v.create});
-    if(!r?.status)throw Error('页面回读缺测，先检查清单，禁止重复创建');
-    if(v.create)await cli.waitConsistent();
-  }else throw Error('用法 sch-page.mjs ensure --name 页名 [--uuid 已登记UUID] [--create] 或 compare 原始.json 现场.json [--only R1,C1] [--wire ID]');
+  else if(['list','rename','batch','ensure'].includes(mode)&&!old){
+    const cli=await connect();
+    r=await managePages(cli,workspace,focusBound,mode,v);
+  }else throw Error('用法 sch-page.mjs list | ensure --name 页名 [--uuid 已登记UUID] [--create] [--stay] | batch --names P2,P3 [--create] | rename --uuid 页UUID --name 新页名 | compare 原始.json 现场.json');
   if(v.out)writeFileSync(v.out,JSON.stringify(r,null,2),{flag:'wx'});
   console.log(JSON.stringify(r,null,2));
-  return r.status==='BLOCKED'?1:['NO-CHANGE','CHECK_NAME'].includes(r.status)?2:0;
+  return r.focusIssue||r.status==='PENDING'?2:r.status==='BLOCKED'?1:['NO-CHANGE','CHECK_NAME'].includes(r.status)?2:0;
 });

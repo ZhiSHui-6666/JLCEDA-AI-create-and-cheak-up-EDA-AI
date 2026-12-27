@@ -73,12 +73,14 @@ export function search(index, query, opts={}) {
     })}))};
 }
 
-function execute() {
+async function execute() {
   const {positionals:[cmd='summary',id,key],values} = parseArgs({allowPositionals:true,options:{
-    grade:{type:'string'},bga:{type:'boolean'},limit:{type:'string'}, offset:{type:'string'}, routed:{type:'boolean'},layers:{type:'string'},demo:{type:'boolean'},public:{type:'boolean'}}});
+    module:{type:'string'},tech:{type:'string'},id:{type:'string'},grade:{type:'string'},bga:{type:'boolean'},limit:{type:'string'}, offset:{type:'string'}, routed:{type:'boolean'},layers:{type:'string'},demo:{type:'boolean'},public:{type:'boolean'}}});
   const limit=Number(values.limit??5), offset=Number(values.offset??0), layers=Number(values.layers??0);
   if(!Number.isInteger(limit)||limit<1||limit>50||!Number.isInteger(offset)||offset<0||
     !Number.isInteger(layers)||layers<0) throw Error('limit 1..50，offset 和 layers 为非负整数');
+  if(cmd==='specialists')return (await import('../lib/router-library.mjs')).library({domain:id,module:values.module,id:values.id,tech:values.tech,grade:values.grade,
+    layers:values.layers===undefined?undefined:layers,limit:values.limit===undefined?3:limit});
   if(!existsSync(inputPath(new URL('index.json',folder))))throw Error('当前资料集缺少索引');
   const db = read('local/index.json');
   const get = name=>{
@@ -142,7 +144,7 @@ function execute() {
       byDesignator:Object.fromEntries(Object.entries({added,removed,changed,moved}).map(([k,v])=>[k,{count:v.length,examples:v.slice(0,limit)}])),
       caution:'原坐标系按位号比较，核对原点、器件和网络后再复用。'};
   }
-  throw Error('使用 summary | search | profile | show | near | net | compare | docs | page');
+  throw Error('使用 summary | specialists | search | profile | show | near | net | compare | docs | page');
 }
 
-runMain(import.meta.url,async()=>{ console.log(JSON.stringify(execute(),null,2)); return 0; });
+runMain(import.meta.url,async()=>{ console.log(JSON.stringify(await execute(),null,2)); return 0; });

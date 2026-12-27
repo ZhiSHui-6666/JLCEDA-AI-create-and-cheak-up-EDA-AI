@@ -1,12 +1,16 @@
-# 本地布线引擎 4.1
+# 本地布线引擎 4.3
 
-面向 DSH V4.1 Flash 和其他能调用 Node.js 20+ 的客户端。使用整套发布目录，无需安装 npm 依赖、训练模型、连接 EDA 或启动服务。引擎读取本轮板快照、分层决策和账本，只给出诊断或候选。现场操作按[执行步骤](release-4.1.md#布线)交给现有桥接。
+[专项库](specialists.md)与引擎共用离线接口。执行 node tools/route-engine.mjs library 查看目录。analyze 和 solve 返回 library 摘要。guide 中可传 {"library":{"module":"ddr3-dual"}} 精选模块，或 {"library":false} 关闭建议。已有报告可直接复用。
+
+面向 DSH V4.1 Flash 和其他能调用 Node.js 20+ 的客户端。使用整套发布目录，无需安装 npm 依赖、训练模型、连接 EDA 或启动服务。引擎读取本轮板快照、分层决策和账本，只给出诊断或候选。现场操作按[执行步骤](release-4.4.md#布线)交给现有桥接。
 
 ## 最短流程
 
+solve 同步返回 gate 与 followUp。先看[连续执行说明](continuous.md)。求解状态和门禁状态分开读，按具体问题补采与修复。
+
 1. 试摆后取得同版 mil 快照和完整飞线。已有可信叠层和 routingPlan 时直接 solve。缺计划时用 [plan](pcb-routing-plan.md) 出草案并核实实际层、工艺、回流和铜区。普通无高速、无 BGA、未启用 routingPlan 的双层板可直接用原简明路径。
 2. 只想看层资源、出口和冲突时执行 analyze。要试算就执行 solve，已包含 analyze。模型先读 stdout 摘要，仅取报告中相关的失败、出口、通道和建议。旧的 joint 和 probe 保留作定向诊断，成功结果无需再跑一遍。
-3. 按 ready、装配检查、布局确认、survey、next 或 branch、pcb-commit 预检及单支路回读继续。存在联合队列先 next。已部分提交时按新快照 survey 及 next 续作。提交失败先按[恢复步骤](release-4.1.md#局部恢复)核对现场。反复执行 solve 或新建空账本无法恢复未确认的写入。
+3. 按 ready、装配检查、布局确认、survey、next 或 branch、pcb-commit 预检及单支路回读继续。存在联合队列先 next。已部分提交时按新快照 survey 及 next 续作。提交失败先按[恢复步骤](release-4.4.md#局部恢复)核对现场。反复执行 solve 或新建空账本无法恢复未确认的写入。
 
 以下示例可在仓库根目录运行。真实工程把示例路径替换为本轮项目内的文件。--state 复用同一预算账本，--out 每次用新文件名。
 
@@ -48,7 +52,7 @@ const summary = compact(result);
 | negotiation | maxRipups 默认 4，设为 0 可停用重排。maxVictims 默认 2，范围 1 至 4 |
 | joint | grids、maxStates、maxMs 及 byNet 局部参数，见[联合参数](pcb-joint.md#规划输入)。兼容顶层 grids、maxStates 和 maxMs |
 | probes | [代表支路](../examples/pcb-routing-probe.json)对象数组。缺少直连焊盘锚点时提供实际飞线的起终点 |
-| autoProbe、maxProbes | 自动补足其余关键组的代表试算。默认开启，总计最多 8 条，可设 0 到 64，仍受原阶段和单支路预算约束 |
+| autoProbe、maxProbes | 自动补足其余关键组的代表试算。默认开启，每批取 8、重点组数和指定样本数中的最大值，最多 64 条。已验证的组靠后，允许显式设置 0 到 64，仍受原阶段和单支路预算约束 |
 
 ```json
 {
@@ -70,6 +74,14 @@ const summary = compact(result);
 | ERROR | 核对输入、路径、单位、作用对象和预算参数 |
 
 CLI 正常完成返回 0，输入或运行异常返回 1，未完成、受阻或待恢复返回 2。退出 2 时仍有决策结果。获准独立布线的范围以 ready 和 survey 的 independent 证据为准。完整报告 probes 中成功项的 input 可供后续 branch 复核。PROBE-ONLY 本身不能写入。
+
+## 4.3 队列与重试
+
+- solve 和兼容 joint 按优先级调度全部适用任务。摘要中 joint.coverage 显示总数、尝试、通过、受阻和未试数，failedIds 和 untried 保留具体 ID。阶段预算不足时未试任务也会带阻塞原因，两类计数可能重叠。完整报告的 attempts 会包含局部重排，不能用数组长度代替任务数。inspect 的统计只覆盖选定范围。
+- 默认启用 autoRetry。可在诊断时传 false 只看既定方案。单次策略内粗网格和细网格只记一次。受阻时从剩余额度选择更细的网格、另一侧软引导和允许的备用信号层偏好。引导不会增加层、取消禁孔、改变端点或扩大边界。底层保留最多三种失败策略及原时间与展开数限制。缓存和无搜索的预算停止不计作新搜索。旧版账本根据缓存纠正失败策略数，已消耗的时间和状态不返还。
+- 只要还有独立任务可以诊断，继续执行。命中阶段上限时查看 stats 的分组数据。剩余量可能是其他关键组的保留额。局部修改后复用原账本。禁止删账本、虚报上限或清板。对缺测、真实几何冲突和失败的候选分别处理。
+- 平行等偏移的差分脚允许在已核定的孔径、孔距、层和过孔数内试算同步换层。每个换层点复核双方开窗与临时铜图元。层序不一致时查看 check.pLayers、nLayers、pRunsMil、nRunsMil 和 cause。只据实际焊盘与接收端证据调整出口。失败时有条件地尝试同层路径。禁止凭错误码断言器件旋转错误。
+- 只有全部联合约束成立才形成新队列。未提交的旧队列在完整重算失败后失效，缓存仍保留。定向检查不会签发或替换队列。next 仅在普通支路未指定网名且同版 survey 放行的范围内尝试其他可用候选，deferred 记录被暂缓的支路。正式提交始终按单支路预检和回读执行。
 
 ## 计算边界
 

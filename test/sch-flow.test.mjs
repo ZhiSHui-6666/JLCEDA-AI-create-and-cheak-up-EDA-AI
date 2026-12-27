@@ -236,3 +236,38 @@ test('自动门禁核对真实选型、网表和 DRC 分组，警告保留原级
   assert.equal(bad.verdict,'FAIL');assert.equal(bad.drc.groups[0].type,'warn');
   assert.ok(bad.blockers.some(b=>b.includes('2 组')&&b.includes('C19')&&b.includes('R1')));
 });
+
+test('多页同图册按当前页布线，核完整网表前后保持异页引脚',async()=>{
+  const multi={...options,layout:{...plan,origin:{target}}};
+  const {cli,geo}=mock();geo.pageIds=['other',target.documentId].sort();
+  const original=cli.exec;
+  cli.exec=async(code,t,args)=>{
+    if(code.includes('sch_ManufactureData'))return {...intent,'C200.1':'VBUS'};
+    if(code.includes('getAllSchematicPagesInfo')&&!code.includes('sch_SourcePin'))return geo.pageIds;
+    return original(code,t,args);
+  };
+  const r=await route({...multi,cli});
+  assert.equal(r.ok,true,JSON.stringify(r));
+  assert(r.netlist.projectCheckPending&&r.netlist.scope==='page');
+});
+test('多页布局身份缺失不执行写入，其他页网络变化不得保存',async()=>{
+  const {cli,geo,calls}=mock();geo.pageIds=['other',target.documentId].sort();
+  await assert.rejects(route({...options,cli}),/origin.target/);
+  assert.equal(calls.length,0);
+  const original=cli.exec;let n=0;
+  cli.exec=async(code,t,args)=>{
+    if(code.includes('sch_ManufactureData'))return {...intent,'C200.1':n++?'OTHER':'VBUS'};
+    if(code.includes('getAllSchematicPagesInfo')&&!code.includes('sch_SourcePin'))return geo.pageIds;
+    return original(code,t,args);
+  };
+  const r=await route({...options,layout:{...plan,origin:{target}},cli});
+  assert.equal(r.ok,false);
+  assert(r.netlist.mismatch.some(x=>x.otherPageChanged));
+  assert(!calls.includes('saved'));
+});
+test('整图意图只合并独立脚号，未登记网络保留为失败',async()=>{
+  const {mergeIntents,compareNetlist}=await import('../tools/sch-net-verify.mjs');
+  assert.throws(()=>mergeIntents([intent,intent]),/跨页引脚重复/);
+  assert.equal(compareNetlist(mergeIntents([intent,{'J700.1':'DATA'}]),{...intent,'J700.1':'DATA'}).ok,true);
+  assert.equal(compareNetlist(intent,{...intent,'J700.1':'DATA'}).ok,false);
+});

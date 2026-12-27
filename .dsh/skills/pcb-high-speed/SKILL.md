@@ -5,7 +5,11 @@ description: 规划或复查 DDR、时钟、差分与同步数据组的源端、
 
 # 高速信号与分支路径
 
-按 [4.1 联合流程](../../../docs/pcb-joint.md) 填全差分 P/N、各负载和端接脚、最小和最大间距、换孔中心距与差值预算。多负载填 chain 或 star，单端在 routingPlan.trunks 登记。用[本地引擎](../../../docs/route-engine.md) solve 在同一份几何验证全部目标和两脚数据组，按需补缺失探针。成对网络不能拆成两条单端主干，pairDrafts 只供核对。确认后用 next 取一条。PAIR_LAYER、PAIR_GAP、PAIR_SKEW、BYTE_SPREAD 未解决不得写入该组。按[引出预算](../../../docs/pcb-joint.md#焊盘引出和失败恢复)核对端点，失败不妨碍其他组离线诊断。
+[4.4 检查与恢复](../../../docs/release-4.4.md#44-现场流程)　多层与指定层数先登记 goal。stack 分开设置与回读，物理层缺测时保留目标并用 compare 离线比较端接、时钟和去耦。复用当前同版证据，验收用 checkpoint。
+
+从[专项案例](../../../docs/specialists.md)查 bus 与 bga。核对独立数据网和实际共享负载，先规划地址与控制主干，逐对复核正负端和参考层。
+
+按 [4.3 联合流程](../../../docs/pcb-joint.md) 填全差分 P/N、各负载和端接脚、最小和最大间距、换孔中心距与差值预算。多负载填 chain 或 star，单端在 routingPlan.trunks 登记。用[本地引擎](../../../docs/route-engine.md) solve 在同一份几何验证全部目标和两脚数据组，按需补缺失探针。成对网络不能拆成两条单端主干，pairDrafts 只供核对。确认后用 next 取一条。PAIR_LAYER、PAIR_GAP、PAIR_SKEW、BYTE_SPREAD 未解决不得写入该组。按[引出预算](../../../docs/pcb-joint.md#焊盘引出和失败恢复)核对端点，失败不妨碍其他组离线诊断。
 
 试排前确定高速层与相邻参考面。多层板将 highSpeed.pairs 和 groups 对照 routingPlan.groups，整对或同一字节组统一分配。试摆后先按[分层与试算](../../../docs/pcb-routing-plan.md)读出口与代表支路。多个参考候选按[铜区字段](../../../docs/pcb-copper.md#决策字段)填写 protect。信号过孔跨层按[端点避空](../../../docs/pcb-copper.md#高速信号换层)复核孔径、净距与附近回流孔。重算后查看 REFERENCE_SPLIT 涉及的网与线段，另核回流过孔、换层和端点避空。
 

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "domain": "repair",
+  "cases": [
+    {"id":"adc-4-01","module":"adc","layers":4,"tech":"unknown","grade":"Q0","stats":{"flags":["UNBOUND_TRACKS"],"comparisons":[]}},
+    {"id":"analog-front-2-01","module":"analog-front","layers":2,"tech":"through","grade":"Q1","stats":{"flags":["EXTERNAL_ADC"],"comparisons":[]}},
+    {"id":"camera-4-02","module":"camera","layers":4,"tech":"through","grade":"Q1","stats":{"flags":["LOCAL_DELTA"],"comparisons":[{"reference":"camera-4-01","stablePct":99,"changed":15,"all":129}]}},
+    {"id":"camera-4-04","module":"camera","layers":4,"tech":"through","grade":"Q1","stats":{"flags":["LOCAL_DELTA"],"comparisons":[{"reference":"camera-4-03","stablePct":95,"changed":10,"all":130}]}},
+    {"id":"camera-4-05","module":"camera","layers":4,"tech":"through","grade":"Q1","stats":{"flags":["LOCAL_DELTA"],"comparisons":[{"reference":"camera-4-04","stablePct":96,"changed":7,"all":130}]}},
+    {"id":"ddr-power-8-01","module":"ddr-power","layers":8,"tech":"hdi","grade":"Q1","stats":{"flags":["SPECIAL_PROCESS"],"comparisons":[]}},
+    {"id":"ddr3-dual-10-02","module":"ddr3-dual","layers":10,"tech":"through","grade":"Q1","stats":{"flags":["PARTIAL_ROUTE"],"comparisons":[]}},
+    {"id":"ddr3-dual-4-01","module":"ddr3-dual","layers":4,"tech":"unknown","grade":"Q0","stats":{"flags":["UNBOUND_TRACKS"],"comparisons":[]}},
+    {"id":"ddr3-dual-4-02","module":"ddr3-dual","layers":4,"tech":"unknown","grade":"Q0","stats":{"flags":["UNBOUND_TRACKS"],"comparisons":[]}},
+    {"id":"ddr3-dual-6-01","module":"ddr3-dual","layers":6,"tech":"through","grade":"Q1","stats":{"flags":["PARTIAL_WIDTH_TEST"],"comparisons":[]}},
+    {"id":"ddr3-dual-8-01","module":"ddr3-dual","layers":8,"tech":"through","grade":"Q1","stats":{"flags":["UNTESTED_MEMORY"],"comparisons":[]}},
+    {"id":"ddr3-shared-6-01","module":"ddr3-shared","layers":6,"tech":"through","grade":"Q1","stats":{"flags":["SHARED_DQ","PARTIAL_ROUTE"],"comparisons":[]}},
+    {"id":"ethernet-6-01","module":"ethernet","layers":6,"tech":"through","grade":"Q1","stats":{"flags":["PHY_MODE"],"comparisons":[]}},
+    {"id":"lpddr-10-01","module":"lpddr","layers":10,"tech":"hdi","grade":"Q1","stats":{"flags":["SPECIAL_PROCESS"],"comparisons":[]}},
+    {"id":"matrix-6-01","module":"matrix","layers":6,"tech":"unknown","grade":"Q1","stats":{"flags":["PARTIAL_ROUTE","NO_SHEET_LINK"],"comparisons":[]}},
+    {"id":"matrix-6-02","module":"matrix","layers":6,"tech":"unknown","grade":"Q1","stats":{"flags":["PARTIAL_ROUTE","NO_SHEET_LINK"],"comparisons":[]}},
+    {"id":"matrix-6-03","module":"matrix","layers":6,"tech":"through","grade":"Q1","stats":{"flags":["PARTIAL_ROUTE","NO_SHEET_LINK"],"comparisons":[]}},
+    {"id":"matrix-6-04","module":"matrix","layers":6,"tech":"through","grade":"Q1","stats":{"flags":["PARTIAL_ROUTE","NO_SHEET_LINK"],"comparisons":[]}},
+    {"id":"matrix-6-05","module":"matrix","layers":6,"tech":"through","grade":"Q1","stats":{"flags":["NO_SHEET_LINK"],"comparisons":[]}},
+    {"id":"matrix-6-06","module":"matrix","layers":6,"tech":"through","grade":"Q1","stats":{"flags":["PARTIAL_ROUTE","NO_SHEET_LINK"],"comparisons":[]}},
+    {"id":"matrix-6-07","module":"matrix","layers":6,"tech":"through","grade":"Q1","stats":{"flags":["NO_SHEET_LINK"],"comparisons":[]}},
+    {"id":"matrix-6-08","module":"matrix","layers":6,"tech":"through","grade":"Q1","stats":{"flags":["PARTIAL_ROUTE","NO_SHEET_LINK"],"comparisons":[]}},
+    {"id":"motor-4-03","module":"motor","layers":4,"tech":"through","grade":"Q1","stats":{"flags":["LOCAL_DELTA"],"comparisons":[{"reference":"motor-4-01","stablePct":97,"changed":12,"all":80}]}},
+    {"id":"rdimm-test-12-01","module":"rdimm-test","layers":12,"tech":"hdi","grade":"Q1","stats":{"flags":["SPECIAL_PROCESS"],"comparisons":[]}},
+    {"id":"storage-4-01","module":"storage","layers":4,"tech":"unknown","grade":"Q0","stats":{"flags":["UNBOUND_TRACKS"],"comparisons":[]}}
+  ]
+}

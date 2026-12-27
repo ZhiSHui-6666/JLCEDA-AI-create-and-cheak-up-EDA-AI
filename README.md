@@ -1,18 +1,28 @@
-# CLI EDA 4.1 · 嘉立创 EDA 专业版绘图技能
+# CLI EDA 4.4.1 · 嘉立创 EDA 专业版绘图技能
+
+[4.4.1 立创库选型与换料](docs/parts-3d.md)　先核电气与封装，再查模型绑定及元数据。普通料缺绑定时局部重选，保留指定料。网表同步复用已核选型表，落板后导出装配复验。
+
+[4.4 操作入口](docs/release-4.4.md#44-现场流程)　先核全图、网标归属与原始层数。试排时同时比较端接、扇出和装配。单页通过或局部受限，继续独立项。
+
+**专项库**　[30 类模块、79 个去重案例与使用示例](docs/specialists.md)。运行 node tools/route-engine.mjs library 可查看八库目录。本地引擎会按模块、实际层序和工艺筛选，未命中可沿原流程画板。
 
 **#嘉立创EDA AI生态热身赛**
 
+**[4.4.1 新建工程、分页与网表同步](docs/project-flow.md)**　可从空闲桥接会话初始化工程，自动绑定首页，批量管理分页。原理图检查通过后，一条命令处理同板同步和逐脚回读。已有 PCB 先比对差异。工具不会关闭其他工程。
+
+[4.4.1 执行与验收](docs/continuous.md)支持同图册自动切页、关联 PCB 激活、等效件核验、局部恢复和阶段自动检查。
+
 通过嘉立创 EDA 专业版自带的 CLI 和本机 MCP HTTP 服务，辅助设计原理图、检查网表、规划 PCB 布局和复核布线。仓库包含 29 个技能、18 个电路拓扑示例、配套脚本与离线测试。Node.js 工具无需安装 npm 依赖。
 
-版本 **4.1.0**。适用于 Windows、Node.js 20 及以上版本。离线示例无需登录、连接编辑器或安装 npm 包。PCB 装配检查、测试、建库与打包另需 Python 3.10 及以上版本。
+版本 **4.4.1**。适用于 Windows、Node.js 20 及以上版本。离线示例无需登录、连接编辑器或安装 npm 包。PCB 装配检查、测试、建库与打包另需 Python 3.10 及以上版本。
 
-**4.1 运行入口**　[设计原则](CONSTITUTION.md) · [局部恢复](docs/release-4.1.md#局部恢复) · [维护和回归](UPGRADE.md) · [更新日志（2.3.0 至 4.1.0）](CHANGELOG.md)
+**4.4 运行入口**　[设计原则](CONSTITUTION.md) · [局部恢复](docs/release-4.4.md#局部恢复) · [维护和回归](UPGRADE.md) · [更新日志（2.3.0 至 4.4.1）](CHANGELOG.md)
 
 丝印暂留待办，完整验收仍检查。差分对支持有依据的引出段，受阻时保留独立组的试算结果。仅明确授权的测试板可暂记特定模型配准失败。运行 `npm run release:check` 可复核策略和行为。验证使用合成板，实际板上的时间、Token 和完成度需另行实测。
 
 ## 快速开始
 
-**已有原理图可以直接在同一工程画 PCB。** 打开原理图页，让助手按 [同工程画板](docs/release-4.1.md#同工程画板) 或 [可复制提示词](docs/current-pcb-prompt.md) 执行。已有关联 PCB 时沿用，缺少时在原 Board 创建。直接编辑当前页用 `node tools/workspace.mjs bind`。
+**已有原理图可以直接在同一工程画 PCB。** 打开原理图页，让助手按 [同工程画板](docs/release-4.4.md#同工程画板) 或 [可复制提示词](docs/current-pcb-prompt.md) 执行。已有关联 PCB 时沿用，缺少时在原 Board 创建。直接编辑当前页用 `node tools/workspace.mjs bind`。
 
 随包包含 [29 个 PCB 案例](.dsh/knowledge/public/catalog.html) 和 [103 页原理图](.dsh/knowledge/public/schematics.html)。解压后即可在浏览器打开两个 HTML 目录，也可直接运行 `node tools/knowledge.mjs search DDR3 --routed --limit 3`。
 
@@ -27,7 +37,11 @@ node tools/sch-layout.mjs check _artifacts/demo/plan.json
 node tools/knowledge.mjs summary --demo
 ```
 
-## 4.1 重点功能
+## 4.3 重点功能
+
+- [指定验收点](docs/continuous.md#验收点)支持“原理图完成后先看”和“布局结束再停”。本轮已经委托布局布线时，技术检查由助手执行。
+- [联合试算](docs/route-engine.md#43-队列与重试)保留失败证据并继续后续组，自动调整网格、通道和出口引导。按 ID 区分未试和受阻。验收点前可以离线计算，正式写入仍单支路复核。
+- 用 `npm run test:engine` 检查引擎和新场景。测试统计反映合成样例，具体工程布通率、耗时与 Token 需在同条件下测量。
 
 **[本地布线引擎](docs/route-engine.md)** 供 DSH V4.1 Flash 和其他可运行本地命令的模型使用。输入板快照和分层决策，返回 JSON、候选队列与失败原因。支持全局通道分配、选择性扇出、差分和字节组、同优先级局部重排与可复用试算。无需训练模型或调用在线服务。
 
@@ -62,7 +76,7 @@ node tools/pcb-copper.mjs why REFERENCE_SPLIT
 node tools/pcb-copper.mjs check examples/pcb-copper.json --stack examples/pcb-copper-stack.json --stage placement
 ```
 
-[4.1 操作与迁移说明](docs/release-4.1.md)面向 DSH V4.1 Flash。整合同工程画板、公开脱敏案例和工程归属核对，延续器件标注检查、原页保护、分层核验与单支路提交。原理图按实际模板识别标题栏，比较分区覆盖率。以下四层示例先试算，随后用相同分支检查缓存。顶层直达受阻，候选经过已分配的内层。示例缺少装配验收证据，只能离线演练。
+[4.3 操作与迁移说明](docs/release-4.4.md)面向 DSH V4.1 Flash。整合同工程画板、公开脱敏案例和工程归属核对，延续器件标注检查、原页保护、分层核验与单支路提交。原理图按实际模板识别标题栏，比较分区覆盖率。以下四层示例先试算，随后用相同分支检查缓存。顶层直达受阻，候选经过已分配的内层。示例缺少装配验收证据，只能离线演练。
 
 ```powershell
 node tools/pcb-preflight.mjs
@@ -123,7 +137,7 @@ node tools/pcb-plan.mjs stack examples/pcb-stack.json --snapshot examples/pcb-la
    node tools/workspace.mjs identify
    ```
 
-5. 按[当前步骤](docs/release-4.1.md)核对并选择工作页。普通编辑或进入目标 PCB 后执行 `node tools/eda-selfcheck.mjs --status` 复核。用户在编辑器切页，助手只核对现场，不自动回退。
+5. 明确要求新建工程时从空闲会话直接运行 [project-create](docs/project-flow.md)，绑定前无需 identify。已有工程按[当前步骤](docs/release-4.4.md)核对并选择工作页。普通编辑或进入目标 PCB 后执行 `node tools/eda-selfcheck.mjs --status` 复核。同图册和关联 PCB 使用受控切页，助手自动运行阶段检查。
 
 如果默认端口 3030 被占用，可关闭旧版服务窗口，或在仓库根目录的 `config.local.json` 中设置其他空闲端口，例如 `{"port": 3031}`。启动失败时窗口会停留并显示原因。详见 [连接排障](docs/cli.md) 和 [配置模板](config.example.json)。请勿提交令牌、日志、客户图纸和本机设置。
 
@@ -139,7 +153,7 @@ node tools/pcb-plan.mjs stack examples/pcb-stack.json --snapshot examples/pcb-la
 | 单独比对网表 | `node tools/sch-net-verify.mjs <引脚意图.json>` |
 | 导出原理图 SVG | `node tools/sch-export.mjs` |
 | 原理图整页布线方案 | `node tools/route-nets.mjs <引脚意图.json> --layout <方案.json>` |
-| 单页工程的单组原位修复预览 | `node tools/route-nets.mjs <引脚意图.json> --layout <方案.json> --replace-id <线组ID>` |
+| 当前页的单组原位修复预览 | `node tools/route-nets.mjs <引脚意图.json> --layout <方案.json> --replace-id <线组ID>` |
 | PCB 采集含装配证据的本地快照 | `node tools/pcb-snapshot.mjs 现场.json --assembly --stack 层数决策.json` |
 | PCB 布局确认前检查 | `node tools/pcb-quality.mjs 现场.json --partial --stack 层数决策.json --state 项目.route-state.json --out 布局诊断.json`，未启用分层的普通双层板省略 --state |
 | PCB 完整连接与几何自动检查 | `node tools/pcb-gate.mjs --stack <层数决策.json> --state <项目.route-state.json>` |
@@ -148,7 +162,7 @@ node tools/pcb-plan.mjs stack examples/pcb-stack.json --snapshot examples/pcb-la
 | 通用自查 | `node tools/eda-selfcheck.mjs` |
 | 离线回归 | `node --test` |
 
-原理图整页布线目前用于单原理图页工程，默认只生成方案。核过预览与目标页后，可加 `--apply` 写入。已有图只在原页修复，禁止清页。多页按原页面和线组 ID 定点处理。写入中断后先回读，输出的 `partialChanges` 表明页面可能已有部分改动。布线完成会保存和逐脚复核，另按流程完成重开后读回与视觉检查。
+原理图布线按当前图页处理，多页按[分页面检查](docs/continuous.md#多页与常用操作)复核全图，默认只生成方案。核过预览与目标页后，可加 `--apply` 写入。已有图只在原页修复，禁止清页。多页按原页面和线组 ID 定点处理。写入中断后先回读，输出的 `partialChanges` 表明页面可能已有部分改动。布线完成会保存和逐脚复核，另按流程完成重开后读回与视觉检查。
 
 自动门禁的退出码为 0 通过所列自动项，1 有失败项，2 缺测或执行失败。打样须另外完成 [十二类 PCB 审查](.dsh/skills/check-pcb/SKILL.md)，发布流程见 [发布技能](.dsh/skills/release/SKILL.md)。
 
@@ -156,7 +170,7 @@ node tools/pcb-plan.mjs stack examples/pcb-stack.json --snapshot examples/pcb-la
 
 ## 测试和源码发布
 
-在仓库根目录中运行 `npm test` 和 `npm run test:python`。涉及本机实例的测试仅在本机库存在时运行。运行 `npm run pack:github` 可从[公开文件清单](tools/github-files.json)重建发布包。详见[版本说明和发布检查](docs/release-4.1.md)。
+在仓库根目录中运行 `npm test` 和 `npm run test:python`。涉及本机实例的测试仅在本机库存在时运行。运行 `npm run pack:github` 可从[公开文件清单](tools/github-files.json)重建发布包。详见[版本说明和发布检查](docs/release-4.4.md)。
 
 ## 许可
 

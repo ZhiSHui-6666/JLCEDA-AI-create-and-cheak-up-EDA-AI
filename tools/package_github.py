@@ -61,6 +61,22 @@ def collect(root):
                      '.dsh/skills/easyeda-design/SKILL.md','tools/sch-layout.mjs','tools/package_github.py','tools/workspace.mjs','lib/workspace.mjs','lib/live-scope.mjs','docs/release-2.7.md','test/release-27.test.mjs',
                      'docs/release-3.0.md','docs/pcb-joint.md','test/release-30.test.mjs',
                      '.dsh/knowledge/routing/cases.json',
+                     '.dsh/knowledge/specialists/bga.json',
+                     '.dsh/knowledge/specialists/bus.json',
+                     '.dsh/knowledge/specialists/copper.json',
+                     '.dsh/knowledge/specialists/layers.json',
+                     '.dsh/knowledge/specialists/placement.json',
+                     '.dsh/knowledge/specialists/process.json',
+                     '.dsh/knowledge/specialists/repair.json',
+                     '.dsh/knowledge/specialists/schematic.json',
+                     'docs/release-4.2.md',
+                     'docs/project-flow.md','lib/pages.mjs','lib/project-flow.mjs','lib/pcb-sync.mjs','tools/project-create.mjs','tools/pcb-sync.mjs','test/flow-431.test.mjs',
+                     'lib/part-model.mjs','docs/parts-3d.md','test/part-model.test.mjs','lib/design-audit.mjs','lib/stack-goal.mjs','lib/stack-control.mjs','lib/placement-review.mjs','lib/label-repair.mjs','tools/design.mjs','test/release-44.test.mjs','test/test_release44.py','docs/release-4.4.md',
+                     'lib/task.mjs','lib/route-recovery.mjs','docs/release-4.3.md','test/router-43.test.mjs','test/task-43.test.mjs',
+                     'docs/specialists.md',
+                     'lib/router-library.mjs',
+                     'lib/specialist-hashes.mjs',
+                     'test/router-42.test.mjs',
                      'docs/release-4.1.md',
                      'docs/route-engine.md',
                      'lib/router-geometry.mjs',
@@ -74,7 +90,7 @@ def collect(root):
                      'CONSTITUTION.md','UPGRADE.md','docs/release-4.0.md','lib/pcb-outline.mjs',
                      'lib/policy.mjs','tools/policy.mjs','tools/metrics.mjs','.github/workflows/check.yml',
                      'policy/rules.json','policy/priorities.json','policy/recovery.json','policy/exceptions.json',
-                     'policy/reviewed.json','test/autonomy.test.mjs','test/performance.test.mjs',
+                     'policy/reviewed.json','test/autonomy.test.mjs','docs/continuous.md','lib/autonomy.mjs','test/continuous.test.mjs','test/performance.test.mjs',
                      'test/regression-40.test.mjs','test/policy.test.mjs',
                      'lib/pcb-priority.mjs','lib/pcb-joint.mjs','lib/pcb-readback.mjs',
                      'docs/release-2.9.md','docs/pcb-routing-plan.md','test/release-29.test.mjs','lib/case_profile.py',
@@ -125,6 +141,10 @@ def verify(files,path,workspace):
         check=json.loads(run(*copper,'check','examples/pcb-copper.json','--stack','examples/pcb-copper-stack.json','--stage',step))
         if check['status']!='OK':raise ValueError('铺铜示例未通过 '+step)
     if collect(workspace)!=files:raise ValueError('合成示例与脚本不一致')
+    catalog=json.loads(run('node','tools/route-engine.mjs','library'))
+    if catalog['missing'] or len(catalog['counts'])!=8 or sum(catalog['counts'].values())!=410:
+        raise ValueError('专项库完整性检查失败')
+    run('node','--test','test/router-42.test.mjs')
     summary=json.loads(run('node','tools/knowledge.mjs','summary'))
     if summary.get('dataset')!='公开脱敏模块库' or summary.get('synthetic') or summary.get('documents')!=0:
         raise ValueError('公开包默认数据集错误')

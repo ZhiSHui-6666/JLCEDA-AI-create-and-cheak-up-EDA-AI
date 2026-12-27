@@ -110,5 +110,61 @@
     "scope": "object",
     "recovery": "review",
     "reason": "整齐程度属于优化项"
+  },
+  {
+    "id": "REVIEW_BOUNDARY",
+    "scope": "stage",
+    "priority": "P0",
+    "recovery": "review",
+    "reason": "用户指定验收点限制下一阶段操作，本阶段继续检查和修复"
+  },
+  {
+    "id": "PAIR_LAYER",
+    "scope": "pair",
+    "priority": "P1",
+    "recovery": "pair",
+    "reason": "差分路径层序、换层次数或有效段长度不符合成对要求"
+  },
+  {
+    "id": "GOAL_DRIFT",
+    "priority": "P0",
+    "scope": "stack",
+    "recovery": "scope",
+    "reason": "层数目标发生变化时保留原始任务与同板比较记录"
+  },
+  {
+    "id": "PAGE_RESET",
+    "priority": "P0",
+    "scope": "page",
+    "recovery": "scope",
+    "reason": "整页图元消失时保留原始清单并恢复页面"
+  },
+  {
+    "id": "ROLE_ENDPOINT",
+    "priority": "P1",
+    "scope": "schematic",
+    "recovery": "scope",
+    "reason": "最小系统关键端点不全时修复关联引脚"
+  },
+  {
+    "id": "MODEL_UNCOVERED",
+    "priority": "P1",
+    "scope": "assembly",
+    "recovery": "physical",
+    "reason": "当前型号缺少模型覆盖时补齐装配资料"
+  },
+  {
+    "id": "TERMINATION_LIMIT",
+    "priority": "P1",
+    "scope": "placement",
+    "recovery": "physical",
+    "reason": "存储接口端接未核对时保留试排并补足脚距依据"
+  },
+  {
+    "id": "MODEL_REVIEW",
+    "priority": "P1",
+    "scope": "object",
+    "recovery": "physical",
+    "reason": "立创候选缺绑定或身份冲突时仅复核相关位号，保留指定料并补验装配"
   }
 ]

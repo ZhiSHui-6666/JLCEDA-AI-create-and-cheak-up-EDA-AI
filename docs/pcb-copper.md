@@ -1,6 +1,6 @@
 # 铺铜决策与检查
 
-[返回 4.1 流程](release-4.1.md#布局前规划) · [决策示例](../examples/pcb-copper-stack.json) · [合成快照](../examples/pcb-copper.json)
+[返回 4.3 流程](release-4.4.md#布局前规划) · [决策示例](../examples/pcb-copper-stack.json) · [合成快照](../examples/pcb-copper.json)
 
 ## 从现有案例开始
 
@@ -14,7 +14,7 @@ node tools/pcb-copper.mjs check examples/pcb-copper.json --stack examples/pcb-co
 
 最后一条预期为 OK。示例只演示规划和布局检查，无制造文件，执行 final 不应通过。项目数值、坐标和依据须另外确定。
 
-公开库的 29 个 PCB 模块中有 8 个保留铺铜定义，共 187 条。先用原始脚表和网名分类，再脱敏。19 条参考网络、146 条供电、6 条开关、1 条敏感网络、15 条用途待核。16 条有脚表匹配，其余已分类项仅有原网名提示。详见[证据分级](release-4.1.md#先判用途再脱敏)。按模块分散取样。每条可通过模块编号、定义序号及 SHA-256 对照原公开数据。用 `node tools/pcb-copper.mjs show 案例编号` 查看单条边界。spanMm 是简单轮廓的跨度，pins、vias 是整板同网数量。不能由此推出有效铜面积、载流能力、连接质量、良率或热性能。规则示例和[合成反例](../.dsh/knowledge/copper/counterexamples.json)与成品提取数据分开存放。
+公开库的 29 个 PCB 模块中有 8 个保留铺铜定义，共 187 条。先用原始脚表和网名分类，再脱敏。19 条参考网络、146 条供电、6 条开关、1 条敏感网络、15 条用途待核。16 条有脚表匹配，其余已分类项仅有原网名提示。详见[证据分级](release-4.4.md#先判用途再脱敏)。按模块分散取样。每条可通过模块编号、定义序号及 SHA-256 对照原公开数据。用 `node tools/pcb-copper.mjs show 案例编号` 查看单条边界。spanMm 是简单轮廓的跨度，pins、vias 是整板同网数量。不能由此推出有效铜面积、载流能力、连接质量、良率或热性能。规则示例和[合成反例](../.dsh/knowledge/copper/counterexamples.json)与成品提取数据分开存放。
 
 正式试排运行 `node tools/pcb-plan.mjs place 输入.json --snapshot 导入.json --stack 叠层.json`。在输入中填实际位号 ref。只有经回读确认的本区锚点器件可在试排时落入专用区，放置后逐焊盘复核。省略两个选项的旧命令只作通用几何预览。
 

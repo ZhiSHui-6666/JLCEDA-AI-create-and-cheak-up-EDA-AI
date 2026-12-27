@@ -1,5 +1,7 @@
 # 原理图与 PCB 模块导航
 
+**4.2 [专项库](../../docs/specialists.md)**　原理图、器件布局、球阵扇出、分层、差分与总线、电源铺铜、工艺和局部返工共用模块编号。用 node tools/knowledge.mjs specialists bus --module ddr3-dual --layers 6 --tech through --limit 1 查询。
+
 用 `node tools/knowledge.mjs search DDR3 --grade Q1 --bga --limit 3 --public` 找有走线的球阵候选。用 `node tools/knowledge.mjs profile '双片 DDR3 存储模块 · 焊盘扇出' --public` 读取分层统计与证据等级。Q0 只作拓扑参考。Q1 包括局部练习，无需把它当成已验收产品。查看[分类与提取方法](../../docs/release-3.0.md#先判用途再脱敏)。
 
 **铺铜规划** 先用 `node tools/pcb-copper.mjs cases PMIC --limit 3` 取当前模块，`rules --role power` 查看用途，`why NECK` 查反例。见[使用说明](../../docs/pcb-copper.md)。内置[187 条公开定义](copper/cases.json)、[决策规则](copper/rules.json)和[反例](copper/counterexamples.json)。网名编号不代表实际用途。没有命中时按手册和工程条件继续。

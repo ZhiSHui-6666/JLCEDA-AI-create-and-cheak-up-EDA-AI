@@ -89,7 +89,7 @@ test('旧版不再适用的目标不会被静默接管，用户无需删除记�
 });
 test('未连接 EDA 也可查模块和保存本机经验，显式选择数据集不受旧记录影响',t=>{
   const {dir,put}=fixture(t);
-  for(const name of ['pcb-readback','pcb-checks','pcb-layers','pcb-physical','workspace','eda','mcp-http','controlled','live-scope','local-mcp']){
+  for(const name of ['pcb-readback','pcb-checks','pcb-layers','pcb-physical','task','workspace','project-flow','part-model','pcb-sync','stack-control','stack-goal','design-audit','eda','mcp-http','controlled','live-scope','local-mcp']){
     const file='lib/'+name+'.mjs';
     put(file,fs.readFileSync(new URL('../'+file,import.meta.url)));
   }
@@ -193,7 +193,7 @@ test('低层 MCP 未选择目标时只能查询身份或会话，审批文字无
 });
 test('模拟 MCP 验证首次绑定、正式写入和切换工程后的保护',async t=>{
   const {path,put}=fixture(t);
-  for(const name of ['pcb-readback','pcb-checks','pcb-layers','pcb-physical','workspace','mcp-http','live-scope','controlled','local-mcp','eda']){
+  for(const name of ['pcb-readback','pcb-checks','pcb-layers','pcb-physical','task','workspace','project-flow','part-model','pcb-sync','stack-control','stack-goal','design-audit','mcp-http','live-scope','controlled','local-mcp','eda']){
     const file='lib/'+name+'.mjs';
     put(file,fs.readFileSync(new URL('../'+file,import.meta.url)));
   }

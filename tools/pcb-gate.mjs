@@ -211,8 +211,18 @@ export function assessPcb(drc, geometry, { partial = false, widths = {} } = {}) 
     blockers: [...new Set(blockers)], mode: partial ? 'partial' : 'full', drc };
 }
 
-export async function checkBoard(cli,{decision,widths={},state,partial=false}={}){
-  const target=await cli.requireDocument('pcb');
+export async function finishBoard(cli,decision,state,target){
+  const {savedGate}=await import('../lib/autonomy.mjs');
+  const gate=await savedGate('pcb',async()=>{
+    await cli.requireDocument('pcb',target);
+    return checkBoard(cli,{decision,state:typeof state==='function'?state():state,expected:target});
+  },target);
+  // A snapshot may also precede a save. Gate evidence does not establish persistence.
+  delete gate.saved;
+  return gate;
+}
+export async function checkBoard(cli,{decision,widths={},state,partial=false,expected}={}){
+  const target=await cli.requireDocument('pcb',expected);
   const drc=await cli.exec(CODE_DRC);
   const geometry=await cli.exec(CODE_GEOM);
   let board;

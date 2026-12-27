@@ -1,30 +1,30 @@
 {
   "constitution": "15d6b06838307989404693ff1129935d2d3e2541a5d9360bea742b998579f88f",
-  "policy": "b7860359f7759e5fbff94291a4e3b66b7020aae2a661ac78159df8e4119c5315",
+  "policy": "3a89acf87b2369d26ef616cb1057307219fad9d9952ee8e490210f2252175862",
   "directives": {
     "AGENTS.md": {
-      "count": 7,
-      "hash": "9b18036b0f43bb6528121c61582158c89c765ede1815b86bf9007ba977c73b93"
+      "count": 8,
+      "hash": "71ace31ae148c5f260c4fdd13bce971e01b109e78d814931f1052cb51ca9ea6a"
     },
-    "docs/release-4.1.md": {
-      "count": 47,
-      "hash": "008e9c5819cb5ce26ef5572ee3ff0da4d39c1138292e23860b8eb4ec040dbbc1"
+    "docs/release-4.4.md": {
+      "count": 51,
+      "hash": "529b2043dc76ad8d49e87b683bb809fe4cba887afb4e308044b29a8d0594c109"
     },
     ".dsh/skills/check-pcb/SKILL.md": {
       "count": 4,
       "hash": "0ca25176a2702dca6e9cca82e1a0ec53bf8f6f8f1962c2a7c920a66977decf80"
     },
     ".dsh/skills/check-schematic/SKILL.md": {
-      "count": 2,
-      "hash": "4072c679f46fb43c063f5e1e2e5515787787f036ca09f36e0db5fa14f5f24a7d"
+      "count": 3,
+      "hash": "03e1f8b5379efdba9aff919b90ab06f8a05570ea2f00f5813c5a5e82351ca328"
     },
     ".dsh/skills/circuit-design/SKILL.md": {
       "count": 0,
       "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     ".dsh/skills/component-selecting/SKILL.md": {
-      "count": 4,
-      "hash": "b6320cbecb4d40fa73cc483aee726a140d016ae374578d0b3368b970e4fff2b9"
+      "count": 5,
+      "hash": "6e138a010617f2a412a306af0156ef8aca9756c8ffbfb5d6e78bc02b3cb4615b"
     },
     ".dsh/skills/design-change-control/SKILL.md": {
       "count": 7,
@@ -35,8 +35,8 @@
       "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     ".dsh/skills/easyeda-design/SKILL.md": {
-      "count": 2,
-      "hash": "7b95866fe5103c5ebcfcd2f97406e3aa17d9fcf00d5851cfefc3888d6cce944e"
+      "count": 3,
+      "hash": "a85cea22ffa6e00c3027dbaf6180be1b0aa1becef423e16a2a2f1d9557ba43a3"
     },
     ".dsh/skills/easyeda-learn/SKILL.md": {
       "count": 4,
@@ -60,15 +60,15 @@
     },
     ".dsh/skills/pcb-placement/SKILL.md": {
       "count": 5,
-      "hash": "da7489a9ee2cd304d1ab84fbf8a8974031ada778c6c47c3fba6d58d2fb7a3487"
+      "hash": "7f211b424a2e99019332248dcaa51a4ff29cf49b3c95060597e66d1c44418670"
     },
     ".dsh/skills/pcb-pouring/SKILL.md": {
       "count": 4,
       "hash": "61c880f354ef56cf8d52103140fd8c42702d14d292f3e9fb0cb1e31611b5e1e5"
     },
     ".dsh/skills/pcb-repair/SKILL.md": {
-      "count": 5,
-      "hash": "181a4986a4f1dd92d5dd00df0a88915274b65d0b7fa2da4a23ddb2d2d522ee4a"
+      "count": 6,
+      "hash": "18007843dcf1128f66190a621b7a285a322c8b2f8934d1ab6e659549bc3c9501"
     },
     ".dsh/skills/pcb-route-planning/SKILL.md": {
       "count": 6,
@@ -83,16 +83,16 @@
       "hash": "05bc2b762d11b24917bcfac1ab50d23202b6f8118fb3e6967014634afaa57984"
     },
     ".dsh/skills/project-init/SKILL.md": {
-      "count": 1,
-      "hash": "223b8979b8ba28b76a22e5f72e1d5e2bb09b5147042b4ca0024b6bf108af67e6"
+      "count": 0,
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     ".dsh/skills/release/SKILL.md": {
       "count": 2,
       "hash": "a4f6632c1bfcdbdcea86270cbb452458e93283d9510255e0ec0e1b4cac621ed4"
     },
     ".dsh/skills/schematic-drawing/SKILL.md": {
-      "count": 7,
-      "hash": "c9ab85713da946e5366e0dcb31571dded80fd97b182f77443c26cde71355c1f8"
+      "count": 8,
+      "hash": "0bea2779e3a5e9ac82efc1e930a368fdc80087298dc96f7a30143cb1ebae9d79"
     },
     ".dsh/skills/schematic-layout-patterns/SKILL.md": {
       "count": 1,
@@ -103,36 +103,44 @@
       "hash": "09403ce55d4add33c0333704ca7fc56258d04bd4b97a9dd9c61fd6bcde06d0df"
     },
     ".dsh/skills/schematic-page/SKILL.md": {
-      "count": 4,
-      "hash": "7811c7d51eb5f3d53e5e81cb67d26a4ba5764bf6b3483c50c71265559c115b49"
+      "count": 5,
+      "hash": "adf2b56b36ddbfaf1bae0f5fb7d0a85324afe63db1768729ed252f5f1b40110d"
     },
     ".dsh/skills/schematic-placement/SKILL.md": {
-      "count": 2,
-      "hash": "1d42cd892eac4441b5a74eb3826a5891a3dfe6bd9d6bdb6a8a58424c4c5cd784"
+      "count": 3,
+      "hash": "24b6f423d463f9d92bf751e8d5b6dac6e7ce3f367871ed92ec915ce4f4ee0762"
     },
     ".dsh/skills/schematic-repair/SKILL.md": {
-      "count": 9,
-      "hash": "b15af79fcdc2d3dbb4a070ec1c24bfe00b4cf447c0dd4a48cc4003719ee42804"
+      "count": 10,
+      "hash": "0d198398583866036211bc4af2d6392c56cadc07e0353a94447a0e5af2ea9d31"
     },
     ".dsh/skills/schematic-routing/SKILL.md": {
-      "count": 5,
-      "hash": "72add8a77e0e689d94e844582663df653e537ac7572d6fc20552b39afc2dad75"
+      "count": 6,
+      "hash": "1f12999a5b2388016daba084b7525844c731941f22ea2253f1526a2ac9907a67"
     },
     ".dsh/skills/schematic-scoring/SKILL.md": {
-      "count": 2,
-      "hash": "388e29411f860e3f7c9444a2349440219060294543f71cf51f8f02ffca29f344"
+      "count": 3,
+      "hash": "6688e024dc7e08bccf4bb4cd5d581bdb3e105c7adbdb5b6ac45474d17f26a8c1"
     },
     ".dsh/skills/schematic-visual-check/SKILL.md": {
-      "count": 5,
-      "hash": "90809fd200c39774bdc1d3d38e11b508e2a1c096d15de9c1829bfa370a5a28aa"
+      "count": 6,
+      "hash": "ac5c967c8ca18633056452bdc33a565496afd4cfbe533b2791495ad19af42cd8"
     },
     "docs/cli.md": {
       "count": 2,
       "hash": "89b0242d99ebe775c44c0d2ffbfd2aedd7b1c6cc70bdcb9bf297ec526d013afc"
     },
+    "docs/continuous.md": {
+      "count": 15,
+      "hash": "3c67aa2d8c6d6f2a6fc2cd6b96cdbdd6a7778ad8702e6e75aff99c904714b345"
+    },
     "docs/current-pcb-prompt.md": {
-      "count": 2,
-      "hash": "591e22169b045b99ce7d051a56bab6b9c6db74f700a95fa190a6a384fda5a46e"
+      "count": 3,
+      "hash": "02811713b15e0ad317384de7e4001b6af46f067eaf130f6a215ea4f7581355c1"
+    },
+    "docs/parts-3d.md": {
+      "count": 8,
+      "hash": "54dd306dc640bad79440a8cb76faaa1b64c49feb9cd046eab5a882de7ce1e7bd"
     },
     "docs/pcb-copper.md": {
       "count": 11,
@@ -140,7 +148,7 @@
     },
     "docs/pcb-joint.md": {
       "count": 12,
-      "hash": "f52288749559d59b5a7d6513816ae29db871f6598359428a90aad6709a59d5cc"
+      "hash": "30a13e8429b9514e3e0ef7c5fe127a6c9390f53766a46869a1d6eb9620b04294"
     },
     "docs/pcb-quality.md": {
       "count": 17,
@@ -151,52 +159,76 @@
       "hash": "9c80ae9ac2a95769bb6bd3b5fb9aa08e8517ac26e18f72320d7c7a4a00e07766"
     },
     "docs/pcb-tools.md": {
-      "count": 22,
-      "hash": "2ad0a6c39fed85f6dcab946eee83f42cb631c420c06e1c04bca794453cd3093c"
+      "count": 21,
+      "hash": "b25f3b3319b7916564f90ef17df5e68a99d7cb24c172f78430017ce9c887036a"
+    },
+    "docs/project-flow.md": {
+      "count": 5,
+      "hash": "696c46fbe5c3c3f5360a3c424db05158d2ee59706c2fde031205c81173f6c189"
     },
     "docs/route-engine.md": {
-      "count": 4,
-      "hash": "b59fae34652e4c77117bdaeeb5df4308018f5338e6a2e4340af0e88b1341afb6"
+      "count": 8,
+      "hash": "5fb07f44ea5fa7165b2ef1d19887a3be9eaee7c03d1a672a74389cca91ce8e8c"
     },
     "docs/schematic-flow.md": {
       "count": 15,
-      "hash": "703050ff01e3ca51b3e2b216abd843f2b926d46992e40a7319d589614f8120d4"
+      "hash": "9369be1436b17dfc139df59e9fe16a9dd1a3eada0124ad2ab2e593ed9143fac1"
     },
     "docs/schematic-layout.md": {
       "count": 6,
       "hash": "da897804ee248f20623d044466b14b9ef260976c36e9ca4a18168bbd2c321a49"
     },
+    "docs/specialists.md": {
+      "count": 6,
+      "hash": "32fb81083a5799491249816a317b4e3d422270760406d31e6ff0088510d039ce"
+    },
     "docs/workflow.md": {
       "count": 3,
       "hash": "73731057e4ebefc9f88d08d71fc3a181ff17c97cc5cd38edb2921b2038049250"
     },
+    "lib/autonomy.mjs": {
+      "count": 9,
+      "hash": "641c4b4b6517a67dad7a52e9b8024bb9a5c241de6d91a8f6e50b5d9063c359c7"
+    },
     "lib/controlled.mjs": {
-      "count": 7,
-      "hash": "36a071e53e793017afd215b21eabf60c5c3acd92beaa0c97bd759fe3e26f3a2d"
+      "count": 13,
+      "hash": "9cb8679d87d5a3e3e8f0e7d259466a03a2290843b6062a40b815fc948deebed0"
     },
     "lib/copper-plan.mjs": {
       "count": 3,
       "hash": "f482edb2af0b76a92dc62d6231d4c28b89ea49273559d17fcac6dae3e79649f9"
+    },
+    "lib/design-audit.mjs": {
+      "count": 11,
+      "hash": "967089abe7379663129c4976e779f02b2f5c99388ce257e33b267e7cb825147c"
     },
     "lib/easyeda_archive.py": {
       "count": 5,
       "hash": "362ba1250158e0ce46db7323084091bbcad7d382062843f0f6c2f9b8e6248ef1"
     },
     "lib/eda.mjs": {
-      "count": 10,
-      "hash": "1b475e38edb4b81361d5ee77ee4d13b675deabed107dbdca2f51abf53924de2a"
+      "count": 11,
+      "hash": "fb2e7de139e1c5e3ae2cbb752d40d53f0a25f6f9575da2e8f2f221d8293b0f62"
     },
     "lib/live-scope.mjs": {
-      "count": 34,
-      "hash": "da2792a65ed6f57f4fbb8b8d38c69f4b0dfd655afab8d7e5e24479a41766df12"
+      "count": 44,
+      "hash": "582f988cde435ceecbd6ab1da8d1400ccc4cdd5756573a819308008159c825f2"
     },
     "lib/local-mcp.mjs": {
       "count": 5,
       "hash": "48ce9ed9ee26c6a0ede2d68348a0a33acb4c6dacaa2b9b6f7bf8c1c22266680b"
     },
     "lib/mcp-http.mjs": {
-      "count": 18,
-      "hash": "59872794dbf62b93cd9ff937b5412c432a592e1086ecb7c450116a4f2a8aa7ad"
+      "count": 20,
+      "hash": "fff013724ecde163b680ba66a78f76df4817817104831558ccf577d7705055a4"
+    },
+    "lib/pages.mjs": {
+      "count": 10,
+      "hash": "00b39e1479178b8be99d175b779610f4b1902ec01d5ff2b99740cdcc35422cc7"
+    },
+    "lib/part-model.mjs": {
+      "count": 1,
+      "hash": "9a3c06aecb0980feb5b71cd650d1f10b4b0cdefb71909f63bec311bc0b4ee9da"
     },
     "lib/pcb-checks.mjs": {
       "count": 9,
@@ -219,12 +251,12 @@
       "hash": "68ab5bcbdc15ada6691589788234ba4f124de4ed2a65b27ee9b4d353ecd9b77b"
     },
     "lib/pcb-layers.mjs": {
-      "count": 34,
-      "hash": "cfbdfb49e67930ad11e2edb9c380b52abad1558db55d2ed7a0a57d1077baf1a2"
+      "count": 36,
+      "hash": "85905a757950268362794aa241bd9943bdf72f2194fefe6d9a5748f2e4368294"
     },
     "lib/pcb-layout-review.mjs": {
-      "count": 11,
-      "hash": "468607dfd077342ad4329599a4c94f35d0767caebb9a0cb2638663435a222b4b"
+      "count": 12,
+      "hash": "4c45f257d4761923ab20de4127e3183aab8bf677aba101eb3148f42e6bac3e22"
     },
     "lib/pcb-outline.mjs": {
       "count": 2,
@@ -259,16 +291,20 @@
       "hash": "de05542c6e8932cede282f5f301f3c044e8751034119fadef4363dcd8ee386ec"
     },
     "lib/pcb-session.mjs": {
-      "count": 36,
-      "hash": "7e1ac50573761bc1c0d3690771ff5722fc20f7b38cb29fe5547b4a94fe23604c"
+      "count": 37,
+      "hash": "9a10996483a6a2746a7613c881e0ff6129ee8763db23fe85d622067195668fa9"
     },
     "lib/pcb-stack.mjs": {
       "count": 18,
       "hash": "a631f54a21b522c2164645e81e3b3fb09e91984065cfa1c9f94a4c91ca7b0315"
     },
     "lib/pcb-strategy.mjs": {
-      "count": 22,
-      "hash": "de22b03b4d05e1cf8e0ddaed9d3e06722267b6db0a837bf3d53628e6b2547875"
+      "count": 23,
+      "hash": "81d482068b845deb6eb08a43a1a1e1960fd7cd5fade870d30a48e06aa68f34ce"
+    },
+    "lib/pcb-sync.mjs": {
+      "count": 25,
+      "hash": "29d2778aff93a25c58766ae26bd9d380ee52b19f45ef10890c628362118a6abe"
     },
     "lib/pcb_assembly.py": {
       "count": 3,
@@ -278,9 +314,17 @@
       "count": 12,
       "hash": "ec09becc393e5dd9585403964cd52634a9f352df0766d7e0f1d44dfe34e758ad"
     },
+    "lib/placement-review.mjs": {
+      "count": 10,
+      "hash": "f247a1aa6cb98c203ea9939a98e142438aace53bf6beb909d48706e41b7fe946"
+    },
     "lib/policy.mjs": {
       "count": 4,
       "hash": "64ac9a8002a96c3754860fc37f664342feaa2e0781793c3bcbb15200b176c67b"
+    },
+    "lib/project-flow.mjs": {
+      "count": 29,
+      "hash": "01e519109c6ae1122b59ec4361f2e6a099e958f67fe70a606ae0da55eaf4e501"
     },
     "lib/router-engine.mjs": {
       "count": 21,
@@ -293,6 +337,10 @@
     "lib/router-global.mjs": {
       "count": 4,
       "hash": "ced021d8190ab52e0b1cad342db8a82172179b0b4663ee1026a36af83cc7e677"
+    },
+    "lib/router-library.mjs": {
+      "count": 4,
+      "hash": "370b02fbc71b44df2e3523100b51d086a928dc22c438d1e2ab2d1f0147906dd4"
     },
     "lib/router-negotiate.mjs": {
       "count": 2,
@@ -354,21 +402,37 @@
       "count": 2,
       "hash": "b75fbf5135a79a9891659de6a952ec5dfe225198bd48673a6b34f09f1aa8bd38"
     },
+    "lib/stack-control.mjs": {
+      "count": 7,
+      "hash": "1bb21b20020900e1120904a400e0dfa3990895444042a2854c9ed17c78b575dc"
+    },
+    "lib/stack-goal.mjs": {
+      "count": 11,
+      "hash": "315e330f188000622f1a1f60b104d25a3d3ee3f777513d6758fe8d46876c99c8"
+    },
     "lib/start-mcp-http.mjs": {
       "count": 4,
       "hash": "108bc81a409836842521cac4e2fdfdeba574e21f9d20d04c600c95d21de82a10"
     },
+    "lib/task.mjs": {
+      "count": 2,
+      "hash": "21d5169a3f00334906e86719252f70d6d8c08a9c55892515bbd3a9e5523adf0d"
+    },
     "lib/workspace.mjs": {
-      "count": 1,
-      "hash": "72b1b8c91ed296c4f2f8b5f286262f9aedc7998eeecb735d85e68778a7a6aba4"
+      "count": 2,
+      "hash": "8f352e29f85ec923f01ae70b4641d0a94d4e022bfccca411fd1f13fef41aa7c4"
     },
     "tools/build-copper.mjs": {
       "count": 7,
       "hash": "519ead7bf45d524bee479a2e2f674f738330755fe98e32da9e6e3f102fd8de19"
     },
+    "tools/design.mjs": {
+      "count": 6,
+      "hash": "6c2dcb6c5c7ca065112875d7aa2cdc89f7d13e6f2cf38256c5e22fdaa59ec9a3"
+    },
     "tools/eda-selfcheck.mjs": {
       "count": 11,
-      "hash": "6765bdf5f0a4ff841c3249b31b4c9a46b2d6c6f538227cb06e03cd4bff726794"
+      "hash": "3247c2d632d12d1fecccf3de65ec1923b342dfdab8d8b57861b8eb7a47a6a67a"
     },
     "tools/export_public_library.py": {
       "count": 23,
@@ -376,7 +440,7 @@
     },
     "tools/knowledge.mjs": {
       "count": 9,
-      "hash": "852e869ffd4dcfc6518e489da9f527f87754ca462a5e499af8c9af2bf316df99"
+      "hash": "992188d775cdf5f4e4f1df64cb95fb88481f180fd8c02f9f755e259c8bf88b72"
     },
     "tools/learn.py": {
       "count": 11,
@@ -395,20 +459,20 @@
       "hash": "e1b45b7d485d6c6feedceb74ad1a4707c85f5f194a83f5bbd7470a9af60cc1f5"
     },
     "tools/package_github.py": {
-      "count": 33,
-      "hash": "0d8a8d5fea4ec65e01cb4054a12bb6aad6ac3d66d1a366ed83b2fc7e9dacd36b"
+      "count": 34,
+      "hash": "bfb6c9e978f90807429fd7d915240deccafb61c024c3c5ccf94512697adfb2ad"
     },
     "tools/parts-search.mjs": {
-      "count": 2,
-      "hash": "f89e467b85d9cf1cf2082b6b1fb9b8eb4b7ee7fae7e8c7787617c26a9b08110b"
+      "count": 5,
+      "hash": "2437145687c44be29b74e47f53531c18225e8cb32bf2709b37547379a5b98c2a"
     },
     "tools/pcb-audit.mjs": {
       "count": 8,
       "hash": "cbb536aaf3d66837e3708ca4b65f8d73ab9681bd7dc648bfdc57c75147208127"
     },
     "tools/pcb-commit.mjs": {
-      "count": 14,
-      "hash": "ba30142cc03d8aa771170f68adb66db27bc249cf0b1bfff0b24d34475fc096fb"
+      "count": 16,
+      "hash": "77ddf8394494d2419e48bf286cdbadece00f6dea469aac153f8a3de0024e14d7"
     },
     "tools/pcb-copper.mjs": {
       "count": 9,
@@ -419,16 +483,16 @@
       "hash": "9fcf7ba1b9a88eb7deccc7b2d66c135b7e6a14ad332d5a69d51d0b58f95e125a"
     },
     "tools/pcb-gate.mjs": {
-      "count": 36,
-      "hash": "54c1b1aee0754790f0aa1df7f79c9964728af4d3dd6b11cff8388e75955a5a56"
+      "count": 37,
+      "hash": "b6d9b074b68ceb1530176fd9f4da6040bbc2c13e4441acdae975ab3ae98f18a8"
     },
     "tools/pcb-plan.mjs": {
       "count": 12,
       "hash": "7ecc5b288d3d13d8539e2013574cab96b8c86a0024f2199b392e6d223d1ab361"
     },
     "tools/pcb-preflight.mjs": {
-      "count": 10,
-      "hash": "338e18a281336736e691095b04f199f01cf7dd41e8f4872f70e5bd793db4050b"
+      "count": 16,
+      "hash": "0c0d34667dc950d5430f906d16285e39201721b4f58f0adac95cc08bf1e27fa4"
     },
     "tools/pcb-progress.mjs": {
       "count": 16,
@@ -439,48 +503,56 @@
       "hash": "bdc8aa63dd89e952c16d73b064efe626d90313d3cf7c871e3eecebf9e9999864"
     },
     "tools/pcb-snapshot.mjs": {
-      "count": 4,
-      "hash": "8b92c192e4c58142833a71127696348c18fd2ee8fd36849e535625033e2b0863"
+      "count": 13,
+      "hash": "dde2515db782734004024eb506e9da1af5a6dfd06a7e5a01a875387be7d4b94f"
+    },
+    "tools/pcb-sync.mjs": {
+      "count": 6,
+      "hash": "427634ad6dd191ad49b3fef6774674d6bec14b7fb78adbd79bf07d8d390f7c90"
     },
     "tools/pcb-work.mjs": {
-      "count": 9,
-      "hash": "d5d484e0bd66fd9709870b5d91d86bfda5c259a19f05d144e8983a87b57b72cc"
+      "count": 10,
+      "hash": "8c2393d69846430cd219b8ff237db03ca5416ce78d45a55707efeb805a1b5181"
+    },
+    "tools/project-create.mjs": {
+      "count": 1,
+      "hash": "3e9932a926a1caef3ed7b8bc139c2df2a2a9c4e97e47af0eabe26f0819b934bb"
     },
     "tools/route-engine.mjs": {
       "count": 4,
-      "hash": "9607979177a73796b3fd492535a23650b4e7aee6c0d14e77047464567e8d1fa8"
+      "hash": "bfdebb31d432078ba907b9eeffcb5ab01a220e85937e114cc81e7dc061f33166"
     },
     "tools/route-nets.mjs": {
-      "count": 35,
-      "hash": "89476d7bd20ad1e08987ef2cd05028d9c557285cbffc2778892cc3a3dd082438"
+      "count": 44,
+      "hash": "c76b6139ede8fb64a697928cc5c5bb592b652e2460c580e37f08a0751296ec57"
     },
     "tools/sch-export.mjs": {
       "count": 4,
       "hash": "0be82eae202c4419bd9c5eaabfb8095da4c92ee915d546736013c900bd95ba71"
     },
     "tools/sch-gate.mjs": {
-      "count": 23,
-      "hash": "e4d8adaf94eff5b458dbf3b5b650df63626adc1cd9e176f0337ed6ba5244b023"
+      "count": 27,
+      "hash": "77a2b513c32e640ca196a323bda9c2e2f751894064f351cb6f364740e41d487b"
     },
     "tools/sch-layout.mjs": {
-      "count": 36,
-      "hash": "45af72bf6696dccc03747ad366a3476000908225ed389e280f0cce4f47d6fa65"
+      "count": 37,
+      "hash": "e628e7f72611594ead03439709c9b39329d5e2b3b625c46ab8a0ee39c91226c4"
     },
     "tools/sch-net-verify.mjs": {
-      "count": 5,
-      "hash": "c51c03b760ecac19680a536558ffa71e58f4138d3cd98b31526dfaceb1b4b4a4"
+      "count": 8,
+      "hash": "6f0d19c63c636423913e32b426ba9fffed7db8bf292370fdcfd474a8b1079729"
     },
     "tools/sch-page.mjs": {
-      "count": 14,
-      "hash": "21cac3c3ef6398ceb705d683539a487bc53cdeb7e2d709a8c6dadec0af31366c"
+      "count": 12,
+      "hash": "e1a7ccaf21728d9d1e0859ef47cd5754256bb141350d2a4e0a2f2e0f7163cde2"
     },
     "tools/sessions.mjs": {
       "count": 1,
       "hash": "6de872d55e51a8ee362ebcd99b68bcdaaebec9ff3c6ff6307902fa1bcff9df70"
     },
     "tools/workspace.mjs": {
-      "count": 17,
-      "hash": "63f6aa74a23bc95a3de627d29adef4743773f47e4cf6c223b113dd365048c6bc"
+      "count": 23,
+      "hash": "bf9719339e2ef88fd68b5834f5fd809a8f21d9b1103b7879c5e4ac2b96f952a1"
     }
   }
 }

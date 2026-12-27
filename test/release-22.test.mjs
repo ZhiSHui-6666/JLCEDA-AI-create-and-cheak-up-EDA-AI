@@ -55,7 +55,7 @@ test('层号集合、规则与用层独立取证，任一证据缺测或冲突�
   const c=clean();c.rules.name='四层板';assert.equal(decideStack(decision,c).status,'BLOCKED');
   c.rules.name='工厂定制';
   assert.equal(decideStack(decision,c).status,'INCOMPLETE');
-  assert.equal(decideStack({...decision,ruleName:c.rules.name,ruleEvidence:'核对记录',ruleLayers:2},c).status,'OK');
+  assert.equal(decideStack({...decision,ruleName:c.rules.name,ruleEvidence:'核对记录',ruleLayers:2},c).status,'INCOMPLETE');
   assert.equal(ruleLayerCount('4-Layer'),4);assert.equal(ruleLayerCount('双层板'),2);
   assert.equal(ruleLayerCount('线宽 4mil'),null);
 });

@@ -3,7 +3,8 @@ import {routeReadiness,routingKey} from '../lib/pcb-session.mjs';
 import {planReview} from '../lib/copper-plan.mjs';
 import {digest as traceHash} from '../lib/pcb-strategy.mjs';
 import { createHash } from 'node:crypto';
-import {readFileSync, outputPath} from '../lib/workspace.mjs';
+import {guardStage} from '../lib/task.mjs';
+import {workspace,prepareOutput,readFileSync, outputPath} from '../lib/workspace.mjs';
 import {writeFileSync, renameSync} from 'node:fs';
 import { runMain } from '../lib/eda.mjs';
 import { decideStack } from '../lib/pcb-stack.mjs';
@@ -75,7 +76,8 @@ runMain(import.meta.url,async()=>{
   const [file,snapshot,action='status',note,...nets]=process.argv.slice(2);
   if(!file?.endsWith('.progress.json')||!snapshot) throw Error('用法 <项目.progress.json> <最新快照.json> status|confirm|done|block [依据] [网络…]');
   const read=f=>JSON.parse(readFileSync(f,'utf8').replace(/^\uFEFF/,''));
-  if(action!=='status')outputPath(file);
+  if(action==='confirm')guardStage(workspace.status(),'routing');
+  if(action!=='status')prepareOutput(file);
   let state;
   try{state=read(file);}catch(err){if(err.code!=='ENOENT') throw err;}
   if(state&&!Array.isArray(state.history)) throw Error('不是 PCB 进度文件');

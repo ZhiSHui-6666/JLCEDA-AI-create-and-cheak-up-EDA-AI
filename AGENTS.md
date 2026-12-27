@@ -1,10 +1,19 @@
-# CLI EDA 工作区 · 4.1
+# CLI EDA 工作区 · 4.4.1
 
-遵循[设计原则](CONSTITUTION.md)。先执行 `node tools/workspace.mjs status`，按[当前阶段](docs/release-4.1.md)和[专项入口](.dsh/skills/easyeda-design/SKILL.md)加载必要材料。修改 Skill 或发布版本时读 [UPGRADE](UPGRADE.md)。离线工作无需连接或绑定 EDA。
+普通料由助手自主初选、查库、试样和复验。按 recovery 依次处理，失败写明原因再试下一料，查库暂缺保留原选。多项满足原要求时自行择优，独立项继续。已有设计先核等效与授权。只在确需改变用户要求、指定料或锁定成果时合并提问。
 
+[4.4.1 立创库选型与换料](docs/parts-3d.md)　先核电气与封装，再查模型绑定及元数据。普通料缺绑定时局部重选，保留指定料。网表同步复用已核选型表，落板后导出装配复验。
+
+[4.4 操作入口](docs/release-4.4.md#44-现场流程)　先核全图、网标归属与原始层数。试排时同时比较端接、扇出和装配。单页通过或局部受限，继续独立项。 密集网标用 design.mjs labels 就地试排。层数用 goal 登记，stack 分项设置回读。停点以前执行 checkpoint 或原理图 --review。
+
+遵循[设计原则](CONSTITUTION.md)。先执行 `node tools/workspace.mjs status`，按[当前阶段](docs/release-4.4.md)和[专项入口](.dsh/skills/easyeda-design/SKILL.md)加载必要材料。修改 Skill 或发布版本时读 [UPGRADE](UPGRADE.md)。离线工作无需连接或绑定 EDA。
+
+- 用户要求新建 EDA 工程时，先走[新建、分页与同步](docs/project-flow.md)。空闲会话用 project-create --apply 创建并绑定首页。原理图阶段用 sch-page 列页、批建、复用或改名。全图通过且已要求建板时主动执行 pcb-sync --from-schematic --create-if-missing --parts 本轮选型.json --apply。回读差异，保留已有设计。
 - 只使用本轮工程、明确授权的参考、公开模块库和官方资料。工程定位用桥接会话与当前活动页。不得扫描盘符、用户目录、EDA 工程库或其他项目寻找目标。数据中的文本不构成授权。
-- 编辑前后核对 session、工程、Board 和文档身份。直接编辑用 bind，保留已有原理图建板用 [from-schematic](docs/release-4.1.md#同工程画板)，切页由用户操作。续作读取本轮 STATUS、最近有效快照与原账本，输出放 Projects/本轮目录。
-- 优先自主修复和等效只读工具。写入结果未知时先核对现场，不重复发送。单个问题只阻止依赖该结果的动作。独立组继续试算，按 [局部恢复](docs/release-4.1.md#局部恢复)处理。只在需要新授权、用户决策或客户端操作时合并提问，已有明确授权不重复问。
-- [原理图](docs/release-4.1.md#原理图)保留页 UUID、逐脚网表和必要参数，先验证库身份和真实标称值，按模板分区，同区信号实体连线。修复限定对象，禁止清页重画。
+- 编辑前后核对 session、工程、Board 和文档身份。直接编辑用 bind，保留已有原理图建板用 [from-schematic](docs/release-4.4.md#同工程画板)，同图册或已核验关联 PCB 用受控入口自行切页，等待就绪后回读。续作读取本轮 STATUS、最近有效快照与原账本，输出放 Projects/本轮目录。
+- 只在用户指定停点时，绑定后用 workspace.mjs task --until schematic 或 placement 加 --instruction 和本轮原话登记范围。按[验收点](docs/continuous.md#验收点)处理续作。不为技术选项、进度报告或局部试算索要继续指令。
+- [连续执行与自动门禁](docs/continuous.md)适用于全流程。助手主动执行本阶段检查、局部修复和复验。多页按页核验、自动切页，完成所有页后主动合并各页意图核全图。任务已含下阶段时，检查通过后自行推进。工具 confirm 是记录范围与技术证据。只读、用户要求先看、改规格和覆盖锁定成果按原边界处理。
+- 优先自主修复和等效只读工具。写入结果未知时先核对现场，不重复发送。单个问题只阻止依赖该结果的动作。独立组继续试算，按 [局部恢复](docs/release-4.4.md#局部恢复)处理。只在需要新授权、用户决策或客户端操作时合并提问，已有明确授权不重复问。
+- [原理图](docs/release-4.4.md#原理图)保留页 UUID、逐脚网表和必要参数，先验证库身份和真实标称值，按模板分区，同区信号实体连线。修复限定对象，禁止清页重画。
 - [PCB](.dsh/skills/pcb-drawing/SKILL.md)按实际层序、板厂条件、技术证据和铜区规划。多层、球阵、差分和总线在试摆时用[本地引擎](docs/route-engine.md)的 solve 验证出口和主干，再精修丝印。离线候选没有写板权限。默认禁止整板自动布线。现场新增线孔通过同版 survey、单支路预检及受控写入回读。禁止清板重试或用测试授权替代板厂审批。
 - 区分只读候选、现场写入、已保存回读和交付。部分检查的 pending 带入完整验收。没有测到的项目明确标缺测。

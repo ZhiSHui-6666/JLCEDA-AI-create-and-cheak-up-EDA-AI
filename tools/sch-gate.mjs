@@ -14,7 +14,7 @@ import { checkSelection } from '../lib/sch-selection.mjs';
 import { expectedLayout } from '../lib/sch-layout.mjs';
 import {readFileSync} from '../lib/workspace.mjs';
 import { classifySch } from './drc-severity.mjs';
-import { readIntent, readNetlist, compareNetlist } from './sch-net-verify.mjs';
+import { readIntent, readNetlist, compareNetlist,comparePage } from './sch-net-verify.mjs';
 
 import {sheetDisplay} from '../lib/sch-display.mjs';
 const CODE_DRC = `
@@ -77,8 +77,9 @@ return { page: { id: page.uuid, visible: page.showTitleBlock, fields: page.title
   pages: pages.filter(p => p.parentSchematicUuid === page.parentSchematicUuid).map(p => ({ id: p.uuid, name: p.name })) };
 `;
 
-export async function checkSchematic(cli, intent, expectedPages, plan, parts) {
-  const target = await cli.requireDocument('schematic');
+import {sheetContent,auditPage,recordPage,systemReview,projectProfile} from '../lib/design-audit.mjs';
+export async function checkSchematic(cli, intent, expectedPages, plan, parts, expected,allow=[]) {
+  const target = await cli.requireDocument('schematic',expected);
   await cli.waitConsistent();
   const meta = await cli.exec(CODE_META);
   if (!meta?.page || meta.page.id !== target.documentId || !meta.page.fields ||
@@ -125,6 +126,7 @@ export async function checkSchematic(cli, intent, expectedPages, plan, parts) {
   }
   if (drcErrors.length) blockers.push('DRC 错误级: ' + drcErrors.map(group => group.rule).join(', '));
   const geometryChecks = [
+    ['G16 网标远离所属导线或对应错误引脚行',layout.wireDrawing.detached.length],
     ['G14 网名压自身导线',layout.wireDrawing.overprints.length],
     ['G14 同组重复描线',layout.wireDrawing.retraced.length],
     ['G8 图幅外文字或图元',layout.outside.length],
@@ -147,12 +149,26 @@ export async function checkSchematic(cli, intent, expectedPages, plan, parts) {
 
   if (layout.boxCount > 0 && layout.titleCount === 0) blockers.push('G8 有分区框但无功能标题');
   for (const [check, count] of geometryChecks) if (count > 0) blockers.push(check + ': ' + count);
-  const netlist = intent ? compareNetlist(intent, await readNetlist(cli)) : null;
+  const multi=meta.pages.length>1;
+  const actual=intent?await readNetlist(cli):null;
+  const netlist = !intent?null:multi?comparePage(intent,actual,
+    sheet.parts.flatMap(p=>p.pins.map(q=>p.ref+'.'+q.n))):compareNetlist(intent,actual);
   if (netlist && !netlist.ok) blockers.push('逐脚网表与意图不一致');
   await cli.requireDocument('schematic', target);
-  return { verdict: blockers.length ? 'FAIL' : incomplete.length ? 'INCOMPLETE' : 'SCHEMATIC-AUTO-PASS',
+  const content=sheetContent(sheet,plan?.plan??plan,layout.wireDrawing.pinContacts);
+  const change=await auditPage(sheet,undefined,allow);
+  blockers.push(...(change.issues??[]));
+  const system=!multi&&intent?systemReview(intent,projectProfile(),parts):null;
+  if(system)blockers.push(...system.issues);
+  const queue=multi?await recordPage(sheet,meta,blockers.length?'BLOCKED':incomplete.length?'INCOMPLETE':'OK'):undefined;
+  return {content,change,system,queue,verdict: blockers.length ? 'FAIL' : incomplete.length ? 'INCOMPLETE' : multi?'SCHEMATIC-PAGE-PASS':'SCHEMATIC-AUTO-PASS',
     target,sessionId:sheet.sessionId,server:sheet.server,blockers,missing:incomplete,flow,selection,display,
     drc, pins, layout, meta, netlist, pending: [
+      ...(selection.modelReview??[]).map(r=>'模型预检 '+r.ref+' '+r.status+' '+r.next),
+      ...(selection.modelRemapped??[]).map(r=>'模型首件回读 '+r.ref),
+      ...(selection.modelPending??[]).map(r=>'保留原料并补验 '+r.ref),
+      ...content.pending,...(system?.pending??[]),
+      ...(multi?['当前仅完成本页检查，所有页完成后用 sch-net-verify.mjs 合并逐页意图核全图']:[]),
       ...layout.wireDrawing.detours.map(w=>'复核长绕线 '+w.net),
       ...layout.wireDrawing.pinContacts.map(p=>'复核引脚文字与走线 '+p.text+' '+p.at),
       '逐脚核对真 NC 与封装',
@@ -178,7 +194,12 @@ runMain(import.meta.url, async () => {
   }
   const plan=file?JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,'')):undefined;
   const parts=records?JSON.parse(readFileSync(records,'utf8').replace(/^\uFEFF/,'')):undefined;
-  const report = await checkSchematic(await connect(), path ? readIntent(path) : undefined, pages,plan,parts);
+  const report = await checkSchematic(await connect(), path ? readIntent(path) : undefined, pages,plan,parts,undefined,(value('--only-ids')??'').split(',').filter(Boolean));
+  const {stageAction}=await import('../lib/task.mjs');
+  const {workspace}=await import('../lib/workspace.mjs');
+  const local=report.verdict==='SCHEMATIC-PAGE-PASS';
+  const status=report.blockers.length?'BLOCKED':local||report.verdict==='SCHEMATIC-AUTO-PASS'?'OK':'INCOMPLETE';
+  report.followUp=stageAction('schematic',{status,independent:report.queue?.independent,scope:local?'page':'schematic'},workspace.status());
   console.log(JSON.stringify(report, null, 2));
   return report.verdict==='INCOMPLETE' ? 2 : report.blockers.length ? 1 : 0;
 });

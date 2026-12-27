@@ -1,6 +1,7 @@
 #!/usr/bin/env node
+import {routeAction} from '../lib/autonomy.mjs';
 import {planReview} from '../lib/copper-plan.mjs';
-import {readFileSync, writeFileSync, outputPath} from '../lib/workspace.mjs';
+import {readFileSync, writeFileSync, outputPath, prepareOutput} from '../lib/workspace.mjs';
 import {parseArgs} from 'node:util';
 import {runMain} from '../lib/eda.mjs';
 import {withLedger,survey,signalLayers,searchStats} from '../lib/pcb-strategy.mjs';
@@ -51,7 +52,7 @@ export function residual(b,s,state){
 
 export function brief(r){
   const {status,net,layers,ratlines,stop,reason,expanded,elapsedMs,cached,nearby,next,remaining}=r;
-  return {attempts:r.attempts,failures:r.failures?.slice(0,4),untried:r.untried,recovery:r.recovery,independent:r.independent,requests:r.requests,pendingCount:r.pendingCount,event:r.event,count:r.count,id:r.id,remainingParts:r.remainingParts,joint:r.joint?.slice(0,6),reports:r.reports?.slice(0,3),byLayer:r.byLayer,readiness:r.readiness,routing:r.routing,routingFindings:r.routingFindings,
+  return {coverage:r.coverage,followUp:r.followUp,strategies:r.strategies,attempts:r.attempts,failures:r.failures?.slice(0,4),untried:r.untried,recovery:r.recovery,independent:r.independent,requests:r.requests,pendingCount:r.pendingCount,event:r.event,count:r.count,id:r.id,remainingParts:r.remainingParts,joint:r.joint?.slice(0,6),reports:r.reports?.slice(0,3),byLayer:r.byLayer,readiness:r.readiness,routing:r.routing,routingFindings:r.routingFindings,
     blocked:r.blocked,check:r.check,target:r.target,completed:r.completed,pending:r.pending?.slice(0,10),measuredNets:r.measuredNets,groups:r.groups,commits:r.commits,fanout:r.fanout?.devices,unresolved:r.fanout?.blocked.slice(0,6),warnings:r.warnings?.slice(0,5),copperPlan:r.copperFindings?{status:r.copper,findings:r.copperFindings}:undefined,assembly:r.assembly,qualityMissing:r.qualityMissing,qualityIssues:r.qualityIssues,status,net,layers,ratlines,stop,reason,expanded,elapsedMs,cached,nearby,next,remaining,
     issues:r.issues?.slice(0,5),missing:r.missing?.slice(0,5),affected:r.affected?.length,
     removedOrChanged:r.changed?.length,changedRoutes:r.changedRoutes?.length,newRoutes:r.newRoutes?.length,growth:r.growth?.slice(0,4),points:r.points?.length,
@@ -62,7 +63,7 @@ runMain(import.meta.url,async()=>{
   const {values:v,positionals:[mode,file]}=parseArgs({allowPositionals:true,
     options:Object.fromEntries(['stack','input','state','after','gerber','out'].map(k=>[k,{type:'string'}]))});
   const read=f=>JSON.parse(readFileSync(f,'utf8').replace(/^\uFEFF/,''));
-  if(v.out)outputPath(v.out);
+  if(v.out)prepareOutput(v.out,{exclusive:true});
   if(v.state&&['survey','branch','probe','joint','next'].includes(mode))outputPath(v.state);
   if(mode==='stats'&&v.state){
     const stats=searchStats(read(v.state));
@@ -87,7 +88,9 @@ runMain(import.meta.url,async()=>{
   if(mode==='report')result=residual(b,s,v.state?read(v.state):null);
   if(mode==='plan'){
     const plan=survey(b,s,p),draft=draftRouting(b,s,plan);
-    if(v.out)writeFileSync(v.out,JSON.stringify(draft,null,2)+'\n',{flag:'wx'});
+    if(['joint','probe','branch','ready','survey'].includes(mode)&&(['BLOCKED','INCOMPLETE','RECOVER'].includes(result.status)||result.routing==='INCOMPLETE'))
+    result.followUp=routeAction(mode==='joint'?{joint:result,reason:result.reason}:{...result,ready:{independent:result.independent?.map(x=>x.net)}});
+  if(v.out)writeFileSync(v.out,JSON.stringify(draft,null,2)+'\n',{flag:'wx'});
     console.log(JSON.stringify({status:'DRAFT',out:v.out,groups:draft.routingPlan.groups.length,
       byLayer:plan.byLayer,joint:plan.joint.slice(0,8),priorities:plan.rank.slice(0,5),draft:v.out?undefined:draft},null,2));return 0;
   }
@@ -97,7 +100,7 @@ runMain(import.meta.url,async()=>{
   }
   if(mode==='joint')result=withLedger(v.state,(_,state)=>jointLayout(state,b,s,p));
   if(mode==='next')result=withLedger(v.state,(_,state)=>nextJoint(state,b,s));
-  if(mode==='probe')result=withLedger(v.state,(_,state)=>probeLayout(state,b,s,p));
+  if(mode==='probe')result=withLedger(v.state,(_,state)=>probeLayout(state,b,s,{autoRetry:true,...p}));
   if(mode==='ready')result=routeReadiness(v.state?read(v.state):null,b,s,{baseline:true});
   if(mode==='survey')result=v.state?withLedger(v.state,(_,state)=>startSurvey(state,b,s,p)):survey(b,s,p);
   if(mode==='survey'&&!v.state){
@@ -106,7 +109,7 @@ runMain(import.meta.url,async()=>{
     const q=planReview(b,s);
     result.copper=q.status;result.copperFindings=[...q.issues,...q.missing].slice(0,6);
   }
-  if(mode==='branch')result=withLedger(v.state,(_,state)=>runBranch(state,b,s,p));
+  if(mode==='branch')result=withLedger(v.state,(_,state)=>runBranch(state,b,s,{autoRetry:true,...p}));
   if(mode==='compare'){
     const after=read(v.after);
     signalLayers(after,s);

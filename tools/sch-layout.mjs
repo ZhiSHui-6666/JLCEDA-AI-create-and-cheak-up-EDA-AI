@@ -6,6 +6,7 @@ import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
 import { connect, runMain } from '../lib/eda.mjs';
 import {withTitle,verifyPage} from '../lib/sch-page.mjs';
+import {auditPage,sheetContent} from '../lib/design-audit.mjs';
 import { capture } from '../lib/sch-capture.mjs';
 import { auditSheet, frameIssues } from '../lib/sch-visual.mjs';
 import {canvasWires,checkSvg} from '../lib/sch-wire-check.mjs';
@@ -98,7 +99,7 @@ runMain(import.meta.url,async()=>{
   parts <现场.json> --parts <选型.json> [--partial]
   score <方案.json> [--limit 3]
   repair <完整方案.json> --only auto|C1,R2 [--snapshot <现场.json>] --out <修复.json> [--svg <修复.svg>]
-  capture --out <现场.json> [--draft <试排草稿.json>]
+  capture --out <现场.json> [--draft <试排草稿.json>] [--layout 方案.json --intent 意图.json --parts 选型.json] [--partial]
 仅 capture 连接 EDA，所有模式均不写入工程。参见 docs/schematic-layout.md。`);
     return 0;
   }
@@ -106,8 +107,8 @@ runMain(import.meta.url,async()=>{
     limit:{type:'string'},out:{type:'string'},svg:{type:'string'},only:{type:'string'},draft:{type:'string'},
     template:{type:'string'},intent:{type:'string'},parts:{type:'string'},partial:{type:'boolean'},
     layout:{type:'string'},snapshot:{type:'string'},reflow:{type:'boolean'},demo:{type:'boolean'},public:{type:'boolean'}}});
-  if(v.intent&&!['plan','check','repair','score'].includes(mode)||v.parts&&!['plan','repair','score','check','parts'].includes(mode)||
-    v.partial&&mode!=='parts'||v.reflow&&mode!=='plan'||v.layout&&!['check','parts'].includes(mode)||v.snapshot&&mode!=='repair')
+  if(v.intent&&!['capture','plan','check','repair','score'].includes(mode)||v.parts&&!['capture','plan','repair','score','check','parts'].includes(mode)||
+    v.partial&&!['capture','parts'].includes(mode)||v.reflow&&mode!=='plan'||v.layout&&!['capture','check','parts'].includes(mode)||v.snapshot&&mode!=='repair')
     throw Error('参数与操作不匹配，参见 --help');
   const limit=Number(v.limit??(mode==='search'?3:8));
   if(!Number.isInteger(limit)||limit<1||limit>50)throw Error('limit 范围 1..50');
@@ -120,11 +121,24 @@ runMain(import.meta.url,async()=>{
   if(mode==='focus'){print(focus(lookup(arg,folder),ref,limit));return 0}
   if(mode==='capture'){
     if(!v.out)throw Error('capture 需用 --out 指定新的现场快照文件');
-    const sheet=await capture(await connect());
+    const cli=await connect(),sheet=await capture(cli);
+    sheet.change=await auditPage(sheet,undefined,(v.only??'').split(',').filter(Boolean));
     save(v.out,sheet);
+    if(sheet.change.issues?.length){print(sheet.change);return 1}
     if(v.draft)save(v.draft,draft(sheet));
-    print({target:sheet.target,session:sheet.sessionId,parts:sheet.parts.length,wires:new Set(sheet.wires.map(w=>w.id)).size,segments:sheet.wires.length,
+    let gate;
+    if(!v.partial&&(sheet.wires.length||v.intent||v.layout)){
+      const {savedGate}=await import('../lib/autonomy.mjs');
+      gate=await savedGate('schematic',async()=>{
+        const {checkSchematic}=await import('./sch-gate.mjs');
+        return checkSchematic(cli,v.intent?readIntent(v.intent):undefined,undefined,
+          v.layout?read(v.layout):undefined,v.parts?read(v.parts):undefined,sheet.target);
+      },sheet.target);
+      delete gate.saved;
+    }
+    print({gate,target:sheet.target,session:sheet.sessionId,parts:sheet.parts.length,wires:new Set(sheet.wires.map(w=>w.id)).size,segments:sheet.wires.length,
       missing:sheet.missing.length,out:v.out,draft:v.draft});
+    if(gate&&gate.status!=='OK')return gate.status==='BLOCKED'?1:2;
     return sheet.missing.length?2:0;
   }
   if(mode==='parts'){
@@ -164,7 +178,7 @@ runMain(import.meta.url,async()=>{
       'orphanPart','badTitle','collision','bodyCross','bodyOverlap','textOnFrame','textOnWire','openBoxes','outside'];
     const issues=[...report.zoneIssues,...keys.flatMap(k=>report[k].map(detail=>({code:k,detail})))];
     const drawing=report.wireDrawing;
-    for(const k of ['overprints','retraced'])for(const detail of drawing[k])issues.push({code:k,detail});
+    for(const k of ['overprints','retraced','detached'])for(const detail of drawing[k])issues.push({code:k,detail});
     report.display=sheetDisplay(input,v.parts?read(v.parts):undefined,plan);
     for(const extra of [report.flow,report.selection,report.display])if(extra){
       report.missing.push(...extra.missing);
@@ -173,7 +187,7 @@ runMain(import.meta.url,async()=>{
     if(report.boxCount&&!report.titleCount)issues.push({code:'缺少分区标题'});
     const verdict=report.missing.length?'INCOMPLETE':issues.length?'FAIL':intent?'SIGNAL-GEOMETRY-PASS':'GEOMETRY-PASS';
     if(v.out)save(v.out,{...report,verdict,target:input.target,sessionId:input.sessionId,server:input.server,captured:input.captured,issues});
-    print({source:'capture',verdict,page:report.page,svg:report.svg,wireDrawing:{groups:drawing.groups,overprints:drawing.overprints.length,
+    print({source:'capture',verdict,page:report.page,svg:report.svg,wireDrawing:{groups:drawing.groups,detached:drawing.detached.length,overprints:drawing.overprints.length,
       retraced:drawing.retraced.length,detours:drawing.detours.length,pinContacts:drawing.pinContacts.length},count:issues.length,issues:issues.slice(0,limit),missing:report.missing.slice(0,limit),flow:report.flow?.blocks,warnings:report.flow?.warnings.slice(0,limit),estimated:report.estimatedNetLabels.length});
     return report.missing.length?2:issues.length?1:0;
   }
@@ -187,6 +201,7 @@ runMain(import.meta.url,async()=>{
   if(data.origin?.missing?.length)throw Error('可见属性缺测，需补测后再试排');
   if(mode==='check'||mode==='score'){
     const report=checkLayout(data);
+    report.content=sheetContent(null,data);
     if(intent){
       const route=preflight(expectedLayout(data),intent);
       report.issues.push(...route.issues);

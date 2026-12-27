@@ -7,11 +7,11 @@ import {scopedInvoke,schematicPcbCode} from '../lib/live-scope.mjs';
 function fixture(t){
  const dir=fs.mkdtempSync(resolve('.drawing-'));
  t.after(()=>{if(dirname(dir)===process.cwd()&&dir.startsWith(resolve('.drawing-')))fs.rmSync(dir,{recursive:true,force:true})});
- for(const f of ['lib/eda.mjs','lib/workspace.mjs','lib/controlled.mjs','lib/pcb-readback.mjs','lib/pcb-checks.mjs','lib/pcb-physical.mjs','lib/pcb-layers.mjs','lib/live-scope.mjs','lib/local-mcp.mjs','lib/mcp-http.mjs','tools/workspace.mjs','tools/github-files.json','docs/current-pcb-prompt.md','test/mock-editor.mjs']){
+ for(const f of ['lib/eda.mjs','lib/project-flow.mjs','lib/part-model.mjs','lib/pcb-sync.mjs','lib/stack-control.mjs','lib/stack-goal.mjs','lib/design-audit.mjs','lib/task.mjs','lib/workspace.mjs','lib/controlled.mjs','lib/pcb-readback.mjs','lib/pcb-checks.mjs','lib/pcb-physical.mjs','lib/pcb-layers.mjs','lib/live-scope.mjs','lib/local-mcp.mjs','lib/mcp-http.mjs','tools/workspace.mjs','tools/pcb-sync.mjs','tools/project-create.mjs','tools/sch-page.mjs','lib/pages.mjs','tools/github-files.json','docs/current-pcb-prompt.md','test/mock-editor.mjs']){
     fs.mkdirSync(dirname(join(dir,f)),{recursive:true});fs.copyFileSync(f,join(dir,f));
  }
- const run=(args,state='missing',kind='sheet',error=null)=>{
-   const p=spawnSync(process.execPath,['--import','./test/mock-editor.mjs','tools/workspace.mjs',...args.split(' ')],
+ const run=(args,state='missing',kind='sheet',error=null,tool='workspace')=>{
+   const p=spawnSync(process.execPath,['--import','./test/mock-editor.mjs','tools/'+tool+'.mjs',...args.split(' ')],
      {cwd:dir,encoding:'utf8',env:{...process.env,LCEDA_MCP_TOKEN:'mock',LCEDA_SESSION_ID:'test',STATE:state,KIND:kind}});
    if(error){assert.equal(p.status,2,p.stdout+p.stderr);assert.match(p.stderr,error);return}
    assert.equal(p.status,0,p.stdout+p.stderr);return JSON.parse(p.stdout);
@@ -84,4 +84,33 @@ test('从原理图建板时保留源图，用户明确切回编辑后不残留�
  assert.equal(run('status').scope.drawing.pcbId,'pcb-id');
  run('bind --kind schematic','present');
  assert.equal(run('status').scope.drawing,undefined);
+});
+
+test('真实命令跨进程执行到用户指定的停点，先看原理图时不发建板调用',t=>{
+ const {run}=fixture(t);
+ run('bind');
+ run('task --until schematic --instruction review-schematic');
+ run(start,'missing','sheet',/REVIEW_BOUNDARY/);
+ assert.equal(run('status').scope.review.until,'schematic');
+ run('task --until placement --instruction continue-layout');
+ assert.equal(run(start).pcb.created,true);
+ assert.equal(run('status').scope.review.until,'placement');
+});
+
+test('跨进程通过模拟 MCP 建工程和首页、批量分页，复用项目回执',t=>{
+ const {run}=fixture(t);
+ const create=()=>run('--name NewDesign --apply','start','sheet',null,'project-create');
+ assert.equal(create().status,'CREATED');
+ assert.equal(create().status,'REUSE');
+ const result=run('batch --names P1,DDR --create','workflow','sheet',null,'sch-page');
+ assert.deepEqual(result.results.map(r=>r.status),['REUSE','CREATED']);
+});
+test('单命令完成原理图到新 PCB，回读真实逐脚差异并保留验收点',t=>{
+ const {run}=fixture(t);
+ run('bind','workflow');run('task --until schematic --instruction review','workflow');
+ const sync=error=>run('--from-schematic --create-if-missing --apply','workflow','sheet',error,'pcb-sync');
+ sync(/REVIEW_BOUNDARY/);
+ run('task --until routing --instruction continue','workflow');
+ const r=sync(null);assert.equal(r.status,'SYNCED');assert.equal(r.post.pins,1);
+ assert.equal(run('status').scope.drawing.sourcePage,'sheet-id');
 });

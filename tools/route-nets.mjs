@@ -20,8 +20,9 @@ import { isRail, auditFlow, paths } from '../lib/sch-flow.mjs';
 import { canvasWires,uniqueBranches } from '../lib/sch-wire-check.mjs';
 import { hits } from '../lib/sch-geometry.mjs';
 import { expectedLayout } from '../lib/sch-layout.mjs';
+import {savedGate} from '../lib/autonomy.mjs';
 import {readFileSync} from '../lib/workspace.mjs';
-import { compareNetlist, readIntent, readNetlist } from './sch-net-verify.mjs';
+import { comparePage,compareNetlist, readIntent, readNetlist } from './sch-net-verify.mjs';
 
 const LEAD = 20;       // 引脚引出长度
 const RISER = 40;      // 旗标立管
@@ -263,9 +264,14 @@ const target = __CLI__.args;
 const page = await eda.dmt_Schematic.getCurrentSchematicPageInfo();
 if (!page || page.uuid !== target.documentId) throw new Error("活动原理图页已变化");
 const pages = await eda.dmt_Schematic.getAllSchematicPagesInfo();
-if (!Array.isArray(pages) || pages.length !== 1 || pages[0].uuid !== page.uuid) {
-  throw new Error("整页布线需要在单原理图页工程中核对全页几何和网表");
-}
+if (!Array.isArray(pages) || pages.filter(p=>p.uuid===page.uuid).length!==1 ||
+    pages.length>1&&(!page.parentSchematicUuid||pages.some(p=>!p.parentSchematicUuid)))
+  throw new Error("当前页与所属图册清单不完整");
+const siblings=pages.filter(p=>p.parentSchematicUuid===page.parentSchematicUuid);
+if(!siblings.some(p=>p.uuid===page.uuid)||siblings.some(p=>!p.uuid)||
+    new Set(siblings.map(p=>p.uuid)).size!==siblings.length||
+    siblings.filter(p=>page.name&&p.name===page.name).length>1)
+  throw new Error("当前页归属或名称不唯一");
 const width = Number(page.titleBlockData?.Width?.value);
 const height = Number(page.titleBlockData?.Height?.value);
 if (!(width > 24 && height > 35)) throw new Error("无法读取图幅");
@@ -296,7 +302,7 @@ for(const a of await eda.sch_PrimitiveAttribute.getAll()){
   if(!text||text.startsWith('={')||a.getState_X()==null||a.getState_Y()==null)throw Error('器件可见属性缺测');
   annotations.push({text,x:a.getState_X(),y:a.getState_Y(),size:a.getState_FontSize()||12,angle:a.getState_Rotation()||0,align:a.getState_AlignMode()||5});
 }
-return { parts, width, height, annotations,
+return { parts, width, height, annotations,pageIds:siblings.map(p=>p.uuid).sort(),
   ...await (async () => { PAYLOAD })(),
   polys: (await eda.sch_PrimitivePolygon.getAll()).map(item => item.getState_Line()),
   rects: (await eda.sch_PrimitiveRectangle.getAll()).map(r=>[r.getState_TopLeftX(),r.getState_TopLeftY(),
@@ -324,6 +330,10 @@ export async function main(opts = {}) {
   const edges=frames.flatMap(segments);
   const plan=opts.layout?expectedLayout(opts.layout):null;
   verifyIdentity({target},plan);
+  const multi=geo.pageIds?.length>1;
+  if(multi&&!geo.pageIds.includes(target.documentId))throw Error('当前页未在同图册中');
+  if(multi&&opts.dryRun===false&&!plan?.origin?.target)
+    throw Error('多页写入先用当前页 capture --draft 生成含 origin.target 的方案，保留本页身份');
   const limits=constraints(plan??{area:[0,0,geo.width,geo.height]});
   const r=limits.clearance;
   const zones=frameIssues(frames,[],[]).boxes;
@@ -557,6 +567,20 @@ export async function main(opts = {}) {
     return cli.exec(readObjects);
   }
 
+  const checkPages=async()=>{
+    if(!multi)return;
+    const ids=await cli.exec(`const page=await eda.dmt_Schematic.getCurrentSchematicPageInfo();
+const all=await eda.dmt_Schematic.getAllSchematicPagesInfo();
+return all.filter(p=>p.parentSchematicUuid===page.parentSchematicUuid).map(p=>p.uuid).sort();`);
+    if(JSON.stringify(ids)!==JSON.stringify(geo.pageIds))throw Error('同图册页面清单变化，核对现场，不重复写入');
+  };
+  await checkPages();
+  const frozenPins=multi?await readNetlist(cli):undefined;
+  const verifyNets=async()=>{
+    await checkPages();
+    const actual=await readNetlist(cli);
+    return multi?comparePage(intent,actual,[...physical.keys()],frozenPins):compareNetlist(intent,actual);
+  };
   let started = false;
   let savedConfirmed = false;
   try {
@@ -620,7 +644,7 @@ export async function main(opts = {}) {
     };
     const readback=await readFlow();
     if(readback.issues.length||readback.missing.length)return {ok:false,target,log,partialChanges:true,flow:readback};
-    const beforeSave = compareNetlist(intent, await readNetlist(cli));
+    const beforeSave = await verifyNets();
     if (!beforeSave.ok) return { ok: false, target, log, partialChanges: true, netlist: beforeSave };
     await cli.requireDocument('schematic', target);
     const saved = await cli.exec(`
@@ -632,7 +656,7 @@ return await eda.sch_Document.save();`, 60000, { documentId: target.documentId }
     const persist = await cli.waitPersist(target.projectId);
     await cli.waitConsistent();
     await cli.requireDocument('schematic', target);
-    const netlist = compareNetlist(intent, await readNetlist(cli));
+    const netlist = await verifyNets();
     const finalFlow=await readFlow();
     if (!netlist.ok||finalFlow.issues.length||finalFlow.missing.length)
       return {ok:false,target,log,saved:true,netlist,flow:finalFlow};
@@ -647,6 +671,16 @@ return await eda.sch_Document.save();`, 60000, { documentId: target.documentId }
 
 runMain(import.meta.url, async () => {
   const args = process.argv.slice(2);
+  const optional=key=>{
+    const i=args.indexOf(key);
+    if(i<0)return;
+    if(!args[i+1]||args[i+1].startsWith('--'))throw Error(key+' 缺少参数');
+    return args.splice(i,2)[1];
+  };
+  const partsPath=optional('--parts'),n=optional('--pages');
+  const pages=n===undefined?undefined:Number(n);
+  if(n!==undefined&&(!Number.isSafeInteger(pages)||pages<1))throw Error('页数须为正整数');
+  const parts=partsPath?JSON.parse(readFileSync(partsPath,'utf8').replace(/^\uFEFF/,'')):undefined;
   const posId=args.indexOf('--replace-id');
   let replaceId;
   if(posId>=0){
@@ -665,10 +699,20 @@ runMain(import.meta.url, async () => {
   if (input.length !== 1 || (args.includes('--apply') && args.includes('--dry-run')) ||
       (args.includes('--per-pin') && args.includes('--chain')) || args.some(arg => arg.startsWith('--') &&
       !['--apply', '--dry-run', '--wipe', '--per-pin', '--chain'].includes(arg))) {
-    throw new Error('用法: node tools/route-nets.mjs <intent.json> --layout <方案.json> [--dry-run | --apply] [--replace-id 导线ID] [--per-pin | --chain]');
+    throw new Error('用法: node tools/route-nets.mjs <intent.json> --layout <方案.json> [--dry-run | --apply] [--parts 选型.json] [--pages 页数] [--replace-id 导线ID] [--per-pin | --chain]');
   }
-  const report = await main({ intentPath: input[0], layout, replaceId, dryRun: !args.includes('--apply'),
+  const cli=await connect();
+  const intent=readIntent(input[0]);
+  const report = await main({ cli,intentPath: input[0], layout, replaceId, dryRun: !args.includes('--apply'),
     wipe: args.includes('--wipe'), topology: args.includes('--per-pin') ? 'perpin' : undefined, chain: args.includes('--chain') });
+  if(args.includes('--apply')&&report.saved){
+    report.gate=await savedGate('schematic',async()=>{
+      const {checkSchematic}=await import('./sch-gate.mjs');
+      await cli.requireDocument('schematic',report.target);
+      return checkSchematic(cli,intent,pages,layout,parts,report.target);
+    },report.target);
+  }
   console.log(JSON.stringify(report, null, 2));
-  return report.ok ? 0 : 1;
+  if(!report.ok||report.gate?.status==='BLOCKED')return 1;
+  return report.gate?.status==='INCOMPLETE'?2:0;
 });

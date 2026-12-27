@@ -8,6 +8,8 @@
  * 退出码：0 = 无 error 级问题；1 = 有 error；2 = 连接不可用
  */
 import process from 'node:process';
+import {configConflict} from '../lib/eda.mjs';
+import {identityCode} from '../lib/live-scope.mjs';
 import {readFileSync} from '../lib/workspace.mjs';
 import {decideStack} from '../lib/pcb-stack.mjs';
 import { classifySch } from './drc-severity.mjs';
@@ -195,11 +197,13 @@ function render(report) {
 
 export async function main() {
   const cli = await connect();
-  const target = await cli.requireDocument();
   if (wantStatus) {
-    console.log(JSON.stringify({ sessionId: cli.session.sessionId, server: cli.server, ...target }, null, 2));
-    return 0;
+    const target=await cli.exec(identityCode);
+    const conflict=configConflict(target);
+    console.log(JSON.stringify({ sessionId: cli.session.sessionId, server: cli.server, ...target,conflict }, null, 2));
+    return conflict?2:0;
   }
+  const target=await cli.requireDocument();
   if (target.kind === 'schematic') await cli.waitConsistent();
   const raw = await cli.exec(header+(target.kind==='pcb'?boardChecks:schematicChecks)+summary);
   const report = typeof raw === 'string' ? JSON.parse(raw) : raw;

@@ -1,6 +1,6 @@
 # 官方 CLI 连接与 API 约定
 
-[4.1 执行顺序](release-4.1.md)统一阶段入口和回读证据。以下说明按当前阶段查阅。
+[4.3 执行顺序](release-4.4.md)统一阶段入口和回读证据。以下说明按当前阶段查阅。
 
 ## 会话和配置
 
@@ -12,7 +12,7 @@
 - 端口被占用时，启动器会保留原服务并显示提示。关闭旧服务的 CMD，或在仓库根目录的 `config.local.json` 中设置空闲的 `port`。启动器和脚本按 `LCEDA_MCP_PORT`、配置文件的 `port`、默认值 3030 的顺序选取端口。
 - 默认令牌保存在 `%USERPROFILE%\.cli-eda\mcp-<端口>.token`，同一 Windows 用户的脚本按端口读取。请勿分享此文件。若自行设置了 `LCEDA_MCP_TOKEN`，启动器和脚本都要使用相同的环境变量，取消该变量即可恢复自动模式。
 
-`node tools/workspace.mjs identify` 可只读核对当前文档。现场设计用 `node tools/workspace.mjs bind`，已有原理图转 PCB 按[同工程画板](release-4.1.md#同工程画板)操作。配置只用于选择会话和额外核对，不能覆盖绑定。工程路径、工程 UUID 和文档 UUID 可以写入私有 `config.local.json`。检查命令从现有会话选择唯一目标。切换工程或页面请直接在 EDA 完成。原理图和 PCB 命令会验证活动文档类型，回读时也会核对目标文档。
+`node tools/workspace.mjs identify` 可只读核对当前文档。现场设计用 `node tools/workspace.mjs bind`，已有原理图转 PCB 按[同工程画板](release-4.4.md#同工程画板)操作。配置只用于选择会话和额外核对，不能覆盖绑定。工程路径、工程 UUID 和文档 UUID 可以写入私有 `config.local.json`。检查命令从现有会话选择唯一目标。用户要求新建工程时按[新工程流程](project-flow.md)自动执行。已有工程按用户指定的目标核实。同图册页面使用 workspace focus，关联 PCB 用 use-pcb，助手按[连续执行](continuous.md)核对切换结果。原理图和 PCB 命令会验证活动文档类型，回读时也会核对目标文档。
 
 ## 查接口与证据
 

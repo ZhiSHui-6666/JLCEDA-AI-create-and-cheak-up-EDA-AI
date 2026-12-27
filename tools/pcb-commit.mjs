@@ -4,7 +4,8 @@ import {routingReview} from '../lib/pcb-routing-plan.mjs';
 import {signalLayers,withLedger} from '../lib/pcb-strategy.mjs';
 import {planReview} from '../lib/copper-plan.mjs';
 // One reviewed branch. Never delete, import or submit a board-wide route.
-import {readFileSync, writeFileSync, outputPath} from '../lib/workspace.mjs';
+import {guardStage} from '../lib/task.mjs';
+import {workspace,prepareOutput,readFileSync, writeFileSync, outputPath} from '../lib/workspace.mjs';
 import {existsSync} from 'node:fs';
 import {parseArgs} from 'node:util';
 import {runMain,connect} from '../lib/eda.mjs';
@@ -13,10 +14,11 @@ import {compilePreview,recordVerifiedSave,routeEvidence,routingKey} from '../lib
 import {drcReport} from '../lib/pcb-checks.mjs';
 import {checkedSnapshot,inventoryProof,applyDelta} from '../lib/pcb-readback.mjs';
 import {snapshot} from './pcb-snapshot.mjs';
-import {snapshotGeometry,assessPcb} from './pcb-gate.mjs';
+import {snapshotGeometry,assessPcb,finishBoard} from './pcb-gate.mjs';
 
 const read=p=>JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,''));
-const close=(v,n)=>Math.abs(v-n)<.005;
+const close=(v,n)=>Number.isFinite(v)&&Number.isFinite(n)&&Math.abs(v-n)<.005;
+const directed=(v,x,y,u,w)=>close(v.StartX,x)&&close(v.StartY,y)&&close(v.EndX,u)&&close(v.EndY,w);
 export function verifyBatch(before,after,s,items,ids,net){
   const keep={...after,Line:after.Line.filter(x=>!ids.includes(x.id)),Via:after.Via.filter(x=>!ids.includes(x.id))};
   if(routingKey(before,s)!==routingKey(keep,s)||ids.length!==items.length||new Set(ids).size!==ids.length)
@@ -24,7 +26,7 @@ export function verifyBatch(before,after,s,items,ids,net){
   for(const [i,p] of items.entries()){
     const via=p.kind==='via',v=after[via?'Via':'Line'].find(x=>x.id===ids[i]);
     if(v?.Net!==net||(via?!close(v.X,p.x)||!close(v.Y,p.y)||!close(v.Diameter,p.diameter)||!close(v.HoleDiameter,p.hole):
-      v.Layer!==p.layer||!close(v.LineWidth,p.width)||!close(v.StartX,p.x)||!close(v.StartY,p.y)||!close(v.EndX,p.u)||!close(v.EndY,p.v)))
+      v.Layer!==p.layer||!close(v.LineWidth,p.width)||!(directed(v,p.x,p.y,p.u,p.v)||directed(v,p.u,p.v,p.x,p.y))))
       throw Error('写入回读不一致 '+ids[i]);
   }
 }
@@ -87,11 +89,19 @@ export async function applyBranch(cli,b,s,p,items){
   timing.totalMs=Math.round(performance.now()-start);
   return {after,ids,timing};
 }
+export function savedOutputFailure(net,error,kind){
+  return {status:'SAVED-RECOVER',saved:true,verified:true,net,failedOutput:kind,reason:error.message,
+    followUp:{action:'READBACK',ask:false,next:'编辑器已保存。补取当前快照，核实回执、DRC 和同版 survey，禁止重放提交。'}};
+}
 runMain(import.meta.url,async()=>{
   const {values:v,positionals:[file]}=parseArgs({allowPositionals:true,options:{
     stack:{type:'string'},input:{type:'string'},state:{type:'string'},apply:{type:'boolean'},out:{type:'string'}}});
   if(!file||!v.stack||!v.input||!v.state||v.apply&&(!v.out||existsSync(outputPath(v.out))))
     throw Error('pcb-commit.mjs 快照 --stack 决策 --state 账本 --input 单分支候选 [--apply --out 新快照]');
+  if(v.apply){
+    guardStage(workspace.status(),'routing');
+    prepareOutput(v.out,{exclusive:true});
+  }
   const b=read(file),s=read(v.stack),state=read(v.state),p=read(v.input);
   const started=performance.now();
   const check=await precheck(b,s,state,p);
@@ -109,7 +119,7 @@ runMain(import.meta.url,async()=>{
   let result;
   try{
     result=await applyBranch(cli,b,s,p,check.items);
-    writeFileSync(v.out,JSON.stringify(result.after),{flag:'wx'});
+    // Preserve a verified save even if local snapshot output later fails.
     withLedger(v.state,(_,ledger)=>{
       if(ledger.failure?.receipt!==receipt)throw Error('账本占用已变化，核对最新回读');
       recordVerifiedSave(ledger,b,s,p,result.after);
@@ -118,12 +128,24 @@ runMain(import.meta.url,async()=>{
     });
   }catch(e){
     withLedger(v.state,(_,ledger)=>{
-      ledger.failure={net:p.net,receipt,at:Date.now(),message:e.message};
+      if(ledger.failure?.receipt!==receipt)throw Error('RECOVER 账本已变化，按现场回读核实，不重发');
+      ledger.failure={net:p.net,receipt,at:Date.now(),message:e.message,...(result?{saved:true,verified:true}: {})};
       (ledger.commits??=[]).push({net:p.net,failed:true,precheckMs,attemptMs:Math.round(performance.now()-started)});
     });
+    if(result){
+      console.log(JSON.stringify(savedOutputFailure(p.net,e,'ledger')));
+      return 2;
+    }
     throw Error(e.message+'；先回读现场并核查局部差异，不重发写入');
   }
   const {after,ids,timing}=result;
-  console.log(JSON.stringify({status:'SAVED-RECHECK',net:p.net,ids,out:v.out,ratlines:after.rats.total,precheckMs,timing}));
-  return 0;
+  try{writeFileSync(v.out,JSON.stringify(after),{flag:'wx'})}
+  catch(e){
+    console.log(JSON.stringify({...savedOutputFailure(p.net,e,'snapshot'),ids,timing}));
+    return 2;
+  }
+  const gate=after.rats.total===0?await finishBoard(cli,s,()=>read(v.state),after.target):
+    {stage:'branch',status:'OK',scope:'已核查单支路差异与 DRC，保留剩余网络待办'};
+  console.log(JSON.stringify({status:'SAVED-RECHECK',saved:true,gate,net:p.net,ids,out:v.out,ratlines:after.rats.total,precheckMs,timing}));
+  return gate.status==='OK'?0:gate.status==='BLOCKED'?1:2;
 });

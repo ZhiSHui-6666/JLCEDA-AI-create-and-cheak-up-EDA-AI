@@ -58,7 +58,7 @@ def edist(a,b,c,d):
     return math.inf
 def boxd(a,b):return sum(max(0,a[k]-b[k+3],b[k]-a[k+3])**2 for k in range(3))
 
-def model_groups(obj,C):
+def model_groups(obj,C,origins=None,diagnosis=None,pads=None):
     """Pro Parts OBJ uses contiguous material runs. Accept only a unique partition registered to every placed origin."""
     runs=[]
     for line in obj:
@@ -68,30 +68,68 @@ def model_groups(obj,C):
     board=bounds(runs.pop())
     require(len(board)==6 and board[2]<0 and abs(board[5])<.002,'无法辨认板体和零件坐标系')
     boxes=[bounds(pts) for pts in runs]
-    paths={0:[]}
-    for c in C.values():
+    # Never substitute the adjacent part or a package from a previous BOM.
+    # An offset is an independently checked local XY offset for this exact export.
+    origins=origins or {}
+    require(set(origins)<=set(C),'模型校准包含未知位号')
+    anchors=[]
+    for box in boxes:
+        center=[(box[k]+box[k+3])/2 for k in (0,1)] if box else None
+        anchors.append({r for r,v in C.items() if center and math.dist(center,xy(v))<=.10})
+    paths={0:((0,0),[])}
+    absent=[]
+    for ref,c in C.items():
+        origin=xy(c)
+        if ref in origins:
+            m=origins[ref]
+            require(m.get('footprintUuid')==c['Footprint']['uuid'] and m.get('manufacturerId')==c.get('ManufacturerId')
+                    and m.get('source','').strip() and m.get('modelDigest')==hashlib.sha256('\n'.join(obj).encode('utf8')).hexdigest()
+                    and len(m['offsetMm'])==2 and all(map(math.isfinite,m['offsetMm'])),'模型原点证据不符 '+ref)
+            a=math.radians(c['Rotation'])
+            u,v=m['offsetMm']
+            origin=origin[0]+u*math.cos(a)-v*math.sin(a),origin[1]+u*math.sin(a)+v*math.cos(a)
+        near=min((math.hypot(*(max(b[k]-origin[k],origin[k]-b[k+3],0) for k in (0,1))) for b in boxes if b),default=None)
+        if diagnosis is not None and near is not None and near>.10:
+            diagnosis.append(dict(ref=ref,code='MODEL_UNCOVERED',nearestMm=rd(near),footprint=c['Footprint']['uuid'],
+                                  manufacturer=c.get('ManufacturerId'),next='核对当前型号与封装的模型绑定、朝向、原点和导出范围，重新导出 OBJ'))
+            absent.append(ref)
+            continue
         next_paths={}
-        for start,seq in paths.items():
+        pin_xy=[xy(p) for p in (pads or []) if p['id'].startswith(c['id'])]
+        for start,(cost,seq) in paths.items():
             points=[]
             for end in range(start,len(boxes)):
                 if not boxes[end]:continue
+                if anchors[end] and ref not in anchors[end]:break
                 points.extend([boxes[end][:3],boxes[end][3:]])
                 box=bounds(points)
                 center=[(box[k]+box[k+3])/2 for k in (0,1)]
-                if math.dist(center,xy(c))<=.10:
-                    next_paths[end+1]=None if end+1 in next_paths or seq is None else seq+[end+1]
+                offset=math.dist(center,origin)>.10
+                if offset and (not pin_xy or diagnosis is None or ref in origins or
+                    not all(box[k]-.01<=pt[k]<=box[k+3]+.01 for pt in [origin]+pin_xy for k in (0,1))):continue
+                # Exploratory fits require full pad-center containment and never clear a gate.
+                score=(cost[0]+int(offset),cost[1]+(round(math.dist(origin,center),4) if offset else 0))
+                prior=next_paths.get(end+1)
+                if not prior or prior[0]>score:
+                    next_paths[end+1]=(score,None if seq is None else seq+[(end+1,offset)])
+                elif prior[0]==score:next_paths[end+1]=(score,None)
+        if paths and not next_paths and diagnosis is not None:
+            diagnosis.append(dict(ref=ref,code='MODEL_ORIGIN_OR_ORDER',next='核对封装原点和 OBJ 顺序，非对称封装按实测偏移校准'))
         paths=next_paths
-    require(paths.get(len(runs)),'模型和位号无法唯一配准，检查原点、器件顺序和模型缺失')
-    starts=[0]+paths[len(runs)]
+    require(paths.get(len(runs),(0,None))[1],'模型和位号无法唯一配准，检查原点、器件顺序和模型缺失')
+    selected=paths[len(runs)][1]
+    starts=[0]+[j for j,_ in selected]
+    for ref,(_,offset) in zip((r for r in C if r not in absent),selected):
+        if offset:diagnosis.append(dict(ref=ref,code='MODEL_ORIGIN_UNVERIFIED',next='模型配准暂按焊盘覆盖定位，补封装原点偏移和型号证据'))
     group={}
     models={}
-    for ref,i,j in zip(C,starts,starts[1:]):
+    for ref,i,j in zip((r for r in C if r not in absent),starts,starts[1:]):
         models[ref]=bounds(p for ps in runs[i:j] for p in ps)
         for k in range(i,j):group[k]=ref
     return models,group
 
-def inspect_mesh(obj,C,gap):
-    models,group=model_groups(obj,C)
+def inspect_mesh(obj,C,gap,origins=None,diagnosis=None,pads=None):
+    models,group=model_groups(obj,C,origins,diagnosis,pads)
     gaps=sorted((boxgap(x,y),i,j) for (i,x),(j,y) in itertools.combinations(models.items(),2))
     vert=[None];faces=collections.defaultdict(list)
     idx=-1
@@ -158,9 +196,17 @@ def artwork(data,suffix):
     require('%FSLAX45Y45*%' in lines and '%MOMM*%' in lines and 'M02*' in lines,'Gerber 单位、格式或结束标志无效 '+suffix)
     return lines
 
-def flashes(lines):
-    ap={};out=[]
+def flashes(lines,regions=None):
+    ap={};out=[];macros={}
+
     for line in lines:
+        if m:=re.fullmatch(r'%AM(PolygonMacro\d+)\*4,1,(\d+),([0-9.,-]+)\*%',line):
+            q=list(map(float,m[3].split(',')))
+            require(len(q)==2*(int(m[2])+1)+1 and q[-1]==0 and q[:2]==q[-3:-1],'锡膏多边形轮廓未闭合')
+            macros[m[1]]=list(zip(q[:-1:2],q[1:-1:2]))
+        if m:=re.fullmatch(r'%ADD(\d+)(PolygonMacro\d+)\*%',line):
+            require(regions is not None and m[2] in macros,'异形光圈需单独核对')
+            ap[m[1]]=macros[m[2]]
         if m:=re.match(r'%ADD(\d+)([A-Za-z]+),(.*)\*%',line):
             key,t,v=m.groups();q=list(map(float,v.split('X')))
             require(t in ('RoundRect','C','R','O'),'未支持的光圈 '+t)
@@ -168,10 +214,14 @@ def flashes(lines):
             else:w=q[0];h=q[-1];r=0 if t=='R' else min(w,h)/2
             ap[key]=(w,h,r)
         if m:=re.match('G54D(\\d+)',line):dim=ap[m.group(1)]
-        if m:=re.match(r'G01X(-?\d+)Y(-?\d+)D03',line):out.append([int(q)/1e5 for q in m.groups()]+list(dim))
+        if m:=re.match(r'G01X(-?\d+)Y(-?\d+)D03',line):
+            x,y=[int(q)/1e5 for q in m.groups()]
+            if isinstance(dim,list):regions.append([(x+u,y+v) for u,v in dim])
+            else:out.append([x,y]+list(dim))
     return out
 
-def inspect_drills(b,data):
+def inspect_drills(b,data,native=None):
+    native=native or {}
     if not b['Via']:return
     lines=member(data['gerber'],'Via.DRL')
     require('METRIC,LZ,0000.00000' in lines and 'G90' in lines and 'M30' in lines,'钻孔单位、坐标模式或结束标志无效')
@@ -191,13 +241,37 @@ def inspect_drills(b,data):
     for via in b['Via']:
         match=min(holes,key=lambda h:math.dist(h[0],xy(via)))
         require(math.dist(match[0],xy(via))<=.001,'钻孔坐标不一致 '+via['id'])
-        require(abs(match[1]-via['HoleDiameter']*.0254)<=.00001,'钻孔孔径不一致 '+via['id'])
+        require(abs(match[1]-native.get(via['id'],via['HoleDiameter'])*.0254)<=.00001,'钻孔孔径不一致 '+via['id'])
         holes.remove(match)
 
 def inspect_masks(b,data,C,out):
     """Bind mask flashes to pads by coordinates and compare actual drill circles."""
     pads={}
-    masks=flashes(artwork(data,'GTS'))
+    top=artwork(data,'GTS')
+    masks=flashes(top)
+    # Use a conservative rectangular bound for a unique closed custom EP opening.
+    # Include arc extrema. An unmatched region remains an incomplete check.
+    if any(p['Pad'][0]=='POLYGON' for p in b['Pad']):
+        for start in (i for i,line in enumerate(top) if line=='G36*'):
+            pts=[]
+            for line in top[start+1:top.index('G37*',start+1)]:
+                match=re.fullmatch(r'G0([123])X(-?\d+)Y(-?\d+)(?:I(-?\d+)J(-?\d+))?D0([12])\*',line)
+                require(match and match[6]==('1' if pts else '2'),'多边形开窗格式或子轮廓待核')
+                point=tuple(int(s)/1e5 for s in match.groups()[1:3])
+                if match[1]!='1':
+                    i,j=int(match[4])/1e5,int(match[5])/1e5
+                    cx,cy=pts[-1][0]+i,pts[-1][1]+j
+                    r=math.hypot(i,j)
+                    require(abs(math.dist((cx,cy),point)-r)<.00005,'开窗圆弧半径不符')
+                    pts.extend([(cx-r,cy-r),(cx+r,cy+r)])
+                pts.append(point)
+            require(len(pts)>3 and pts[0]==pts[-1],'未闭合阻焊轮廓')
+            x,y,u,v=bounds(pts)
+            center=((x+u)/2,(y+v)/2)
+            matches=[p for p in b['Pad'] if p['Pad'][0]=='POLYGON' and math.dist(xy(p),center)<.003]
+            require(len(matches)==1,'异形阻焊与焊盘归属不唯一')
+            masks.append([*center,u-x,v-y,0])
+            out.setdefault('conservativeMaskIds',[]).append(matches[0]['id'])
     owners={c['id']+p['primitiveId']:ref for ref,c in C.items() for p in c['Pads']}
     require(len(masks)==len(b['Pad']),'顶层阻焊开窗与焊盘数量不符')
     for p in b['Pad']:
@@ -216,8 +290,8 @@ def inspect_masks(b,data,C,out):
 
 def inspect_paste(b,data,out):
     lines=artwork(data,'GTP')
-    paste=flashes(lines)
     regions=[]
+    paste=flashes(lines,regions)
     pts=None
     for s in lines:
         if s.startswith('G36'):pts=[]
@@ -253,8 +327,10 @@ def native_vias(b,data,C):
             if k not in via:continue
             v=via[k]
             if (math.dist(trans(row['centerX'],row['centerY'],c),xy(v))<.003 and
-                            abs(row['holeDiameter']-v['HoleDiameter'])<.01 and abs(row['viaDiameter']-v['Diameter'])<.01):
-                yield k
+                            all(abs(row[key]-v[field])<.01 or
+                        (abs(round(v[field],1)-v[field])<1e-7 and abs(math.trunc(row[key]*10)/10-v[field])<1e-7)
+                        for key,field in [('holeDiameter','HoleDiameter'),('viaDiameter','Diameter')])):
+                yield k,row['holeDiameter']
 
 def trans(x,y,c):
     a=math.radians(c['Rotation'])
@@ -285,22 +361,55 @@ def inspect_silk(data,C,pads):
     groups=collections.defaultdict(list)
     idx=0
     d=None
-    def belongs(x,y,v):
+    def local(x,y,v):
         u=x-v['X']*.0254
         w=y-v['Y']*.0254
         a=math.radians(v['Rotation'])
         size=v['FontSize']*.0254
-        return v['AlignMode']==3 and -.04<=u*math.cos(a)+w*math.sin(a)<=len(v['Value'])*size*.8 and -.04<=w*math.cos(a)-u*math.sin(a)<=size*1.1
+        require(v['AlignMode']==3 and size>0,'不支持的文字锚点')
+        return ((u*math.cos(a)+w*math.sin(a))/size,(w*math.cos(a)-u*math.sin(a))/size)
+    strokes=[]
+    # D02 begins a pen stroke, not necessarily a new reference.
+
     for l in t[t.index('G04 Text Start*')+1:t.index('G04 Text End*')]:
         if l.startswith('G54D'):d=aps[l[4:-1]];continue
         if not l.strip():continue
         m=re.fullmatch(r'G01X(-?\d+)Y(-?\d+)D0([12])\*',l)
         require(m and d,'无法辨认位号笔画')
         x,y=[int(n)/1e5 for n in m.groups()[:2]]
-        if m[3]=='2' and not belongs(x,y,attrs[idx]):idx+=1
-        require(idx<len(attrs) and belongs(x,y,attrs[idx]),'位号笔画与属性坐标不符')
-        if m[3]=='1':groups[attrs[idx]['Value']].append([prev,(x,y),d])
+        if m[3]=='2':strokes.append([])
+        else:
+            require(strokes,'笔画起点缺测')
+            strokes[-1].append([prev,(x,y),d])
         prev=x,y
+    require(strokes and all(strokes),'位号笔画不完整')
+    # Use the actual normalized first segment for repeated leading glyphs.
+    # The old fixed-width test could take the first stroke of a nearby label.
+    signatures={}
+    starts=[]
+    for i,v in enumerate(attrs):
+        token=(v['Value'][0],v['FontSize'],v.get('LineWidth'))
+        def signature(j):
+            a,b,_=strokes[j][0]
+            return local(*a,v)+local(*b,v)
+        pos=0 if not i else starts[-1]+1
+        for j in range(pos,len(strokes)):
+            sig=signature(j)
+            if token in signatures:
+                if math.dist(sig,signatures[token])>.004:continue
+            elif not (-.04<=sig[0]<=1 and -.04<=sig[1]<=1.1):continue
+            signatures[token]=sig
+            starts.append(j)
+            break
+        require(len(starts)==i+1,'首笔配准失败 '+v['Value'])
+    require(starts and starts[0]==0,'出现未归属笔画')
+    for v,start,end in zip(attrs,starts,starts[1:]+[len(strokes)]):
+        for stroke in strokes[start:end]:
+            for a,b,w in stroke:
+                for p in (a,b):
+                    x,y=local(*p,v)
+                    require(-.04<=x<=len(v['Value'])*1.15 and -.04<=y<=1.1,'位号笔画与属性坐标不符 '+v['Value'])
+                groups[v['Value']].append([a,b,w])
     require(set(groups)==set(C),'丝印与位号覆盖不一致')
     ends=[]
     for ref,c in C.items():
@@ -381,10 +490,17 @@ def inspect(request):
     def models():
         lines=member(data['obj'],'.obj')
         out['modelDigest']=hashlib.sha256('\n'.join(lines).encode('utf8')).hexdigest()
-        return inspect_mesh(lines,C,request['gapMm'])
+        return inspect_mesh(lines,C,request['gapMm'],request.get('modelOrigins'),out['modelDiagnostics'],b.get('Pad'))
+    out['modelDiagnostics']=[]
     out.update(attempt('模型',models) or {})
-    out['native']=attempt('封装孔',lambda:list(native_vias(b,data,C))) or []
-    attempt('钻孔',lambda:inspect_drills(b,data))
+    for m in out['modelDiagnostics']:
+        out['missing'].append(m['code']+' '+m['ref']+' '+m['next'])
+    native=attempt('封装孔',lambda:dict(native_vias(b,data,C))) or {}
+    if attempt('钻孔',lambda:(inspect_drills(b,data,native),True)[1]):
+        out['native']=list(native)
+        if native:
+            out['nativeHoleMil']=native
+            b={**b,'Via':[{**v,'HoleDiameter':native.get(v['id'],v['HoleDiameter'])} for v in b['Via']]}
     pads=attempt('阻焊',lambda:inspect_masks(b,data,C,out))
     attempt('锡膏',lambda:inspect_paste(b,data,out))
     if pads:out.update(attempt('丝印',lambda:inspect_silk(data,C,pads)) or {})
